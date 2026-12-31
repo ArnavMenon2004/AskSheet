@@ -1,12 +1,14 @@
 # AskSheet
 
+**Try it: [asksheet.vercel.app](https://asksheet.vercel.app)**
+
 Ask a question about a spreadsheet in plain English and get the answer. A small fine-tuned model writes the SQL and DuckDB runs it, both inside the visitor's browser, so no data leaves the device.
 
 [![AskSheet answering a question about a cafe's sales](docs/asksheet.jpg)](docs/asksheet.mp4)
 
 [Watch the one-minute video](docs/asksheet.mp4)
 
-**Status:** the three fine-tuned models are on [Hugging Face](https://huggingface.co/ArnavM05/text-to-sql-duckdb) and the website downloads them from there. The website itself isn't online yet.
+The three fine-tuned models are on [Hugging Face](https://huggingface.co/ArnavM05/text-to-sql-duckdb), and the website downloads the one you choose.
 
 | Model | Download | Right on 150 new questions |
 |---|---|---|
@@ -44,10 +46,9 @@ While you work on your own computer, the models come from the `upload/` folder. 
 2. Open **Files and versions**, then the commit history, and copy the full 40-character code of the newest commit.
 3. In `web/src/model.config.ts`, set `MODEL_HOME` to `https://huggingface.co/ArnavM05/text-to-sql-duckdb/resolve/THAT_CODE`. The website keeps using the old version until you do.
 
-## Put it online with Vercel
+## Hosting
 
-1. Push this project to GitHub.
-2. On Vercel, import the repository and set **Root Directory** to `web`. The other settings are detected automatically.
+The website is on Vercel, with **Root Directory** set to `web`. Pushing to `main` updates it.
 
 `web/vercel.json` sets two headers that let the model use several processor cores, and a security policy that only allows connections to Hugging Face (for the models) and DuckDB's own add-on server.
 
