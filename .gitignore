@@ -1,0 +1,23 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+node_modules/
+dist/
+.env*
+.claude/
+.DS_Store
+*.gguf
+*.safetensors
+training/work/
+design-review/
+
+# Other people's spreadsheets. The sources are listed in files.json and final_files.json.
+benchmarks/spreadsheets/final/
+benchmarks/spreadsheets/locked/
+benchmarks/spreadsheets/tuning/
+benchmarks/spreadsheets/prepared/
+training/spreadsheets/train/
+training/spreadsheets/practice/
+training/spreadsheets/prepared/
+training/spreadsheets/reward_examples.json

@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+/* Typed colours can fade. Fading them once here changes the whole page together, instead of element by element. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --card { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --side { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --side-line { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --top { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --on-top { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --field { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --mark { syntax: '<color>'; inherits: true; initial-value: #888; }
+@property --bad { syntax: '<color>'; inherits: true; initial-value: #888; }
+:root {
+  color-scheme: light dark;
+  transition: --bg 180ms ease-out, --card 180ms ease-out, --ink 180ms ease-out, --soft 180ms ease-out, --line 180ms ease-out, --side 180ms ease-out, --side-line 180ms ease-out, --top 180ms ease-out, --on-top 180ms ease-out, --field 180ms ease-out, --mark 180ms ease-out, --bad 180ms ease-out;
+  --bg: light-dark(#f1f6f3, #04140d);
+  --card: light-dark(#ffffff, #0a2218);
+  --ink: light-dark(#0c1511, #eef7f2);
+  --soft: light-dark(#4d5a54, #a3b8ad);
+  --line: light-dark(#d9e0dc, #21382d);
+  --side: light-dark(#fbfcfb, #101c1a);
+  --side-line: light-dark(#d9e0dc, #2a3a37);
+  --top: light-dark(#00a86b, #00744b);
+  --on-top: light-dark(#04140d, #ffffff);
+  --field: light-dark(#ffffff, #071d13);
+  --mark: light-dark(#008a58, #1fb87f);
+  --bad: light-dark(#a3122f, #ff9db0);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+@theme inline {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-side: var(--side);
+  --color-side-line: var(--side-line);
+  --color-top: var(--top);
+  --color-on-top: var(--on-top);
+  --color-field: var(--field);
+  --color-mark: var(--mark);
+  --color-bad: var(--bad);
+}
+@layer base {
+  * { min-width: 0; }
+  body { background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.5; }
+  button:not(:disabled), summary, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+  header :focus-visible { outline-color: var(--on-top); }
+  .recharts-surface:focus, .recharts-wrapper *:focus { outline: none; }
+}
+@layer components {
+  .btn, .btn-solid, .btn-line { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold disabled:opacity-50; }
+  .card { @apply rounded-lg bg-card p-5 sm:p-7; }
+  .btn-solid { @apply bg-ink text-bg hover:opacity-85; }
+  .btn-line { @apply border border-current hover:bg-ink/5; }
+}
+/* The styles for components/effects.tsx, adapted from Magic UI (MIT, see public/magicui-license.txt). */
+.dots { opacity: 0.16; mask-image: linear-gradient(to left, #000, transparent 75%); }
+.beam { position: absolute; inset: 0; border: 2px solid transparent; border-radius: inherit; pointer-events: none; mask: linear-gradient(#0000 0 0) padding-box, linear-gradient(#000 0 0) border-box; mask-composite: intersect; }
+.beam span { position: absolute; width: 90px; aspect-ratio: 1; background: linear-gradient(to left, var(--mark), var(--mark), transparent); offset-path: rect(0 auto auto 0 round 90px); animation: beam 3s linear infinite; }
+@keyframes beam { to { offset-distance: 100%; } }
+.pulse { animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: 0.45; transform: scale(0.8); } }
+.march { animation: march 0.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -14; } }
+/* Room for focus outlines at the edges of anything that folds away. */
+.clip { overflow: clip; overflow-clip-margin: 6px; }
+.fit { field-sizing: content; }
+.flash { margin-inline: -6px; padding-inline: 6px; border-radius: 4px; transition: background-color 250ms ease-out; }
+.flash-on { background-color: color-mix(in srgb, var(--mark) 28%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+  .beam { display: none; }
+}

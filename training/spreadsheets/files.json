@@ -1,0 +1,1712 @@
+[
+ {
+  "group": "practice",
+  "name": "airline-safety.csv",
+  "repo": "538",
+  "path": "airline-safety/airline-safety.csv"
+ },
+ {
+  "group": "train",
+  "name": "drinks.csv",
+  "repo": "538",
+  "path": "alcohol-consumption/drinks.csv"
+ },
+ {
+  "group": "train",
+  "name": "actions_under_antiquities_act.csv",
+  "repo": "538",
+  "path": "antiquities-act/actions_under_antiquities_act.csv"
+ },
+ {
+  "group": "train",
+  "name": "US_births_2000-2014_SSA.csv",
+  "repo": "538",
+  "path": "births/US_births_2000-2014_SSA.csv"
+ },
+ {
+  "group": "train",
+  "name": "transfers.csv",
+  "repo": "538",
+  "path": "chess-transfers/transfers.csv"
+ },
+ {
+  "group": "train",
+  "name": "congressional_resignations.csv",
+  "repo": "538",
+  "path": "congress-resignations/congressional_resignations.csv"
+ },
+ {
+  "group": "train",
+  "name": "mmsa-icu-beds.csv",
+  "repo": "538",
+  "path": "covid-geography/mmsa-icu-beds.csv"
+ },
+ {
+  "group": "practice",
+  "name": "daily_show_guests.csv",
+  "repo": "538",
+  "path": "daily-show-guests/daily_show_guests.csv"
+ },
+ {
+  "group": "train",
+  "name": "democratic-bench.csv",
+  "repo": "538",
+  "path": "democratic-bench/democratic-bench.csv"
+ },
+ {
+  "group": "train",
+  "name": "urbanization-index-2022.csv",
+  "repo": "538",
+  "path": "district-urbanization-index-2022/urbanization-index-2022.csv"
+ },
+ {
+  "group": "train",
+  "name": "elo_blatter.csv",
+  "repo": "538",
+  "path": "elo-blatter/elo_blatter.csv"
+ },
+ {
+  "group": "train",
+  "name": "fandango_scrape.csv",
+  "repo": "538",
+  "path": "fandango/fandango_scrape.csv"
+ },
+ {
+  "group": "train",
+  "name": "fandango_score_comparison.csv",
+  "repo": "538",
+  "path": "fandango/fandango_score_comparison.csv"
+ },
+ {
+  "group": "train",
+  "name": "fifa_countries_audience.csv",
+  "repo": "538",
+  "path": "fifa/fifa_countries_audience.csv"
+ },
+ {
+  "group": "train",
+  "name": "forecast_results_2018.csv",
+  "repo": "538",
+  "path": "forecast-review/forecast_results_2018.csv"
+ },
+ {
+  "group": "train",
+  "name": "librarians-by-msa.csv",
+  "repo": "538",
+  "path": "librarians/librarians-by-msa.csv"
+ },
+ {
+  "group": "practice",
+  "name": "love_actually_appearances.csv",
+  "repo": "538",
+  "path": "love-actually/love_actually_appearances.csv"
+ },
+ {
+  "group": "train",
+  "name": "masculinity-survey.csv",
+  "repo": "538",
+  "path": "masculinity-survey/masculinity-survey.csv"
+ },
+ {
+  "group": "train",
+  "name": "cable_weekly.csv",
+  "repo": "538",
+  "path": "media-mentions-2020/cable_weekly.csv"
+ },
+ {
+  "group": "train",
+  "name": "online_weekly.csv",
+  "repo": "538",
+  "path": "media-mentions-2020/online_weekly.csv"
+ },
+ {
+  "group": "train",
+  "name": "allstar_player_talent.csv",
+  "repo": "538",
+  "path": "mlb-allstar-teams/allstar_player_talent.csv"
+ },
+ {
+  "group": "train",
+  "name": "allstar_team_talent.csv",
+  "repo": "538",
+  "path": "mlb-allstar-teams/allstar_team_talent.csv"
+ },
+ {
+  "group": "train",
+  "name": "adjusted-name-combinations-list.csv",
+  "repo": "538",
+  "path": "most-common-name/adjusted-name-combinations-list.csv"
+ },
+ {
+  "group": "train",
+  "name": "historical_projections.csv",
+  "repo": "538",
+  "path": "nba-draft-2015/historical_projections.csv"
+ },
+ {
+  "group": "train",
+  "name": "draymond.csv",
+  "repo": "538",
+  "path": "nba-draymond/draymond.csv"
+ },
+ {
+  "group": "train",
+  "name": "NFL_fandom_data-google_trends.csv",
+  "repo": "538",
+  "path": "nfl-fandom/NFL_fandom_data-google_trends.csv"
+ },
+ {
+  "group": "train",
+  "name": "advanced-historical.csv",
+  "repo": "538",
+  "path": "nfl-wide-receivers/advanced-historical.csv"
+ },
+ {
+  "group": "train",
+  "name": "current.csv",
+  "repo": "538",
+  "path": "pew-religions/current.csv"
+ },
+ {
+  "group": "train",
+  "name": "events.csv",
+  "repo": "538",
+  "path": "potential-candidates/2015_01_14/events.csv"
+ },
+ {
+  "group": "train",
+  "name": "rep_candidates.csv",
+  "repo": "538",
+  "path": "primary-candidates-2018/rep_candidates.csv"
+ },
+ {
+  "group": "train",
+  "name": "rep_candidates_2022.csv",
+  "repo": "538",
+  "path": "primary-project-2022/rep_candidates.csv"
+ },
+ {
+  "group": "train",
+  "name": "dem_candidates.csv",
+  "repo": "538",
+  "path": "primary-project-2022/dem_candidates.csv"
+ },
+ {
+  "group": "train",
+  "name": "tv_hurricanes_by_network.csv",
+  "repo": "538",
+  "path": "puerto-rico-media/tv_hurricanes_by_network.csv"
+ },
+ {
+  "group": "train",
+  "name": "pulitzer-circulation-data.csv",
+  "repo": "538",
+  "path": "pulitzer/pulitzer-circulation-data.csv"
+ },
+ {
+  "group": "train",
+  "name": "clustered_congress.csv",
+  "repo": "538",
+  "path": "quiet-caucus-2024/clustered_congress.csv"
+ },
+ {
+  "group": "practice",
+  "name": "metro-grades.csv",
+  "repo": "538",
+  "path": "redlining/metro-grades.csv"
+ },
+ {
+  "group": "train",
+  "name": "castle-solutions.csv",
+  "repo": "538",
+  "path": "riddler-castles/castle-solutions.csv"
+ },
+ {
+  "group": "train",
+  "name": "sandy-311-calls-by-day.csv",
+  "repo": "538",
+  "path": "sandy-311-calls/sandy-311-calls-by-day.csv"
+ },
+ {
+  "group": "train",
+  "name": "serve_times.csv",
+  "repo": "538",
+  "path": "tennis-time/serve_times.csv"
+ },
+ {
+  "group": "train",
+  "name": "events_time.csv",
+  "repo": "538",
+  "path": "tennis-time/events_time.csv"
+ },
+ {
+  "group": "train",
+  "name": "tenth-circuit.csv",
+  "repo": "538",
+  "path": "tenth-circuit/tenth-circuit.csv"
+ },
+ {
+  "group": "train",
+  "name": "eu_terrorism_fatalities_by_country.csv",
+  "repo": "538",
+  "path": "terrorism/eu_terrorism_fatalities_by_country.csv"
+ },
+ {
+  "group": "train",
+  "name": "trump-poll-issue-questions.csv",
+  "repo": "538",
+  "path": "trump-2-poll-issue-questions/trump-poll-issue-questions.csv"
+ },
+ {
+  "group": "train",
+  "name": "trump_news_data.csv",
+  "repo": "538",
+  "path": "trump-news/trump_news_data.csv"
+ },
+ {
+  "group": "train",
+  "name": "BarackObama.csv",
+  "repo": "538",
+  "path": "twitter-ratio/BarackObama.csv"
+ },
+ {
+  "group": "train",
+  "name": "unisex_names_table.csv",
+  "repo": "538",
+  "path": "unisex-names/unisex_names_table.csv"
+ },
+ {
+  "group": "train",
+  "name": "KPHX.csv",
+  "repo": "538",
+  "path": "us-weather-history/KPHX.csv"
+ },
+ {
+  "group": "train",
+  "name": "wc-20140701-092605.csv",
+  "repo": "538",
+  "path": "world-cup-predictions/wc-20140701-092605.csv"
+ },
+ {
+  "group": "train",
+  "name": "week4_australian_salary.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-04-23/week4_australian_salary.csv"
+ },
+ {
+  "group": "train",
+  "name": "week12_mediacloud_trump.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-06-19/week12_mediacloud_trump.csv"
+ },
+ {
+  "group": "train",
+  "name": "week19_airline_safety.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-08-07/week19_airline_safety.csv"
+ },
+ {
+  "group": "train",
+  "name": "cal-fire-incidents.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-08-21/cal-fire-incidents.csv"
+ },
+ {
+  "group": "train",
+  "name": "fastfood_calories.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-09-04/fastfood_calories.csv"
+ },
+ {
+  "group": "train",
+  "name": "africa_species.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-09-25/africa_species.csv"
+ },
+ {
+  "group": "train",
+  "name": "movie_profit.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-10-23/movie_profit.csv"
+ },
+ {
+  "group": "train",
+  "name": "malaria_deaths.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-11-13/malaria_deaths.csv"
+ },
+ {
+  "group": "train",
+  "name": "malaria_inc.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-11-13/malaria_inc.csv"
+ },
+ {
+  "group": "train",
+  "name": "baltimore_bridges.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-11-27/baltimore_bridges.csv"
+ },
+ {
+  "group": "train",
+  "name": "allCetaceanData.csv",
+  "repo": "tt",
+  "path": "data/2018/2018-12-18/allCetaceanData.csv"
+ },
+ {
+  "group": "train",
+  "name": "IMDb_Economist_tv_ratings.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-01-08/IMDb_Economist_tv_ratings.csv"
+ },
+ {
+  "group": "train",
+  "name": "launches.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-01-15/launches.csv"
+ },
+ {
+  "group": "train",
+  "name": "milk_products_facts.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-01-29/milk_products_facts.csv"
+ },
+ {
+  "group": "train",
+  "name": "mortgage.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-02-05/mortgage.csv"
+ },
+ {
+  "group": "train",
+  "name": "fed_r_d_spending.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-02-12/fed_r_d_spending.csv"
+ },
+ {
+  "group": "train",
+  "name": "energy_spending.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-02-12/energy_spending.csv"
+ },
+ {
+  "group": "train",
+  "name": "jobs_gender.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-03-05/jobs_gender.csv"
+ },
+ {
+  "group": "train",
+  "name": "earnings_female.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-03-05/earnings_female.csv"
+ },
+ {
+  "group": "train",
+  "name": "grand_slams.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-04-09/grand_slams.csv"
+ },
+ {
+  "group": "train",
+  "name": "eu_balance.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-04-16/eu_balance.csv"
+ },
+ {
+  "group": "train",
+  "name": "Economist_eu-balance.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-04-16/Economist_eu-balance.csv"
+ },
+ {
+  "group": "train",
+  "name": "student_teacher_ratio.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-05-07/student_teacher_ratio.csv"
+ },
+ {
+  "group": "practice",
+  "name": "nobel_winners.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-05-14/nobel_winners.csv"
+ },
+ {
+  "group": "practice",
+  "name": "ramen_ratings.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-06-04/ramen_ratings.csv"
+ },
+ {
+  "group": "practice",
+  "name": "media_franchises.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-07-02/media_franchises.csv"
+ },
+ {
+  "group": "train",
+  "name": "squads.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-07-09/squads.csv"
+ },
+ {
+  "group": "train",
+  "name": "wwc_outcomes.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-07-09/wwc_outcomes.csv"
+ },
+ {
+  "group": "train",
+  "name": "nuclear_explosions.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-08-20/nuclear_explosions.csv"
+ },
+ {
+  "group": "train",
+  "name": "cpu.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-09-03/cpu.csv"
+ },
+ {
+  "group": "train",
+  "name": "gpu.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-09-03/gpu.csv"
+ },
+ {
+  "group": "train",
+  "name": "tx_injuries.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-09-10/tx_injuries.csv"
+ },
+ {
+  "group": "train",
+  "name": "state_pop.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-09-17/state_pop.csv"
+ },
+ {
+  "group": "train",
+  "name": "locations.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-09-17/locations.csv"
+ },
+ {
+  "group": "practice",
+  "name": "pizza_barstool.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-10-01/pizza_barstool.csv"
+ },
+ {
+  "group": "train",
+  "name": "pizza_jared.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-10-01/pizza_jared.csv"
+ },
+ {
+  "group": "train",
+  "name": "loans.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-11-26/loans.csv"
+ },
+ {
+  "group": "train",
+  "name": "nyc_regents.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-12-10/nyc_regents.csv"
+ },
+ {
+  "group": "train",
+  "name": "christmas_songs.csv",
+  "repo": "tt",
+  "path": "data/2019/2019-12-24/christmas_songs.csv"
+ },
+ {
+  "group": "train",
+  "name": "top_250.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-03-03/top_250.csv"
+ },
+ {
+  "group": "train",
+  "name": "student_diversity.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-03-10/student_diversity.csv"
+ },
+ {
+  "group": "practice",
+  "name": "office_ratings.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-03-17/office_ratings.csv"
+ },
+ {
+  "group": "train",
+  "name": "tbi_military.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-03-24/tbi_military.csv"
+ },
+ {
+  "group": "train",
+  "name": "tbi_age.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-03-24/tbi_age.csv"
+ },
+ {
+  "group": "train",
+  "name": "beer_taxed.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-03-31/beer_taxed.csv"
+ },
+ {
+  "group": "train",
+  "name": "tdf_stages.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-04-07/tdf_stages.csv"
+ },
+ {
+  "group": "practice",
+  "name": "tdf_winners.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-04-07/tdf_winners.csv"
+ },
+ {
+  "group": "train",
+  "name": "rankings.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-04-14/rankings.csv"
+ },
+ {
+  "group": "train",
+  "name": "items.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-05-05/items.csv"
+ },
+ {
+  "group": "train",
+  "name": "villagers.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-05-05/villagers.csv"
+ },
+ {
+  "group": "practice",
+  "name": "volcano.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-05-12/volcano.csv"
+ },
+ {
+  "group": "train",
+  "name": "cocktails.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-05-26/cocktails.csv"
+ },
+ {
+  "group": "train",
+  "name": "marbles.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-06-02/marbles.csv"
+ },
+ {
+  "group": "train",
+  "name": "firsts.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-06-09/firsts.csv"
+ },
+ {
+  "group": "train",
+  "name": "science.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-06-09/science.csv"
+ },
+ {
+  "group": "train",
+  "name": "individuals.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-06-23/individuals.csv"
+ },
+ {
+  "group": "train",
+  "name": "character_visualization.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-06-30/character_visualization.csv"
+ },
+ {
+  "group": "practice",
+  "name": "astronauts.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-07-14/astronauts.csv"
+ },
+ {
+  "group": "train",
+  "name": "animal_outcomes.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-07-21/animal_outcomes.csv"
+ },
+ {
+  "group": "train",
+  "name": "cars-bis-open-data-animal-related-complaints-jul-to-sep-2019.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-07-21/raw_csv/cars-bis-open-data-animal-related-complaints-jul-to-sep-2019.csv"
+ },
+ {
+  "group": "train",
+  "name": "energy_types.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-08-04/energy_types.csv"
+ },
+ {
+  "group": "train",
+  "name": "threats.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-08-18/threats.csv"
+ },
+ {
+  "group": "train",
+  "name": "actions.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-08-18/actions.csv"
+ },
+ {
+  "group": "train",
+  "name": "chopped-raw.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-08-25/chopped-raw.csv"
+ },
+ {
+  "group": "train",
+  "name": "cereal_crop_yield_vs_fertilizer_application.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-09-01/cereal_crop_yield_vs_fertilizer_application.csv"
+ },
+ {
+  "group": "train",
+  "name": "arable_land_pin.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-09-01/arable_land_pin.csv"
+ },
+ {
+  "group": "train",
+  "name": "friends_info.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-09-08/friends_info.csv"
+ },
+ {
+  "group": "train",
+  "name": "peaks.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-09-22/peaks.csv"
+ },
+ {
+  "group": "train",
+  "name": "charts.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-09-29/charts.csv"
+ },
+ {
+  "group": "train",
+  "name": "landline.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-11-10/landline.csv"
+ },
+ {
+  "group": "train",
+  "name": "women.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-12-08/women.csv"
+ },
+ {
+  "group": "train",
+  "name": "ninja_warrior.csv",
+  "repo": "tt",
+  "path": "data/2020/2020-12-15/ninja_warrior.csv"
+ },
+ {
+  "group": "train",
+  "name": "Merged_Costs__1.0__-_Sheet1.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-01-05/Merged Costs (1.0) - Sheet1.csv"
+ },
+ {
+  "group": "practice",
+  "name": "transit_cost.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-01-05/transit_cost.csv"
+ },
+ {
+  "group": "train",
+  "name": "artists.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-01-12/artists.csv"
+ },
+ {
+  "group": "train",
+  "name": "crops.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-01-19/crops.csv"
+ },
+ {
+  "group": "train",
+  "name": "gender.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-01-19/gender.csv"
+ },
+ {
+  "group": "train",
+  "name": "India.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-01-26/2020 BFFP National Data Results/India.csv"
+ },
+ {
+  "group": "train",
+  "name": "hs_students.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-02-02/hs_students.csv"
+ },
+ {
+  "group": "train",
+  "name": "income_distribution.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-02-09/income_distribution.csv"
+ },
+ {
+  "group": "train",
+  "name": "income_mean.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-02-09/income_mean.csv"
+ },
+ {
+  "group": "train",
+  "name": "earn.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-02-23/earn.csv"
+ },
+ {
+  "group": "practice",
+  "name": "youtube.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-03-02/youtube.csv"
+ },
+ {
+  "group": "train",
+  "name": "issues.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-03-23/issues.csv"
+ },
+ {
+  "group": "train",
+  "name": "allNumbers.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-03-30/allNumbers.csv"
+ },
+ {
+  "group": "train",
+  "name": "soybean_use.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-04-06/soybean_use.csv"
+ },
+ {
+  "group": "train",
+  "name": "forest_area.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-04-06/forest_area.csv"
+ },
+ {
+  "group": "train",
+  "name": "broadband.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-05-11/broadband.csv"
+ },
+ {
+  "group": "train",
+  "name": "records.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-05-25/records.csv"
+ },
+ {
+  "group": "train",
+  "name": "drivers.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-05-25/drivers.csv"
+ },
+ {
+  "group": "train",
+  "name": "challenges.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-06-01/challenges.csv"
+ },
+ {
+  "group": "train",
+  "name": "regions.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-07-27/regions.csv"
+ },
+ {
+  "group": "train",
+  "name": "ipd.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-08-10/ipd.csv"
+ },
+ {
+  "group": "train",
+  "name": "computer.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-08-17/computer.csv"
+ },
+ {
+  "group": "train",
+  "name": "qualifying.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-09-07/qualifying.csv"
+ },
+ {
+  "group": "train",
+  "name": "pit_stops.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-09-07/pit_stops.csv"
+ },
+ {
+  "group": "train",
+  "name": "seafood-and-fish-production-thousand-tonnes.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-10-12/seafood-and-fish-production-thousand-tonnes.csv"
+ },
+ {
+  "group": "train",
+  "name": "race.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-10-26/race.csv"
+ },
+ {
+  "group": "train",
+  "name": "imdb.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-11-23/imdb.csv"
+ },
+ {
+  "group": "train",
+  "name": "episodes.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-11-23/episodes.csv"
+ },
+ {
+  "group": "train",
+  "name": "matches.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-11-30/matches.csv"
+ },
+ {
+  "group": "train",
+  "name": "studio_album_tracks.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-12-14/studio_album_tracks.csv"
+ },
+ {
+  "group": "practice",
+  "name": "starbucks.csv",
+  "repo": "tt",
+  "path": "data/2021/2021-12-21/starbucks.csv"
+ },
+ {
+  "group": "practice",
+  "name": "chocolate.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-01-18/chocolate.csv"
+ },
+ {
+  "group": "train",
+  "name": "breed_rank.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-02-01/breed_rank.csv"
+ },
+ {
+  "group": "practice",
+  "name": "breed_traits.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-02-01/breed_traits.csv"
+ },
+ {
+  "group": "train",
+  "name": "freedom.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-02-22/freedom.csv"
+ },
+ {
+  "group": "train",
+  "name": "applicants.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-03-22/applicants.csv"
+ },
+ {
+  "group": "train",
+  "name": "death_source.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-04-12/death_source.csv"
+ },
+ {
+  "group": "train",
+  "name": "indoor_pollution.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-04-12/indoor_pollution.csv"
+ },
+ {
+  "group": "train",
+  "name": "hidden_gems.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-04-26/hidden_gems.csv"
+ },
+ {
+  "group": "train",
+  "name": "wind.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-03/wind.csv"
+ },
+ {
+  "group": "train",
+  "name": "solar.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-03/solar.csv"
+ },
+ {
+  "group": "train",
+  "name": "eurovision.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-17/eurovision.csv"
+ },
+ {
+  "group": "train",
+  "name": "fifteens.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-24/fifteens.csv"
+ },
+ {
+  "group": "train",
+  "name": "Scrumqueens-data-2022-05-23__1_.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-24/Scrumqueens-data-2022-05-23 (1).csv"
+ },
+ {
+  "group": "train",
+  "name": "reputation.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-31/reputation.csv"
+ },
+ {
+  "group": "train",
+  "name": "axios.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-05-31/axios.csv"
+ },
+ {
+  "group": "train",
+  "name": "donors.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-06-07/donors.csv"
+ },
+ {
+  "group": "train",
+  "name": "pride_sponsors.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-06-07/pride_sponsors.csv"
+ },
+ {
+  "group": "train",
+  "name": "UK_Gender_Pay_Gap_Data_-_2022_to_2023.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-06-28/UK Gender Pay Gap Data - 2022 to 2023.csv"
+ },
+ {
+  "group": "train",
+  "name": "new_construction.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-07-05/new_construction.csv"
+ },
+ {
+  "group": "train",
+  "name": "Oregon_spotted_frog_telemetry_at_Crane_Prairie_OR.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-08-02/Oregon_spotted_frog_telemetry_at_Crane_Prairie_OR.csv"
+ },
+ {
+  "group": "train",
+  "name": "frogs.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-08-02/frogs.csv"
+ },
+ {
+  "group": "train",
+  "name": "wheels.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-08-09/wheels.csv"
+ },
+ {
+  "group": "train",
+  "name": "characters.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-08-16/characters.csv"
+ },
+ {
+  "group": "train",
+  "name": "chips.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-08-23/chips.csv"
+ },
+ {
+  "group": "train",
+  "name": "episodes_221018.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-10-18/episodes.csv"
+ },
+ {
+  "group": "train",
+  "name": "challenges_221025.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-10-25/challenges.csv"
+ },
+ {
+  "group": "train",
+  "name": "bakers.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-10-25/bakers.csv"
+ },
+ {
+  "group": "train",
+  "name": "station_info.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-11-08/station_info.csv"
+ },
+ {
+  "group": "train",
+  "name": "bytes_total.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-11-15/bytes_total.csv"
+ },
+ {
+  "group": "train",
+  "name": "wcmatches.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-11-29/wcmatches.csv"
+ },
+ {
+  "group": "train",
+  "name": "tlBooks.csv",
+  "repo": "tt",
+  "path": "data/2022/2022-12-27/tlBooks.csv"
+ },
+ {
+  "group": "train",
+  "name": "artists_230117.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-01-17/artists.csv"
+ },
+ {
+  "group": "train",
+  "name": "loadouts.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-01-24/loadouts.csv"
+ },
+ {
+  "group": "train",
+  "name": "cats_uk_reference.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-01-31/cats_uk_reference.csv"
+ },
+ {
+  "group": "train",
+  "name": "age_gaps.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-02-14/age_gaps.csv"
+ },
+ {
+  "group": "train",
+  "name": "bob_ross.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-02-21/bob_ross.csv"
+ },
+ {
+  "group": "train",
+  "name": "numbats.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-03-07/numbats.csv"
+ },
+ {
+  "group": "train",
+  "name": "timezones.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-03-28/timezones.csv"
+ },
+ {
+  "group": "train",
+  "name": "soccer21-22.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-04-04/soccer21-22.csv"
+ },
+ {
+  "group": "train",
+  "name": "egg-production.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-04-11/egg-production.csv"
+ },
+ {
+  "group": "train",
+  "name": "cage-free-percentages.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-04-11/cage-free-percentages.csv"
+ },
+ {
+  "group": "train",
+  "name": "winners.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-04-25/winners.csv"
+ },
+ {
+  "group": "practice",
+  "name": "london_marathon.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-04-25/london_marathon.csv"
+ },
+ {
+  "group": "train",
+  "name": "species.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-05-02/species.csv"
+ },
+ {
+  "group": "train",
+  "name": "counties.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-05-09/counties.csv"
+ },
+ {
+  "group": "train",
+  "name": "centenarians.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-05-30/centenarians.csv"
+ },
+ {
+  "group": "train",
+  "name": "global_temps.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-07-11/global_temps.csv"
+ },
+ {
+  "group": "train",
+  "name": "detectors.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-07-18/detectors.csv"
+ },
+ {
+  "group": "train",
+  "name": "episodes_230808.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-08-08/episodes.csv"
+ },
+ {
+  "group": "train",
+  "name": "sauces.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-08-08/sauces.csv"
+ },
+ {
+  "group": "train",
+  "name": "spam.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-08-15/spam.csv"
+ },
+ {
+  "group": "train",
+  "name": "fair_use_findings.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-08-29/fair_use_findings.csv"
+ },
+ {
+  "group": "practice",
+  "name": "fair_use_cases.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-08-29/fair_use_cases.csv"
+ },
+ {
+  "group": "train",
+  "name": "wages.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-09-05/wages.csv"
+ },
+ {
+  "group": "train",
+  "name": "demographics.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-09-05/demographics.csv"
+ },
+ {
+  "group": "train",
+  "name": "all_countries.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-09-12/all_countries.csv"
+ },
+ {
+  "group": "train",
+  "name": "country_regions.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-09-12/country_regions.csv"
+ },
+ {
+  "group": "train",
+  "name": "richmondway.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-09-26/richmondway.csv"
+ },
+ {
+  "group": "train",
+  "name": "taylor_all_songs.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-10-17/taylor_all_songs.csv"
+ },
+ {
+  "group": "train",
+  "name": "horror_articles.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-10-31/horror_articles.csv"
+ },
+ {
+  "group": "train",
+  "name": "holiday_movies.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-12-12/holiday_movies.csv"
+ },
+ {
+  "group": "train",
+  "name": "holiday_episodes.csv",
+  "repo": "tt",
+  "path": "data/2023/2023-12-19/holiday_episodes.csv"
+ },
+ {
+  "group": "train",
+  "name": "isc_grants.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-02-20/isc_grants.csv"
+ },
+ {
+  "group": "train",
+  "name": "births.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-02-27/births.csv"
+ },
+ {
+  "group": "train",
+  "name": "fiscal_sponsor_directory.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-03-12/fiscal_sponsor_directory.csv"
+ },
+ {
+  "group": "train",
+  "name": "eclipse_total_2024.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-04-09/eclipse_total_2024.csv"
+ },
+ {
+  "group": "train",
+  "name": "outer_space_objects.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-04-23/outer_space_objects.csv"
+ },
+ {
+  "group": "train",
+  "name": "wwbi_country.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-04-30/wwbi_country.csv"
+ },
+ {
+  "group": "train",
+  "name": "ewf_matches.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-07-16/ewf_matches.csv"
+ },
+ {
+  "group": "train",
+  "name": "ewf_standings.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-07-16/ewf_standings.csv"
+ },
+ {
+  "group": "train",
+  "name": "songs.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-07-23/songs.csv"
+ },
+ {
+  "group": "train",
+  "name": "finalists.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-07-23/finalists.csv"
+ },
+ {
+  "group": "train",
+  "name": "english_monarchs_marriages_df.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-08-20/english_monarchs_marriages_df.csv"
+ },
+ {
+  "group": "train",
+  "name": "power_rangers_episodes.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-08-27/power_rangers_episodes.csv"
+ },
+ {
+  "group": "train",
+  "name": "power_rangers_seasons.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-08-27/power_rangers_seasons.csv"
+ },
+ {
+  "group": "train",
+  "name": "country_results_df.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-09-24/country_results_df.csv"
+ },
+ {
+  "group": "train",
+  "name": "cia_factbook.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-10-22/cia_factbook.csv"
+ },
+ {
+  "group": "train",
+  "name": "country_subdivisions.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-11-12/country_subdivisions.csv"
+ },
+ {
+  "group": "train",
+  "name": "countries.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-11-12/countries.csv"
+ },
+ {
+  "group": "train",
+  "name": "episode_metrics.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-11-19/episode_metrics.csv"
+ },
+ {
+  "group": "train",
+  "name": "spells.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-12-17/spells.csv"
+ },
+ {
+  "group": "train",
+  "name": "monthly_passengers.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-12-24/monthly_passengers.csv"
+ },
+ {
+  "group": "train",
+  "name": "book.csv",
+  "repo": "tt",
+  "path": "data/2024/2024-12-31/book.csv"
+ },
+ {
+  "group": "train",
+  "name": "peaks_tidy.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-01-21/peaks_tidy.csv"
+ },
+ {
+  "group": "train",
+  "name": "palmtrees.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-03-18/palmtrees.csv"
+ },
+ {
+  "group": "train",
+  "name": "pokemon_df.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-04-01/pokemon_df.csv"
+ },
+ {
+  "group": "train",
+  "name": "care_state.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-04-08/care_state.csv"
+ },
+ {
+  "group": "train",
+  "name": "daily_accidents_420.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-04-22/daily_accidents_420.csv"
+ },
+ {
+  "group": "train",
+  "name": "judges_appointments.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-06-10/judges_appointments.csv"
+ },
+ {
+  "group": "train",
+  "name": "apisguru_apis.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-06-17/apisguru_apis.csv"
+ },
+ {
+  "group": "train",
+  "name": "api_origins.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-06-17/api_origins.csv"
+ },
+ {
+  "group": "train",
+  "name": "cases_year.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-06-24/cases_year.csv"
+ },
+ {
+  "group": "train",
+  "name": "color_ranks.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-07-08/color_ranks.csv"
+ },
+ {
+  "group": "train",
+  "name": "bl_funding.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-07-15/bl_funding.csv"
+ },
+ {
+  "group": "train",
+  "name": "income_inequality_processed.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-08-05/income_inequality_processed.csv"
+ },
+ {
+  "group": "train",
+  "name": "attribution_studies.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-08-12/attribution_studies.csv"
+ },
+ {
+  "group": "train",
+  "name": "frog_names.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-09-02/frog_names.csv"
+ },
+ {
+  "group": "train",
+  "name": "rank_by_year.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-09-09/rank_by_year.csv"
+ },
+ {
+  "group": "train",
+  "name": "cranes.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-09-30/cranes.csv"
+ },
+ {
+  "group": "train",
+  "name": "euroleague_basketball.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-10-07/euroleague_basketball.csv"
+ },
+ {
+  "group": "train",
+  "name": "prizes.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-10-28/prizes.csv"
+ },
+ {
+  "group": "train",
+  "name": "who_tb_data.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-11-11/who_tb_data.csv"
+ },
+ {
+  "group": "train",
+  "name": "spi_indicators.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-11-25/spi_indicators.csv"
+ },
+ {
+  "group": "train",
+  "name": "sechselaeuten.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-12-02/sechselaeuten.csv"
+ },
+ {
+  "group": "train",
+  "name": "languages.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-12-23/languages.csv"
+ },
+ {
+  "group": "train",
+  "name": "endangered_status.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-12-23/endangered_status.csv"
+ },
+ {
+  "group": "train",
+  "name": "christmas_novels.csv",
+  "repo": "tt",
+  "path": "data/2025/2025-12-30/christmas_novels.csv"
+ },
+ {
+  "group": "train",
+  "name": "africa.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-01-13/africa.csv"
+ },
+ {
+  "group": "train",
+  "name": "edible_plants.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-02-03/edible_plants.csv"
+ },
+ {
+  "group": "train",
+  "name": "schedule.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-02-10/schedule.csv"
+ },
+ {
+  "group": "train",
+  "name": "dataset.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-02-17/dataset.csv"
+ },
+ {
+  "group": "train",
+  "name": "tortoise_body_condition_cleaned.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-03-03/tortoise_body_condition_cleaned.csv"
+ },
+ {
+  "group": "train",
+  "name": "clutch_size_cleaned.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-03-03/clutch_size_cleaned.csv"
+ },
+ {
+  "group": "train",
+  "name": "monthly_losses_data.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-03-17/monthly_losses_data.csv"
+ },
+ {
+  "group": "train",
+  "name": "monthly_mortality_data.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-03-17/monthly_mortality_data.csv"
+ },
+ {
+  "group": "train",
+  "name": "agreements.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-04-28/agreements.csv"
+ },
+ {
+  "group": "practice",
+  "name": "textiles.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-05-05/textiles.csv"
+ },
+ {
+  "group": "train",
+  "name": "food_beverages.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-05-05/food_beverages.csv"
+ },
+ {
+  "group": "train",
+  "name": "member_participation_stats_by_country.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-05-19/member_participation_stats_by_country.csv"
+ },
+ {
+  "group": "train",
+  "name": "game_films.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-06-09/game_films.csv"
+ },
+ {
+  "group": "train",
+  "name": "encyclicals.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-06-23/encyclicals.csv"
+ },
+ {
+  "group": "train",
+  "name": "papal_encyclicals.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-06-23/papal_encyclicals.csv"
+ },
+ {
+  "group": "train",
+  "name": "ufcstats_data.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-07-07/ufcstats_data.csv"
+ },
+ {
+  "group": "train",
+  "name": "nde_experiences.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-07-21/nde_experiences.csv"
+ },
+ {
+  "group": "train",
+  "name": "basotho_wool.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-08-04/basotho_wool.csv"
+ },
+ {
+  "group": "train",
+  "name": "palomar_survey.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-08-11/palomar_survey.csv"
+ },
+ {
+  "group": "train",
+  "name": "palomar_emission_lines.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-08-11/palomar_emission_lines.csv"
+ },
+ {
+  "group": "practice",
+  "name": "cafe.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-09-08/cafe.csv"
+ },
+ {
+  "group": "train",
+  "name": "dead_sea_scrolls.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-09-15/dead_sea_scrolls.csv"
+ },
+ {
+  "group": "train",
+  "name": "major_occupations.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-10-20/major_occupations.csv"
+ },
+ {
+  "group": "train",
+  "name": "ikea_places.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-10-27/ikea_places.csv"
+ },
+ {
+  "group": "train",
+  "name": "fiction_citations.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-11-10/fiction_citations.csv"
+ },
+ {
+  "group": "train",
+  "name": "fiction_rankings.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-11-10/fiction_rankings.csv"
+ },
+ {
+  "group": "train",
+  "name": "treasure.csv",
+  "repo": "tt",
+  "path": "data/2026/2026-12-22/treasure.csv"
+ }
+]

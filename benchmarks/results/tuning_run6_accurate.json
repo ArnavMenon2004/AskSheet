@@ -1,0 +1,1002 @@
+[
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "original",
+  "question": "How much money was donated in total?",
+  "gold": "SELECT sum(amount) FROM sports_political_donations",
+  "sql": "SELECT SUM(amount::numeric) FROM sports_political_donations",
+  "ok": false,
+  "extra": false,
+  "error": "Conversion Error: Could not convert string \"$4,000 \" to DECIMAL(18,3) when casting from source column amount\n\nLINE 1: SELECT SUM(amount::numeric) FROM sports_political_donations\n                      "
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "original",
+  "question": "Which owner gave the most in total?",
+  "gold": "SELECT owner FROM sports_political_donations GROUP BY owner ORDER BY sum(amount) DESC LIMIT 1",
+  "sql": "SELECT owner FROM sports_political_donations GROUP BY owner ORDER BY SUM(amount) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -"
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "original",
+  "question": "Total donations to each party, biggest first",
+  "gold": "SELECT party, sum(amount) FROM sports_political_donations GROUP BY party ORDER BY sum(amount) DESC",
+  "sql": "SELECT party, SUM(amount::BIGINT) FROM sports_political_donations GROUP BY party ORDER BY SUM(amount::BIGINT) DESC",
+  "ok": false,
+  "extra": false,
+  "error": "Conversion Error: Could not convert string '$4,000 ' to INT64 when casting from source column amount\n\nLINE 1: SELECT party, SUM(amount::BIGINT) FROM sports_political_donations GROUP BY party...\n      "
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "original",
+  "question": "How many donations were over $100,000?",
+  "gold": "SELECT count(*) FROM sports_political_donations WHERE amount > 100000",
+  "sql": "SELECT COUNT(*) FROM sports_political_donations WHERE amount > '$100,000'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "original",
+  "question": "What was the average donation by NBA owners in 2020?",
+  "gold": "SELECT avg(amount) FROM sports_political_donations WHERE league = 'NBA' AND election_year = 2020",
+  "sql": "SELECT AVG(amount) FROM sports_political_donations WHERE owner IN ('John Rogers', 'Micky Arison') AND election_year = 2020 AND league = 'NBA'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "tidied",
+  "question": "How much money was donated in total?",
+  "gold": "SELECT sum(amount) FROM sports_political_donations",
+  "sql": "SELECT SUM(amount) FROM sports_political_donations",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "tidied",
+  "question": "Which owner gave the most in total?",
+  "gold": "SELECT owner FROM sports_political_donations GROUP BY owner ORDER BY sum(amount) DESC LIMIT 1",
+  "sql": "SELECT owner FROM sports_political_donations GROUP BY owner ORDER BY SUM(amount) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "tidied",
+  "question": "Total donations to each party, biggest first",
+  "gold": "SELECT party, sum(amount) FROM sports_political_donations GROUP BY party ORDER BY sum(amount) DESC",
+  "sql": "SELECT party, SUM(amount) FROM sports_political_donations GROUP BY party ORDER BY SUM(amount) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "tidied",
+  "question": "How many donations were over $100,000?",
+  "gold": "SELECT count(*) FROM sports_political_donations WHERE amount > 100000",
+  "sql": "SELECT COUNT(*) FROM sports_political_donations WHERE amount > 100000",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "sports-political-donations.csv",
+  "mode": "tidied",
+  "question": "What was the average donation by NBA owners in 2020?",
+  "gold": "SELECT avg(amount) FROM sports_political_donations WHERE league = 'NBA' AND election_year = 2020",
+  "sql": "SELECT AVG(amount) FROM sports_political_donations WHERE owner IN ('John Rogers', 'Micky Arison') AND election_year = 2020 AND league = 'NBA'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "original",
+  "question": "What is the most expensive game?",
+  "gold": "SELECT event FROM t_2014_average_ticket_price ORDER BY avg_tp DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "original",
+  "question": "Average ticket price per division",
+  "gold": "SELECT division, avg(avg_tp) FROM t_2014_average_ticket_price GROUP BY division",
+  "sql": "SELECT division, AVG(avg_tp) FROM t_2014_average_ticket_price GROUP BY division",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "original",
+  "question": "How many games have a ticket price under 100?",
+  "gold": "SELECT count(*) FROM t_2014_average_ticket_price WHERE avg_tp < 100",
+  "sql": "SELECT COUNT(*) FROM t_2014_average_ticket_price WHERE avg_tp < 100",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "original",
+  "question": "Which division has the highest average ticket price?",
+  "gold": "SELECT division FROM t_2014_average_ticket_price WHERE division IS NOT NULL GROUP BY division ORDER BY avg(avg_tp) DESC LIMIT 1",
+  "sql": "SELECT division FROM t_2014_average_ticket_price GROUP BY division ORDER BY AVG(avg_tp) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "original",
+  "question": "Show the 5 cheapest games with their prices",
+  "gold": "SELECT event, avg_tp FROM t_2014_average_ticket_price WHERE avg_tp IS NOT NULL ORDER BY avg_tp LIMIT 5",
+  "sql": "SELECT event, avg_tp FROM t_2014_average_ticket_price ORDER BY avg_tp LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "tidied",
+  "question": "What is the most expensive game?",
+  "gold": "SELECT event FROM t_2014_average_ticket_price ORDER BY avg_tp DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "tidied",
+  "question": "Average ticket price per division",
+  "gold": "SELECT division, avg(avg_tp) FROM t_2014_average_ticket_price GROUP BY division",
+  "sql": "SELECT division, AVG(avg_tp) FROM t_2014_average_ticket_price GROUP BY division",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "tidied",
+  "question": "How many games have a ticket price under 100?",
+  "gold": "SELECT count(*) FROM t_2014_average_ticket_price WHERE avg_tp < 100",
+  "sql": "SELECT COUNT(*) FROM t_2014_average_ticket_price WHERE avg_tp < 100",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "tidied",
+  "question": "Which division has the highest average ticket price?",
+  "gold": "SELECT division FROM t_2014_average_ticket_price WHERE division IS NOT NULL GROUP BY division ORDER BY avg(avg_tp) DESC LIMIT 1",
+  "sql": "SELECT division FROM t_2014_average_ticket_price GROUP BY division ORDER BY AVG(avg_tp) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "2014-average-ticket-price.csv",
+  "mode": "tidied",
+  "question": "Show the 5 cheapest games with their prices",
+  "gold": "SELECT event, avg_tp FROM t_2014_average_ticket_price WHERE avg_tp IS NOT NULL ORDER BY avg_tp LIMIT 5",
+  "sql": "SELECT event, avg_tp FROM t_2014_average_ticket_price ORDER BY avg_tp LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "original",
+  "question": "How many Avengers are female?",
+  "gold": "SELECT count(*) FROM avengers WHERE gender = 'FEMALE'",
+  "sql": "SELECT COUNT(*) FROM avengers WHERE gender = 'FEMALE'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "original",
+  "question": "Which Avenger has the most appearances?",
+  "gold": "SELECT name_alias FROM avengers ORDER BY appearances DESC LIMIT 1",
+  "sql": "SELECT name_alias FROM avengers ORDER BY appearances DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "original",
+  "question": "How many Avengers died at least once and came back?",
+  "gold": "SELECT count(*) FROM avengers WHERE death1 AND return1",
+  "sql": "SELECT COUNT(*) FROM avengers WHERE death1 OR return1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "original",
+  "question": "What's the average number of appearances for men and women?",
+  "gold": "SELECT gender, avg(appearances) FROM avengers GROUP BY gender",
+  "sql": "SELECT gender, AVG(appearances) FROM avengers WHERE gender IN ('MALE', 'FEMALE') GROUP BY gender",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "original",
+  "question": "How many Avengers joined in each year since 2010?",
+  "gold": "SELECT year, count(*) FROM avengers WHERE year >= 2010 GROUP BY year",
+  "sql": "SELECT year, COUNT(*) FROM avengers WHERE year >= 2010 GROUP BY year ORDER BY year",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "tidied",
+  "question": "How many Avengers are female?",
+  "gold": "SELECT count(*) FROM avengers WHERE gender = 'FEMALE'",
+  "sql": "SELECT COUNT(*) FROM avengers WHERE gender = 'FEMALE'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "tidied",
+  "question": "Which Avenger has the most appearances?",
+  "gold": "SELECT name_alias FROM avengers ORDER BY appearances DESC LIMIT 1",
+  "sql": "SELECT name_alias FROM avengers ORDER BY appearances DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "tidied",
+  "question": "How many Avengers died at least once and came back?",
+  "gold": "SELECT count(*) FROM avengers WHERE death1 AND return1",
+  "sql": "SELECT COUNT(*) FROM avengers WHERE death1 OR return1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "tidied",
+  "question": "What's the average number of appearances for men and women?",
+  "gold": "SELECT gender, avg(appearances) FROM avengers GROUP BY gender",
+  "sql": "SELECT gender, AVG(appearances) FROM avengers WHERE gender IN ('MALE', 'FEMALE') GROUP BY gender",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "avengers.csv",
+  "mode": "tidied",
+  "question": "How many Avengers joined in each year since 2010?",
+  "gold": "SELECT year, count(*) FROM avengers WHERE year >= 2010 GROUP BY year",
+  "sql": "SELECT year, COUNT(*) FROM avengers WHERE year >= 2010 GROUP BY year ORDER BY year",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "original",
+  "question": "How many rallies were held in Florida?",
+  "gold": "SELECT count(*) FROM trump WHERE state = 'FL'",
+  "sql": "SELECT COUNT(*) FROM trump WHERE state = 'FL'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "original",
+  "question": "Which state was visited the most?",
+  "gold": "SELECT state FROM trump GROUP BY state ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT state FROM trump GROUP BY state ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "original",
+  "question": "How many stops were there each month?",
+  "gold": "SELECT date_trunc('month', date) AS m, count(*) FROM trump GROUP BY m",
+  "sql": "SELECT date_trunc('month', date) AS month, COUNT(*) FROM trump WHERE date IS NOT NULL GROUP BY 1 ORDER BY 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'date_trunc(STRING_LITERAL, VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tdate_trunc(part VARCHAR, \"t"
+ },
+ {
+  "file": "trump.csv",
+  "mode": "original",
+  "question": "List the cities visited in November 2016",
+  "gold": "SELECT DISTINCT city FROM trump WHERE date >= '2016-11-01' AND date < '2016-12-01'",
+  "sql": "SELECT DISTINCT city FROM trump WHERE date LIKE '%11/%'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "original",
+  "question": "How many different cities were visited?",
+  "gold": "SELECT count(DISTINCT city) FROM trump",
+  "sql": "SELECT COUNT(DISTINCT city) FROM trump",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "tidied",
+  "question": "How many rallies were held in Florida?",
+  "gold": "SELECT count(*) FROM trump WHERE state = 'FL'",
+  "sql": "SELECT COUNT(*) FROM trump WHERE state = 'FL'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "tidied",
+  "question": "Which state was visited the most?",
+  "gold": "SELECT state FROM trump GROUP BY state ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT state FROM trump GROUP BY state ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "tidied",
+  "question": "How many stops were there each month?",
+  "gold": "SELECT date_trunc('month', date) AS m, count(*) FROM trump GROUP BY m",
+  "sql": "SELECT date_trunc('month', date) AS month, COUNT(*) FROM trump WHERE date IS NOT NULL GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "tidied",
+  "question": "List the cities visited in November 2016",
+  "gold": "SELECT DISTINCT city FROM trump WHERE date >= '2016-11-01' AND date < '2016-12-01'",
+  "sql": "SELECT DISTINCT city FROM trump WHERE date >= '2016-11-01' AND date < '2016-12-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump.csv",
+  "mode": "tidied",
+  "question": "How many different cities were visited?",
+  "gold": "SELECT count(DISTINCT city) FROM trump",
+  "sql": "SELECT COUNT(DISTINCT city) FROM trump",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "original",
+  "question": "What was the divorce rate for all 35-44 year olds in 2010?",
+  "gold": "SELECT all_3544 FROM divorce WHERE year = 2010",
+  "sql": "SELECT all_3544 FROM divorce WHERE year = 2010",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "original",
+  "question": "In which year was the poor_4554 rate highest?",
+  "gold": "SELECT year FROM divorce ORDER BY poor_4554 DESC LIMIT 1",
+  "sql": "SELECT year FROM divorce ORDER BY poor_4554 DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "original",
+  "question": "Show the year and the gap between poor_3544 and rich_3544",
+  "gold": "SELECT year, poor_3544 - rich_3544 FROM divorce",
+  "sql": "SELECT year, poor_3544 - rich_3544 FROM divorce",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "original",
+  "question": "What is the average all_4554 rate since 2000?",
+  "gold": "SELECT avg(all_4554) FROM divorce WHERE year >= 2000",
+  "sql": "SELECT AVG(all_4554) FROM divorce WHERE year >= 2000",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "original",
+  "question": "How many years are missing a value for gd_3544?",
+  "gold": "SELECT count(*) FROM divorce WHERE gd_3544 IS NULL",
+  "sql": "SELECT COUNT(*) FROM divorce WHERE gd_3544 IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "tidied",
+  "question": "What was the divorce rate for all 35-44 year olds in 2010?",
+  "gold": "SELECT all_3544 FROM divorce WHERE year = 2010",
+  "sql": "SELECT all_3544 FROM divorce WHERE year = 2010",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "tidied",
+  "question": "In which year was the poor_4554 rate highest?",
+  "gold": "SELECT year FROM divorce ORDER BY poor_4554 DESC LIMIT 1",
+  "sql": "SELECT year FROM divorce ORDER BY poor_4554 DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "tidied",
+  "question": "Show the year and the gap between poor_3544 and rich_3544",
+  "gold": "SELECT year, poor_3544 - rich_3544 FROM divorce",
+  "sql": "SELECT year, poor_3544 - rich_3544 FROM divorce",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "tidied",
+  "question": "What is the average all_4554 rate since 2000?",
+  "gold": "SELECT avg(all_4554) FROM divorce WHERE year >= 2000",
+  "sql": "SELECT AVG(all_4554) FROM divorce WHERE year >= 2000",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "divorce.csv",
+  "mode": "tidied",
+  "question": "How many years are missing a value for gd_3544?",
+  "gold": "SELECT count(*) FROM divorce WHERE gd_3544 IS NULL",
+  "sql": "SELECT COUNT(*) FROM divorce WHERE gd_3544 IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "original",
+  "question": "What is the average price of an SUV?",
+  "gold": "SELECT avg(price) FROM qatarcars WHERE type = 'SUV'",
+  "sql": "SELECT AVG(price) FROM qatarcars WHERE type = 'SUV'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "original",
+  "question": "Which 5 cars are the most expensive? Show make, model and price",
+  "gold": "SELECT make, model, price FROM qatarcars ORDER BY price DESC LIMIT 5",
+  "sql": "SELECT make, model, price FROM qatarcars ORDER BY price DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "original",
+  "question": "How many electric cars are there?",
+  "gold": "SELECT count(*) FROM qatarcars WHERE enginetype = 'Electric'",
+  "sql": "SELECT COUNT(*) FROM qatarcars WHERE enginetype = 'Electric'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "original",
+  "question": "Average horsepower by country of origin, highest first",
+  "gold": "SELECT origin, avg(horsepower) FROM qatarcars GROUP BY origin ORDER BY avg(horsepower) DESC",
+  "sql": "SELECT origin, AVG(horsepower) FROM qatarcars GROUP BY origin ORDER BY AVG(horsepower) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "original",
+  "question": "Which makes have at least 5 models listed?",
+  "gold": "SELECT make FROM qatarcars GROUP BY make HAVING count(*) >= 5",
+  "sql": "SELECT make FROM qatarcars GROUP BY make HAVING COUNT(*) >= 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "tidied",
+  "question": "What is the average price of an SUV?",
+  "gold": "SELECT avg(price) FROM qatarcars WHERE type = 'SUV'",
+  "sql": "SELECT AVG(price) FROM qatarcars WHERE type = 'SUV'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "tidied",
+  "question": "Which 5 cars are the most expensive? Show make, model and price",
+  "gold": "SELECT make, model, price FROM qatarcars ORDER BY price DESC LIMIT 5",
+  "sql": "SELECT make, model, price FROM qatarcars ORDER BY price DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "tidied",
+  "question": "How many electric cars are there?",
+  "gold": "SELECT count(*) FROM qatarcars WHERE enginetype = 'Electric'",
+  "sql": "SELECT COUNT(*) FROM qatarcars WHERE enginetype = 'Electric'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "tidied",
+  "question": "Average horsepower by country of origin, highest first",
+  "gold": "SELECT origin, avg(horsepower) FROM qatarcars GROUP BY origin ORDER BY avg(horsepower) DESC",
+  "sql": "SELECT origin, AVG(horsepower) FROM qatarcars GROUP BY origin ORDER BY AVG(horsepower) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "qatarcars.csv",
+  "mode": "tidied",
+  "question": "Which makes have at least 5 models listed?",
+  "gold": "SELECT make FROM qatarcars GROUP BY make HAVING count(*) >= 5",
+  "sql": "SELECT make FROM qatarcars GROUP BY make HAVING COUNT(*) >= 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "original",
+  "question": "Which fair had the most visitors?",
+  "gold": "SELECT name_of_exposition FROM worlds_fairs ORDER BY visitors DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT name_of_exposition FROM worlds_fairs ORDER BY visitors DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "original",
+  "question": "How many fairs has each country hosted?",
+  "gold": "SELECT country, count(*) FROM worlds_fairs GROUP BY country",
+  "sql": "SELECT country, COUNT(*) FROM worlds_fairs GROUP BY country",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "original",
+  "question": "What was the average cost of a World Expo?",
+  "gold": "SELECT avg(cost) FROM worlds_fairs WHERE category = 'World Expo'",
+  "sql": "SELECT AVG(cost) FROM worlds_fairs WHERE category = 'World Expo'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "original",
+  "question": "Which fairs were held in Paris, oldest first?",
+  "gold": "SELECT name_of_exposition FROM worlds_fairs WHERE city = 'Paris' ORDER BY start_year",
+  "sql": "SELECT name_of_exposition FROM worlds_fairs WHERE city = 'Paris' ORDER BY start_year",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "original",
+  "question": "How many fairs started after 1950?",
+  "gold": "SELECT count(*) FROM worlds_fairs WHERE start_year > 1950",
+  "sql": "SELECT COUNT(*) FROM worlds_fairs WHERE start_year > 1950",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "tidied",
+  "question": "Which fair had the most visitors?",
+  "gold": "SELECT name_of_exposition FROM worlds_fairs ORDER BY visitors DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT name_of_exposition FROM worlds_fairs ORDER BY visitors DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "tidied",
+  "question": "How many fairs has each country hosted?",
+  "gold": "SELECT country, count(*) FROM worlds_fairs GROUP BY country",
+  "sql": "SELECT country, COUNT(*) FROM worlds_fairs GROUP BY country",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "tidied",
+  "question": "What was the average cost of a World Expo?",
+  "gold": "SELECT avg(cost) FROM worlds_fairs WHERE category = 'World Expo'",
+  "sql": "SELECT AVG(cost) FROM worlds_fairs WHERE category = 'World Expo'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "tidied",
+  "question": "Which fairs were held in Paris, oldest first?",
+  "gold": "SELECT name_of_exposition FROM worlds_fairs WHERE city = 'Paris' ORDER BY start_year",
+  "sql": "SELECT name_of_exposition FROM worlds_fairs WHERE city = 'Paris' ORDER BY start_year",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "worlds_fairs.csv",
+  "mode": "tidied",
+  "question": "How many fairs started after 1950?",
+  "gold": "SELECT count(*) FROM worlds_fairs WHERE start_year > 1950",
+  "sql": "SELECT COUNT(*) FROM worlds_fairs WHERE start_year > 1950",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "original",
+  "question": "How many plastic bottles were collected in total?",
+  "gold": "SELECT sum(plastic_bottles) FROM trashwheel",
+  "sql": "SELECT SUM(plastic_bottles) FROM trashwheel",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'sum(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsum(arg DECIMAL) -> DECIMAL\n\tsum(arg BOOLEAN, /) -"
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "original",
+  "question": "Total weight collected by each wheel",
+  "gold": "SELECT name, sum(weight) FROM trashwheel GROUP BY name",
+  "sql": "SELECT name, SUM(weight) FROM trashwheel GROUP BY name",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "original",
+  "question": "Total weight per month in 2022, in date order",
+  "gold": "SELECT date_trunc('month', date) AS m, sum(weight) FROM trashwheel WHERE year(date) = 2022 GROUP BY m ORDER BY m",
+  "sql": "SELECT month, SUM(weight) FROM trashwheel WHERE year = 2022 GROUP BY month ORDER BY month",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "original",
+  "question": "On what date were the most cigarette butts collected?",
+  "gold": "SELECT date FROM trashwheel ORDER BY cigarette_butts DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT date FROM trashwheel ORDER BY cigarette_butts DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "original",
+  "question": "What was the average volume for Gwynnda Trash Wheel in July?",
+  "gold": "SELECT avg(volume) FROM trashwheel WHERE name = 'Gwynnda Trash Wheel' AND month = 'July'",
+  "sql": "SELECT AVG(volume) FROM trashwheel WHERE name = 'Gwynnda Trash Wheel' AND month = 'July'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "tidied",
+  "question": "How many plastic bottles were collected in total?",
+  "gold": "SELECT sum(plastic_bottles) FROM trashwheel",
+  "sql": "SELECT SUM(plastic_bottles) FROM trashwheel",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "tidied",
+  "question": "Total weight collected by each wheel",
+  "gold": "SELECT name, sum(weight) FROM trashwheel GROUP BY name",
+  "sql": "SELECT name, SUM(weight) FROM trashwheel GROUP BY name",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "tidied",
+  "question": "Total weight per month in 2022, in date order",
+  "gold": "SELECT date_trunc('month', date) AS m, sum(weight) FROM trashwheel WHERE year(date) = 2022 GROUP BY m ORDER BY m",
+  "sql": "SELECT month, SUM(weight) FROM trashwheel WHERE year = 2022 GROUP BY month ORDER BY month",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "tidied",
+  "question": "On what date were the most cigarette butts collected?",
+  "gold": "SELECT date FROM trashwheel ORDER BY cigarette_butts DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT date FROM trashwheel ORDER BY cigarette_butts DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trashwheel.csv",
+  "mode": "tidied",
+  "question": "What was the average volume for Gwynnda Trash Wheel in July?",
+  "gold": "SELECT avg(volume) FROM trashwheel WHERE name = 'Gwynnda Trash Wheel' AND month = 'July'",
+  "sql": "SELECT AVG(volume) FROM trashwheel WHERE name = 'Gwynnda Trash Wheel' AND month = 'July'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "original",
+  "question": "What is the average median household income in Virginia races?",
+  "gold": "SELECT avg(median_household_income) FROM special_elections WHERE state = 'Virginia'",
+  "sql": "SELECT AVG(median_household_income) FROM special_elections WHERE state = 'Virginia'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "original",
+  "question": "How many special elections took place in 2018?",
+  "gold": "SELECT count(*) FROM special_elections WHERE year(date) = 2018",
+  "sql": "SELECT COUNT(*) FROM special_elections WHERE date LIKE '%/18%'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "original",
+  "question": "Which race had the highest share of people with a bachelor's degree? Show state and race",
+  "gold": "SELECT state, race FROM special_elections ORDER BY percent_bachelor_s_degree_or_higher DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT state, race FROM special_elections ORDER BY percent_bachelor_s_degree_or_higher DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "original",
+  "question": "Number of elections per month in 2017",
+  "gold": "SELECT date_trunc('month', date) AS m, count(*) FROM special_elections WHERE year(date) = 2017 GROUP BY m",
+  "sql": "SELECT date_trunc('month', date) AS month, COUNT(*) FROM special_elections WHERE year(date) = 2017 GROUP BY 1 ORDER BY 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'year(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\t\"year\"(ts DATE) -> BIGINT\n\t\"year\"(ts INTERVAL) ->"
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "original",
+  "question": "Which states had more than 8 special elections?",
+  "gold": "SELECT state FROM special_elections GROUP BY state HAVING count(*) > 8",
+  "sql": "SELECT state FROM special_elections GROUP BY state HAVING COUNT(*) > 8",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "tidied",
+  "question": "What is the average median household income in Virginia races?",
+  "gold": "SELECT avg(median_household_income) FROM special_elections WHERE state = 'Virginia'",
+  "sql": "SELECT AVG(median_household_income) FROM special_elections WHERE state = 'Virginia'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "tidied",
+  "question": "How many special elections took place in 2018?",
+  "gold": "SELECT count(*) FROM special_elections WHERE year(date) = 2018",
+  "sql": "SELECT COUNT(*) FROM special_elections WHERE date >= '2018-01-01' AND date < '2019-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "tidied",
+  "question": "Which race had the highest share of people with a bachelor's degree? Show state and race",
+  "gold": "SELECT state, race FROM special_elections ORDER BY percent_bachelor_s_degree_or_higher DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT state, race FROM special_elections ORDER BY percent_bachelor_s_degree_or_higher DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "tidied",
+  "question": "Number of elections per month in 2017",
+  "gold": "SELECT date_trunc('month', date) AS m, count(*) FROM special_elections WHERE year(date) = 2017 GROUP BY m",
+  "sql": "SELECT date_trunc('month', date) AS month, COUNT(*) FROM special_elections WHERE year(date) = 2017 GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "special-elections.csv",
+  "mode": "tidied",
+  "question": "Which states had more than 8 special elections?",
+  "gold": "SELECT state FROM special_elections GROUP BY state HAVING count(*) > 8",
+  "sql": "SELECT state FROM special_elections GROUP BY state HAVING COUNT(*) > 8",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "original",
+  "question": "How many speeches did each president give?",
+  "gold": "SELECT president_name, count(*) FROM commencement_speeches GROUP BY president_name",
+  "sql": "SELECT president_name, COUNT(*) FROM commencement_speeches GROUP BY president_name",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "original",
+  "question": "When was the first speech?",
+  "gold": "SELECT min(date) FROM commencement_speeches",
+  "sql": "SELECT MIN(date) FROM commencement_speeches",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "original",
+  "question": "How many speeches were given in the 1990s?",
+  "gold": "SELECT count(*) FROM commencement_speeches WHERE year(date) BETWEEN 1990 AND 1999",
+  "sql": "SELECT COUNT(*) FROM commencement_speeches WHERE year(date) BETWEEN 1990 AND 1999",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'year(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\t\"year\"(ts DATE) -> BIGINT\n\t\"year\"(ts INTERVAL) ->"
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "original",
+  "question": "Which state hosted the most speeches?",
+  "gold": "SELECT state FROM commencement_speeches WHERE state IS NOT NULL GROUP BY state ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT state FROM commencement_speeches GROUP BY state ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "original",
+  "question": "List the speeches Barack Obama gave in 2010 with their dates",
+  "gold": "SELECT title, date FROM commencement_speeches WHERE president_name = 'Barack Obama' AND year(date) = 2010",
+  "sql": "SELECT title, date FROM commencement_speeches WHERE president_name = 'Barack Obama' AND year(date) = 2010",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'year(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\t\"year\"(ts DATE) -> BIGINT\n\t\"year\"(ts INTERVAL) ->"
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "tidied",
+  "question": "How many speeches did each president give?",
+  "gold": "SELECT president_name, count(*) FROM commencement_speeches GROUP BY president_name",
+  "sql": "SELECT president_name, COUNT(*) FROM commencement_speeches GROUP BY president_name",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "tidied",
+  "question": "When was the first speech?",
+  "gold": "SELECT min(date) FROM commencement_speeches",
+  "sql": "SELECT MIN(date) FROM commencement_speeches",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "tidied",
+  "question": "How many speeches were given in the 1990s?",
+  "gold": "SELECT count(*) FROM commencement_speeches WHERE year(date) BETWEEN 1990 AND 1999",
+  "sql": "SELECT COUNT(*) FROM commencement_speeches WHERE year(date) BETWEEN 1990 AND 1999",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "tidied",
+  "question": "Which state hosted the most speeches?",
+  "gold": "SELECT state FROM commencement_speeches WHERE state IS NOT NULL GROUP BY state ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT state FROM commencement_speeches GROUP BY state ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "commencement_speeches.csv",
+  "mode": "tidied",
+  "question": "List the speeches Barack Obama gave in 2010 with their dates",
+  "gold": "SELECT title, date FROM commencement_speeches WHERE president_name = 'Barack Obama' AND year(date) = 2010",
+  "sql": "SELECT title, date FROM commencement_speeches WHERE president_name = 'Barack Obama' AND year(date) = 2010",
+  "ok": true,
+  "extra": false,
+  "error": null
+ }
+]

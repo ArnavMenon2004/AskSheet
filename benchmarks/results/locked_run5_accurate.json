@@ -1,0 +1,3002 @@
+[
+ {
+  "file": "russia-investigation.csv",
+  "mode": "original",
+  "question": "How many people were pardoned?",
+  "gold": "SELECT count(DISTINCT name) FROM russia_investigation WHERE pardoned",
+  "sql": "SELECT COUNT(*) FROM russia_investigation WHERE pardoned",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "original",
+  "question": "How many entries are there for each investigation, most first?",
+  "gold": "SELECT investigation, count(*) FROM russia_investigation GROUP BY investigation ORDER BY count(*) DESC",
+  "sql": "SELECT investigation, COUNT(*) FROM russia_investigation GROUP BY investigation ORDER BY COUNT(*) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "original",
+  "question": "Which investigation lasted the longest?",
+  "gold": "SELECT investigation FROM russia_investigation ORDER BY investigation_days DESC LIMIT 1",
+  "sql": "SELECT investigation FROM russia_investigation ORDER BY investigation_days DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "original",
+  "question": "How many guilty pleas were there under Bill Clinton?",
+  "gold": "SELECT count(*) FROM russia_investigation WHERE type = 'guilty-plea' AND president = 'Bill Clinton'",
+  "sql": "SELECT COUNT(*) FROM russia_investigation WHERE president = 'Bill Clinton' AND type = 'guilty-plea'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "original",
+  "question": "Which investigations have no end date?",
+  "gold": "SELECT DISTINCT investigation FROM russia_investigation WHERE investigation_end IS NULL",
+  "sql": "SELECT investigation FROM russia_investigation WHERE investigation_end IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "original",
+  "question": "What is the average number of days to indictment in the watergate investigation?",
+  "gold": "SELECT avg(indictment_days) FROM russia_investigation WHERE investigation = 'watergate'",
+  "sql": "SELECT AVG(indictment_days) FROM russia_investigation WHERE investigation = 'watergate'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "tidied",
+  "question": "How many people were pardoned?",
+  "gold": "SELECT count(DISTINCT name) FROM russia_investigation WHERE pardoned",
+  "sql": "SELECT COUNT(*) FROM russia_investigation WHERE pardoned",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "tidied",
+  "question": "How many entries are there for each investigation, most first?",
+  "gold": "SELECT investigation, count(*) FROM russia_investigation GROUP BY investigation ORDER BY count(*) DESC",
+  "sql": "SELECT investigation, COUNT(*) FROM russia_investigation GROUP BY investigation ORDER BY COUNT(*) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "tidied",
+  "question": "Which investigation lasted the longest?",
+  "gold": "SELECT investigation FROM russia_investigation ORDER BY investigation_days DESC LIMIT 1",
+  "sql": "SELECT investigation FROM russia_investigation ORDER BY investigation_days DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "tidied",
+  "question": "How many guilty pleas were there under Bill Clinton?",
+  "gold": "SELECT count(*) FROM russia_investigation WHERE type = 'guilty-plea' AND president = 'Bill Clinton'",
+  "sql": "SELECT COUNT(*) FROM russia_investigation WHERE president = 'Bill Clinton' AND type = 'guilty-plea'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "tidied",
+  "question": "Which investigations have no end date?",
+  "gold": "SELECT DISTINCT investigation FROM russia_investigation WHERE investigation_end IS NULL",
+  "sql": "SELECT investigation FROM russia_investigation WHERE investigation_end IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "russia-investigation.csv",
+  "mode": "tidied",
+  "question": "What is the average number of days to indictment in the watergate investigation?",
+  "gold": "SELECT avg(indictment_days) FROM russia_investigation WHERE investigation = 'watergate'",
+  "sql": "SELECT AVG(indictment_days) FROM russia_investigation WHERE investigation = 'watergate'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "original",
+  "question": "How many appointees did each president have?",
+  "gold": "SELECT president, count(*) FROM cabinet_turnover GROUP BY president",
+  "sql": "SELECT president, COUNT(*) FROM cabinet_turnover GROUP BY president",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "original",
+  "question": "How many women served under Obama?",
+  "gold": "SELECT count(*) FROM cabinet_turnover WHERE president = 'Obama' AND gender = 'Female'",
+  "sql": "SELECT COUNT(*) FROM cabinet_turnover WHERE president = 'Obama' AND gender = 'Female'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "original",
+  "question": "Which position has had the most appointees?",
+  "gold": "SELECT position_value FROM cabinet_turnover GROUP BY position_value ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT position_value FROM cabinet_turnover GROUP BY position_value ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "original",
+  "question": "Who are still in office?",
+  "gold": "SELECT appointee FROM cabinet_turnover WHERE end_date = 'Still in office'",
+  "sql": "SELECT president FROM cabinet_turnover WHERE end_date IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "original",
+  "question": "Who left on the earliest departure day under Trump?",
+  "gold": "SELECT appointee FROM cabinet_turnover WHERE president = 'Trump' ORDER BY departure_day NULLS LAST LIMIT 1",
+  "sql": "SELECT president FROM cabinet_turnover WHERE president = 'Trump' ORDER BY departure_day LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "original",
+  "question": "What percentage of all appointees are women?",
+  "gold": "SELECT 100.0 * count(*) FILTER (gender = 'Female') / count(*) FROM cabinet_turnover",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE gender = 'Female') / COUNT(*) FROM cabinet_turnover",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "tidied",
+  "question": "How many appointees did each president have?",
+  "gold": "SELECT president, count(*) FROM cabinet_turnover GROUP BY president",
+  "sql": "SELECT president, COUNT(*) FROM cabinet_turnover GROUP BY president",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "tidied",
+  "question": "How many women served under Obama?",
+  "gold": "SELECT count(*) FROM cabinet_turnover WHERE president = 'Obama' AND gender = 'Female'",
+  "sql": "SELECT COUNT(*) FROM cabinet_turnover WHERE president = 'Obama' AND gender = 'Female'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "tidied",
+  "question": "Which position has had the most appointees?",
+  "gold": "SELECT position_value FROM cabinet_turnover GROUP BY position_value ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT position_value FROM cabinet_turnover GROUP BY position_value ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "tidied",
+  "question": "Who are still in office?",
+  "gold": "SELECT appointee FROM cabinet_turnover WHERE end_date = 'Still in office'",
+  "sql": "SELECT president FROM cabinet_turnover WHERE end_date IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "tidied",
+  "question": "Who left on the earliest departure day under Trump?",
+  "gold": "SELECT appointee FROM cabinet_turnover WHERE president = 'Trump' ORDER BY departure_day NULLS LAST LIMIT 1",
+  "sql": "SELECT president FROM cabinet_turnover WHERE president = 'Trump' ORDER BY departure_day LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cabinet-turnover.csv",
+  "mode": "tidied",
+  "question": "What percentage of all appointees are women?",
+  "gold": "SELECT 100.0 * count(*) FILTER (gender = 'Female') / count(*) FROM cabinet_turnover",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE gender = 'Female') / COUNT(*) FROM cabinet_turnover",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "original",
+  "question": "How many biopics are about musicians?",
+  "gold": "SELECT count(*) FROM biopics WHERE type_of_subject = 'Musician'",
+  "sql": "SELECT COUNT(*) FROM biopics WHERE type_of_subject = 'Musicians'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "original",
+  "question": "Which director made the most biopics?",
+  "gold": "SELECT director FROM biopics GROUP BY director ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT director FROM biopics GROUP BY director ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "original",
+  "question": "Number of biopics released each year since 2005, in order",
+  "gold": "SELECT year_release, count(*) FROM biopics WHERE year_release >= 2005 GROUP BY year_release ORDER BY year_release",
+  "sql": "SELECT year_release, COUNT(*) FROM biopics WHERE year_release >= 2005 GROUP BY year_release ORDER BY year_release",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "original",
+  "question": "How many biopics have a female subject?",
+  "gold": "SELECT count(*) FROM biopics WHERE subject_sex = 'Female'",
+  "sql": "SELECT COUNT(*) FROM biopics WHERE subject_sex = 'Female'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "original",
+  "question": "Which 3 films made the most at the box office?",
+  "gold": "SELECT title FROM biopics WHERE box_office IS NOT NULL ORDER BY CASE WHEN box_office LIKE '%M' THEN 1e6 WHEN box_office LIKE '%K' THEN 1e3 ELSE 1 END * TRY_CAST(regexp_replace(box_office, '[^0-9.]', '', 'g') AS DOUBLE) DESC NULLS LAST LIMIT 3",
+  "sql": "SELECT title FROM biopics ORDER BY box_office DESC LIMIT 3",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "original",
+  "question": "What are the 5 most common subject types?",
+  "gold": "SELECT type_of_subject FROM biopics GROUP BY type_of_subject ORDER BY count(*) DESC LIMIT 5",
+  "sql": "SELECT type_of_subject FROM biopics GROUP BY type_of_subject ORDER BY COUNT(*) DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "tidied",
+  "question": "How many biopics are about musicians?",
+  "gold": "SELECT count(*) FROM biopics WHERE type_of_subject = 'Musician'",
+  "sql": "SELECT COUNT(*) FROM biopics WHERE type_of_subject = 'Musicians'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "tidied",
+  "question": "Which director made the most biopics?",
+  "gold": "SELECT director FROM biopics GROUP BY director ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT director FROM biopics GROUP BY director ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "tidied",
+  "question": "Number of biopics released each year since 2005, in order",
+  "gold": "SELECT year_release, count(*) FROM biopics WHERE year_release >= 2005 GROUP BY year_release ORDER BY year_release",
+  "sql": "SELECT year_release, COUNT(*) FROM biopics WHERE year_release >= 2005 GROUP BY year_release ORDER BY year_release",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "tidied",
+  "question": "How many biopics have a female subject?",
+  "gold": "SELECT count(*) FROM biopics WHERE subject_sex = 'Female'",
+  "sql": "SELECT COUNT(*) FROM biopics WHERE subject_sex = 'Female'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "tidied",
+  "question": "Which 3 films made the most at the box office?",
+  "gold": "SELECT title FROM biopics WHERE box_office IS NOT NULL ORDER BY CASE WHEN box_office LIKE '%M' THEN 1e6 WHEN box_office LIKE '%K' THEN 1e3 ELSE 1 END * TRY_CAST(regexp_replace(box_office, '[^0-9.]', '', 'g') AS DOUBLE) DESC NULLS LAST LIMIT 3",
+  "sql": "SELECT title FROM biopics ORDER BY box_office DESC LIMIT 3",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "biopics.csv",
+  "mode": "tidied",
+  "question": "What are the 5 most common subject types?",
+  "gold": "SELECT type_of_subject FROM biopics GROUP BY type_of_subject ORDER BY count(*) DESC LIMIT 5",
+  "sql": "SELECT type_of_subject FROM biopics GROUP BY type_of_subject ORDER BY COUNT(*) DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "original",
+  "question": "How many suspensions were for PEDs?",
+  "gold": "SELECT count(*) FROM nfl_suspensions_data WHERE category = 'PEDs'",
+  "sql": "SELECT COUNT(*) FROM nfl_suspensions_data WHERE category = 'PEDs'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "original",
+  "question": "Which team has the most suspensions?",
+  "gold": "SELECT team FROM nfl_suspensions_data GROUP BY team ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT team FROM nfl_suspensions_data GROUP BY team ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "original",
+  "question": "Suspensions per year since 2010",
+  "gold": "SELECT year, count(*) FROM nfl_suspensions_data WHERE year >= 2010 GROUP BY year",
+  "sql": "SELECT year, COUNT(*) FROM nfl_suspensions_data WHERE year >= 2010 GROUP BY year ORDER BY year",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: SELECT year, COUNT(*) FROM nfl_suspensions_data WHERE year >= 2010 GROUP BY year OR"
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "original",
+  "question": "Which players were suspended indefinitely?",
+  "gold": "SELECT name FROM nfl_suspensions_data WHERE games = 'Indef.'",
+  "sql": "SELECT name FROM nfl_suspensions_data WHERE games = 'indefinite'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "original",
+  "question": "What is the average length in games of a personal conduct suspension, leaving out indefinite ones?",
+  "gold": "SELECT avg(TRY_CAST(games AS DOUBLE)) FROM nfl_suspensions_data WHERE category = 'Personal conduct'",
+  "sql": "SELECT AVG(games) FROM nfl_suspensions_data WHERE category = 'Personal conduct' AND year NOT IN (SELECT year FROM nfl_suspensions_data WHERE category = 'Personal conduct' GROUP BY year HAVING COUNT(*) > 1)",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "original",
+  "question": "Which players were suspended more than once?",
+  "gold": "SELECT name FROM nfl_suspensions_data GROUP BY name HAVING count(*) > 1",
+  "sql": "SELECT name FROM nfl_suspensions_data GROUP BY name HAVING COUNT(*) > 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "tidied",
+  "question": "How many suspensions were for PEDs?",
+  "gold": "SELECT count(*) FROM nfl_suspensions_data WHERE category = 'PEDs'",
+  "sql": "SELECT COUNT(*) FROM nfl_suspensions_data WHERE category = 'PEDs'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "tidied",
+  "question": "Which team has the most suspensions?",
+  "gold": "SELECT team FROM nfl_suspensions_data GROUP BY team ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT team FROM nfl_suspensions_data GROUP BY team ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "tidied",
+  "question": "Suspensions per year since 2010",
+  "gold": "SELECT year, count(*) FROM nfl_suspensions_data WHERE year >= 2010 GROUP BY year",
+  "sql": "SELECT year, COUNT(*) FROM nfl_suspensions_data WHERE year >= 2010 GROUP BY year ORDER BY year",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "tidied",
+  "question": "Which players were suspended indefinitely?",
+  "gold": "SELECT name FROM nfl_suspensions_data WHERE games = 'Indef.'",
+  "sql": "SELECT name FROM nfl_suspensions_data WHERE games = 'indefinitely'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "tidied",
+  "question": "What is the average length in games of a personal conduct suspension, leaving out indefinite ones?",
+  "gold": "SELECT avg(TRY_CAST(games AS DOUBLE)) FROM nfl_suspensions_data WHERE category = 'Personal conduct'",
+  "sql": "SELECT AVG(games) FROM nfl_suspensions_data WHERE category = 'Personal conduct' AND desc_value <> 'Indefinite'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "nfl-suspensions-data.csv",
+  "mode": "tidied",
+  "question": "Which players were suspended more than once?",
+  "gold": "SELECT name FROM nfl_suspensions_data GROUP BY name HAVING count(*) > 1",
+  "sql": "SELECT name FROM nfl_suspensions_data GROUP BY name HAVING COUNT(*) > 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "original",
+  "question": "Which candy has the highest win percentage?",
+  "gold": "SELECT competitorname FROM candy_data ORDER BY winpercent DESC LIMIT 1",
+  "sql": "SELECT competitorname FROM candy_data ORDER BY winpercent DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "original",
+  "question": "How many candies contain both chocolate and caramel?",
+  "gold": "SELECT count(*) FROM candy_data WHERE chocolate = 1 AND caramel = 1",
+  "sql": "SELECT COUNT(*) FROM candy_data WHERE chocolate = 1 AND caramel = 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "original",
+  "question": "What is the average win percentage for chocolate candies compared with the rest?",
+  "gold": "SELECT chocolate, avg(winpercent) FROM candy_data GROUP BY chocolate",
+  "sql": "SELECT AVG(winpercent) FROM candy_data WHERE chocolate > 0",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "original",
+  "question": "List the fruity candies with a win percentage above 60",
+  "gold": "SELECT competitorname FROM candy_data WHERE fruity = 1 AND winpercent > 60",
+  "sql": "SELECT competitorname FROM candy_data WHERE fruity > 60",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "original",
+  "question": "Top 5 candies by sugar percent",
+  "gold": "SELECT competitorname FROM candy_data ORDER BY sugarpercent DESC LIMIT 5",
+  "sql": "SELECT competitorname FROM candy_data ORDER BY sugarpercent DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "original",
+  "question": "How many candies have a higher win percentage than average?",
+  "gold": "SELECT count(*) FROM candy_data WHERE winpercent > (SELECT avg(winpercent) FROM candy_data)",
+  "sql": "SELECT COUNT(*) FROM candy_data WHERE winpercent > (SELECT AVG(winpercent) FROM candy_data)",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "tidied",
+  "question": "Which candy has the highest win percentage?",
+  "gold": "SELECT competitorname FROM candy_data ORDER BY winpercent DESC LIMIT 1",
+  "sql": "SELECT competitorname FROM candy_data ORDER BY winpercent DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "tidied",
+  "question": "How many candies contain both chocolate and caramel?",
+  "gold": "SELECT count(*) FROM candy_data WHERE chocolate = 1 AND caramel = 1",
+  "sql": "SELECT COUNT(*) FROM candy_data WHERE chocolate = 1 AND caramel = 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "tidied",
+  "question": "What is the average win percentage for chocolate candies compared with the rest?",
+  "gold": "SELECT chocolate, avg(winpercent) FROM candy_data GROUP BY chocolate",
+  "sql": "SELECT AVG(winpercent) FROM candy_data WHERE chocolate > 0",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "tidied",
+  "question": "List the fruity candies with a win percentage above 60",
+  "gold": "SELECT competitorname FROM candy_data WHERE fruity = 1 AND winpercent > 60",
+  "sql": "SELECT competitorname FROM candy_data WHERE fruity > 60",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "tidied",
+  "question": "Top 5 candies by sugar percent",
+  "gold": "SELECT competitorname FROM candy_data ORDER BY sugarpercent DESC LIMIT 5",
+  "sql": "SELECT competitorname FROM candy_data ORDER BY sugarpercent DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "candy-data.csv",
+  "mode": "tidied",
+  "question": "How many candies have a higher win percentage than average?",
+  "gold": "SELECT count(*) FROM candy_data WHERE winpercent > (SELECT avg(winpercent) FROM candy_data)",
+  "sql": "SELECT COUNT(*) FROM candy_data WHERE winpercent > (SELECT AVG(winpercent) FROM candy_data)",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "Which major has the highest median salary?",
+  "gold": "SELECT major FROM recent_grads ORDER BY median DESC LIMIT 1",
+  "sql": "SELECT major FROM recent_grads ORDER BY median DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "Total number of graduates by major category, largest first",
+  "gold": "SELECT major_category, sum(total) FROM recent_grads GROUP BY major_category ORDER BY sum(total) DESC",
+  "sql": "SELECT major_category, SUM(total) FROM recent_grads GROUP BY major_category ORDER BY SUM(total) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "Which 5 majors have the highest unemployment rate?",
+  "gold": "SELECT major FROM recent_grads ORDER BY unemployment_rate DESC LIMIT 5",
+  "sql": "SELECT major FROM recent_grads ORDER BY unemployment_rate DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "How many majors are more than 80% women?",
+  "gold": "SELECT count(*) FROM recent_grads WHERE share_women > 0.8",
+  "sql": "SELECT COUNT(*) FROM recent_grads WHERE share_women > 0.8",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "What is the average median salary for engineering majors?",
+  "gold": "SELECT avg(median) FROM recent_grads WHERE major_category = 'Engineering'",
+  "sql": "SELECT AVG(median) FROM recent_grads WHERE major_category = 'Engineering'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "Which major categories have an average median salary above 40000?",
+  "gold": "SELECT major_category FROM recent_grads GROUP BY major_category HAVING avg(median) > 40000",
+  "sql": "SELECT major_category FROM recent_grads GROUP BY major_category HAVING AVG(median) > 40000",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "original",
+  "question": "Which business majors have more men than women?",
+  "gold": "SELECT major FROM recent_grads WHERE major_category = 'Business' AND men > women",
+  "sql": "SELECT major FROM recent_grads WHERE men > women",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "Which major has the highest median salary?",
+  "gold": "SELECT major FROM recent_grads ORDER BY median DESC LIMIT 1",
+  "sql": "SELECT major FROM recent_grads ORDER BY median DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "Total number of graduates by major category, largest first",
+  "gold": "SELECT major_category, sum(total) FROM recent_grads GROUP BY major_category ORDER BY sum(total) DESC",
+  "sql": "SELECT major_category, SUM(total) FROM recent_grads GROUP BY major_category ORDER BY SUM(total) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "Which 5 majors have the highest unemployment rate?",
+  "gold": "SELECT major FROM recent_grads ORDER BY unemployment_rate DESC LIMIT 5",
+  "sql": "SELECT major FROM recent_grads ORDER BY unemployment_rate DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "How many majors are more than 80% women?",
+  "gold": "SELECT count(*) FROM recent_grads WHERE share_women > 0.8",
+  "sql": "SELECT COUNT(*) FROM recent_grads WHERE share_women > 0.8",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "What is the average median salary for engineering majors?",
+  "gold": "SELECT avg(median) FROM recent_grads WHERE major_category = 'Engineering'",
+  "sql": "SELECT AVG(median) FROM recent_grads WHERE major_category = 'Engineering'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "Which major categories have an average median salary above 40000?",
+  "gold": "SELECT major_category FROM recent_grads GROUP BY major_category HAVING avg(median) > 40000",
+  "sql": "SELECT major_category FROM recent_grads GROUP BY major_category HAVING AVG(median) > 40000",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "recent-grads.csv",
+  "mode": "tidied",
+  "question": "Which business majors have more men than women?",
+  "gold": "SELECT major FROM recent_grads WHERE major_category = 'Business' AND men > women",
+  "sql": "SELECT major FROM recent_grads WHERE men > women",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "original",
+  "question": "Which school has the fastest fight song?",
+  "gold": "SELECT school FROM fight_songs ORDER BY bpm DESC LIMIT 1",
+  "sql": "SELECT school FROM fight_songs ORDER BY number_fights LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "original",
+  "question": "Average song length in seconds per conference",
+  "gold": "SELECT conference, avg(sec_duration) FROM fight_songs GROUP BY conference",
+  "sql": "SELECT conference, AVG(sec_duration) FROM fight_songs GROUP BY conference",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "original",
+  "question": "How many songs were written by a student?",
+  "gold": "SELECT count(*) FROM fight_songs WHERE student_writer = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM fight_songs WHERE student_writer = 'Yes'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "original",
+  "question": "Which songs were written before 1905? Show school, song and year",
+  "gold": "SELECT school, song_name, year FROM fight_songs WHERE year < 1905",
+  "sql": "SELECT school, song_name, year FROM fight_songs WHERE year < 1905 ORDER BY year DESC",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: SELECT school, song_name, year FROM fight_songs WHERE year < 1905 ORDER BY year DES"
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "original",
+  "question": "How many SEC songs mention victory?",
+  "gold": "SELECT count(*) FROM fight_songs WHERE conference = 'SEC' AND victory",
+  "sql": "SELECT COUNT(*) FROM fight_songs WHERE conference = 'SEC' AND victory",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "original",
+  "question": "Which school uses the word fight the most times?",
+  "gold": "SELECT school FROM fight_songs ORDER BY number_fights DESC LIMIT 1",
+  "sql": "SELECT school FROM fight_songs GROUP BY school ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "tidied",
+  "question": "Which school has the fastest fight song?",
+  "gold": "SELECT school FROM fight_songs ORDER BY bpm DESC LIMIT 1",
+  "sql": "SELECT school FROM fight_songs ORDER BY number_fights LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "tidied",
+  "question": "Average song length in seconds per conference",
+  "gold": "SELECT conference, avg(sec_duration) FROM fight_songs GROUP BY conference",
+  "sql": "SELECT conference, AVG(sec_duration) FROM fight_songs GROUP BY conference",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "tidied",
+  "question": "How many songs were written by a student?",
+  "gold": "SELECT count(*) FROM fight_songs WHERE student_writer = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM fight_songs WHERE student_writer = 'Yes'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "tidied",
+  "question": "Which songs were written before 1905? Show school, song and year",
+  "gold": "SELECT school, song_name, year FROM fight_songs WHERE year < 1905",
+  "sql": "SELECT school, song_name, year FROM fight_songs WHERE year < 1905 ORDER BY year DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "tidied",
+  "question": "How many SEC songs mention victory?",
+  "gold": "SELECT count(*) FROM fight_songs WHERE conference = 'SEC' AND victory",
+  "sql": "SELECT COUNT(*) FROM fight_songs WHERE conference = 'SEC' AND victory",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fight-songs.csv",
+  "mode": "tidied",
+  "question": "Which school uses the word fight the most times?",
+  "gold": "SELECT school FROM fight_songs ORDER BY number_fights DESC LIMIT 1",
+  "sql": "SELECT school FROM fight_songs GROUP BY school ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "original",
+  "question": "How many foul balls were there of each type of hit?",
+  "gold": "SELECT type_of_hit, count(*) FROM foul_balls GROUP BY type_of_hit",
+  "sql": "SELECT type_of_hit, COUNT(*) FROM foul_balls GROUP BY type_of_hit",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "original",
+  "question": "What is the average exit velocity of line drives?",
+  "gold": "SELECT avg(exit_velocity) FROM foul_balls WHERE type_of_hit = 'Line'",
+  "sql": "SELECT AVG(exit_velocity) FROM foul_balls WHERE type_of_hit = 'Line'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "original",
+  "question": "Which matchup had the most foul balls?",
+  "gold": "SELECT matchup FROM foul_balls GROUP BY matchup ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT matchup FROM foul_balls GROUP BY matchup ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "original",
+  "question": "How many foul balls have no exit velocity recorded?",
+  "gold": "SELECT count(*) FROM foul_balls WHERE exit_velocity IS NULL",
+  "sql": "SELECT COUNT(*) FROM foul_balls WHERE exit_velocity IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "original",
+  "question": "What was the fastest exit velocity in each used zone?",
+  "gold": "SELECT used_zone, max(exit_velocity) FROM foul_balls GROUP BY used_zone",
+  "sql": "SELECT used_zone, MIN(exit_velocity) FROM foul_balls GROUP BY used_zone",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "original",
+  "question": "How many foul balls were hit in April 2019?",
+  "gold": "SELECT count(*) FROM foul_balls WHERE game_date >= '2019-04-01' AND game_date < '2019-05-01'",
+  "sql": "SELECT COUNT(*) FROM foul_balls WHERE game_date >= '2019-04-01' AND game_date < '2019-05-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "tidied",
+  "question": "How many foul balls were there of each type of hit?",
+  "gold": "SELECT type_of_hit, count(*) FROM foul_balls GROUP BY type_of_hit",
+  "sql": "SELECT type_of_hit, COUNT(*) FROM foul_balls GROUP BY type_of_hit",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "tidied",
+  "question": "What is the average exit velocity of line drives?",
+  "gold": "SELECT avg(exit_velocity) FROM foul_balls WHERE type_of_hit = 'Line'",
+  "sql": "SELECT AVG(exit_velocity) FROM foul_balls WHERE type_of_hit = 'Line'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "tidied",
+  "question": "Which matchup had the most foul balls?",
+  "gold": "SELECT matchup FROM foul_balls GROUP BY matchup ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT matchup FROM foul_balls GROUP BY matchup ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "tidied",
+  "question": "How many foul balls have no exit velocity recorded?",
+  "gold": "SELECT count(*) FROM foul_balls WHERE exit_velocity IS NULL",
+  "sql": "SELECT COUNT(*) FROM foul_balls WHERE exit_velocity IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "tidied",
+  "question": "What was the fastest exit velocity in each used zone?",
+  "gold": "SELECT used_zone, max(exit_velocity) FROM foul_balls GROUP BY used_zone",
+  "sql": "SELECT used_zone, MIN(exit_velocity) FROM foul_balls GROUP BY used_zone",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "foul-balls.csv",
+  "mode": "tidied",
+  "question": "How many foul balls were hit in April 2019?",
+  "gold": "SELECT count(*) FROM foul_balls WHERE game_date >= '2019-04-01' AND game_date < '2019-05-01'",
+  "sql": "SELECT COUNT(*) FROM foul_balls WHERE game_date >= '2019-04-01' AND game_date < '2019-05-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "original",
+  "question": "How many people eat steak?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE do_you_eat_steak = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE do_you_eat_steak",
+  "ok": false,
+  "extra": false,
+  "error": "Conversion Error: Could not convert string 'Response' to BOOL when casting from source column do_you_eat_steak\n\nLINE 1: SELECT COUNT(*) FROM steak_risk_survey WHERE do_you_eat_steak\n                  "
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "original",
+  "question": "What is the most popular way to have steak prepared?",
+  "gold": "SELECT how_do_you_like_your_steak_prepared FROM steak_risk_survey WHERE how_do_you_like_your_steak_prepared IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT how_do_you_like_your_steak_prepared FROM steak_risk_survey GROUP BY how_do_you_like_your_steak_prepared ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "original",
+  "question": "How many smokers also gamble?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE do_you_ever_smoke_cigarettes = 'Yes' AND do_you_ever_gamble = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE do_you_ever_smoke_cigarettes = 'Yes' AND do_you_ever_gamble = 'Yes'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "original",
+  "question": "How many women have been skydiving?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE gender = 'Female' AND have_you_ever_been_skydiving = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE gender = 'Female' AND have_you_ever_skydiving = 'Yes'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"have_you_ever_skydiving\" not found in FROM clause!\nCandidate bindings: \"have_you_ever_been_skydiving\", \"have_you_ever_cheated_on_your_significant_other\", \"do_you_ever_"
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "original",
+  "question": "How many people in the Pacific region said they cheated on their partner?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE location_census_region = 'Pacific' AND have_you_ever_cheated_on_your_significant_other = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE location_census_region = 'Pacific' AND do_you_have_ever_cheated_on_your_significant_other = 'Yes'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"do_you_have_ever_cheated_on_your_significant_other\" not found in FROM clause!\nCandidate bindings: \"have_you_ever_cheated_on_your_significant_other\", \"do_you_ever_drive"
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "original",
+  "question": "How many people aged 18-29 drink alcohol?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE age = '18-29' AND do_you_ever_drink_alcohol = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE age BETWEEN '18-29' AND 'Response' AND do_you_ever_drink_alcohol = 'Yes'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "tidied",
+  "question": "How many people eat steak?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE do_you_eat_steak = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE do_you_eat_steak",
+  "ok": false,
+  "extra": false,
+  "error": "Conversion Error: Could not convert string 'Response' to BOOL when casting from source column do_you_eat_steak\n\nLINE 1: SELECT COUNT(*) FROM steak_risk_survey WHERE do_you_eat_steak\n                  "
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "tidied",
+  "question": "What is the most popular way to have steak prepared?",
+  "gold": "SELECT how_do_you_like_your_steak_prepared FROM steak_risk_survey WHERE how_do_you_like_your_steak_prepared IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT how_do_you_like_your_steak_prepared FROM steak_risk_survey GROUP BY how_do_you_like_your_steak_prepared ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "tidied",
+  "question": "How many smokers also gamble?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE do_you_ever_smoke_cigarettes = 'Yes' AND do_you_ever_gamble = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE do_you_ever_smoke_cigarettes = 'Yes' AND do_you_ever_gamble = 'Yes'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "tidied",
+  "question": "How many women have been skydiving?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE gender = 'Female' AND have_you_ever_been_skydiving = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE gender = 'Female' AND have_you_ever_skydiving = 'Yes'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"have_you_ever_skydiving\" not found in FROM clause!\nCandidate bindings: \"have_you_ever_been_skydiving\", \"have_you_ever_cheated_on_your_significant_other\", \"do_you_ever_"
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "tidied",
+  "question": "How many people in the Pacific region said they cheated on their partner?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE location_census_region = 'Pacific' AND have_you_ever_cheated_on_your_significant_other = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE location_census_region = 'Pacific' AND do_you_have_ever_cheated_on_your_significant_other = 'Yes'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"do_you_have_ever_cheated_on_your_significant_other\" not found in FROM clause!\nCandidate bindings: \"have_you_ever_cheated_on_your_significant_other\", \"do_you_ever_drive"
+ },
+ {
+  "file": "steak-risk-survey.csv",
+  "mode": "tidied",
+  "question": "How many people aged 18-29 drink alcohol?",
+  "gold": "SELECT count(*) FROM steak_risk_survey WHERE age = '18-29' AND do_you_ever_drink_alcohol = 'Yes'",
+  "sql": "SELECT COUNT(*) FROM steak_risk_survey WHERE age BETWEEN '18-29' AND 'Response' AND do_you_ever_drink_alcohol = 'Yes'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "original",
+  "question": "How many different boxers are listed?",
+  "gold": "SELECT count(DISTINCT name) FROM undefeated",
+  "sql": "SELECT COUNT(DISTINCT name) FROM undefeated",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "original",
+  "question": "Who reached the most wins?",
+  "gold": "SELECT name FROM undefeated ORDER BY wins DESC LIMIT 1",
+  "sql": "SELECT name FROM undefeated ORDER BY wins DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "original",
+  "question": "Which boxers reached more than 45 wins?",
+  "gold": "SELECT DISTINCT name FROM undefeated WHERE wins > 45",
+  "sql": "SELECT name FROM undefeated WHERE wins > 45",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "original",
+  "question": "When did Floyd Mayweather Jr. get his last win?",
+  "gold": "SELECT max(date) FROM undefeated WHERE name ILIKE '%mayweather%'",
+  "sql": "SELECT date FROM undefeated WHERE name = 'Floyd Mayweather Jr' ORDER BY date DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "original",
+  "question": "How many wins were recorded in the 1950s?",
+  "gold": "SELECT count(*) FROM undefeated WHERE year(date) BETWEEN 1950 AND 1959",
+  "sql": "SELECT COUNT(*) FROM undefeated WHERE date >= '1950-01-01' AND date < '1960-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "original",
+  "question": "Show each boxer's highest win count, highest first",
+  "gold": "SELECT name, max(wins) FROM undefeated GROUP BY name ORDER BY max(wins) DESC",
+  "sql": "SELECT name, MAX(wins) FROM undefeated GROUP BY name ORDER BY MAX(wins) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "tidied",
+  "question": "How many different boxers are listed?",
+  "gold": "SELECT count(DISTINCT name) FROM undefeated",
+  "sql": "SELECT COUNT(DISTINCT name) FROM undefeated",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "tidied",
+  "question": "Who reached the most wins?",
+  "gold": "SELECT name FROM undefeated ORDER BY wins DESC LIMIT 1",
+  "sql": "SELECT name FROM undefeated ORDER BY wins DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "tidied",
+  "question": "Which boxers reached more than 45 wins?",
+  "gold": "SELECT DISTINCT name FROM undefeated WHERE wins > 45",
+  "sql": "SELECT name FROM undefeated WHERE wins > 45",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "tidied",
+  "question": "When did Floyd Mayweather Jr. get his last win?",
+  "gold": "SELECT max(date) FROM undefeated WHERE name ILIKE '%mayweather%'",
+  "sql": "SELECT date FROM undefeated WHERE name = 'Floyd Mayweather Jr' ORDER BY date DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "tidied",
+  "question": "How many wins were recorded in the 1950s?",
+  "gold": "SELECT count(*) FROM undefeated WHERE year(date) BETWEEN 1950 AND 1959",
+  "sql": "SELECT COUNT(*) FROM undefeated WHERE date >= '1950-01-01' AND date < '1960-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "undefeated.csv",
+  "mode": "tidied",
+  "question": "Show each boxer's highest win count, highest first",
+  "gold": "SELECT name, max(wins) FROM undefeated GROUP BY name ORDER BY max(wins) DESC",
+  "sql": "SELECT name, MAX(wins) FROM undefeated GROUP BY name ORDER BY MAX(wins) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "original",
+  "question": "How many lawsuits were filed in 2018?",
+  "gold": "SELECT count(*) FROM trump_lawsuits WHERE year(date_filed) = 2018",
+  "sql": "SELECT COUNT(*) FROM trump_lawsuits WHERE date_filed >= '2018-01-01' AND date_filed < '2019-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "original",
+  "question": "Which issue has the most cases?",
+  "gold": "SELECT issue FROM trump_lawsuits WHERE issue IS NOT NULL GROUP BY issue ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT issue FROM trump_lawsuits GROUP BY issue ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "original",
+  "question": "List the cases at the U.S. Supreme Court",
+  "gold": "SELECT case_name FROM trump_lawsuits WHERE current_location = 'U.S. Supreme Court'",
+  "sql": "SELECT DISTINCT case_name FROM trump_lawsuits WHERE current_location = 'U.S. Supreme Court'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "original",
+  "question": "What was the first case to be filed, and when?",
+  "gold": "SELECT case_name, date_filed FROM trump_lawsuits ORDER BY date_filed LIMIT 1",
+  "sql": "SELECT date_filed FROM trump_lawsuits ORDER BY date_filed LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "original",
+  "question": "How many cases were filed each year?",
+  "gold": "SELECT year(date_filed) AS y, count(*) FROM trump_lawsuits GROUP BY y",
+  "sql": "SELECT year(date_filed) AS year, COUNT(*) FROM trump_lawsuits WHERE date_filed IS NOT NULL GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "original",
+  "question": "Which judges have more than 2 cases?",
+  "gold": "SELECT judge FROM trump_lawsuits WHERE judge IS NOT NULL GROUP BY judge HAVING count(*) > 2",
+  "sql": "SELECT judge FROM trump_lawsuits GROUP BY judge HAVING COUNT(*) > 2",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "tidied",
+  "question": "How many lawsuits were filed in 2018?",
+  "gold": "SELECT count(*) FROM trump_lawsuits WHERE year(date_filed) = 2018",
+  "sql": "SELECT COUNT(*) FROM trump_lawsuits WHERE date_filed >= '2018-01-01' AND date_filed < '2019-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "tidied",
+  "question": "Which issue has the most cases?",
+  "gold": "SELECT issue FROM trump_lawsuits WHERE issue IS NOT NULL GROUP BY issue ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT issue FROM trump_lawsuits GROUP BY issue ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "tidied",
+  "question": "List the cases at the U.S. Supreme Court",
+  "gold": "SELECT case_name FROM trump_lawsuits WHERE current_location = 'U.S. Supreme Court'",
+  "sql": "SELECT DISTINCT case_name FROM trump_lawsuits WHERE current_location = 'U.S. Supreme Court'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "tidied",
+  "question": "What was the first case to be filed, and when?",
+  "gold": "SELECT case_name, date_filed FROM trump_lawsuits ORDER BY date_filed LIMIT 1",
+  "sql": "SELECT date_filed FROM trump_lawsuits ORDER BY date_filed LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "tidied",
+  "question": "How many cases were filed each year?",
+  "gold": "SELECT year(date_filed) AS y, count(*) FROM trump_lawsuits GROUP BY y",
+  "sql": "SELECT year(date_filed) AS year, COUNT(*) FROM trump_lawsuits WHERE date_filed IS NOT NULL GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "trump-lawsuits.csv",
+  "mode": "tidied",
+  "question": "Which judges have more than 2 cases?",
+  "gold": "SELECT judge FROM trump_lawsuits WHERE judge IS NOT NULL GROUP BY judge HAVING count(*) > 2",
+  "sql": "SELECT judge FROM trump_lawsuits GROUP BY judge HAVING COUNT(*) > 2",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "original",
+  "question": "Which performer has the highest score?",
+  "gold": "SELECT performer FROM show_data ORDER BY score DESC LIMIT 1",
+  "sql": "SELECT performer FROM show_data ORDER BY score DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "original",
+  "question": "How many performers are listed for each show?",
+  "gold": "SELECT show_value, count(*) FROM show_data GROUP BY show_value",
+  "sql": "SELECT show_value, COUNT(*) FROM show_data GROUP BY show_value",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "original",
+  "question": "How many performers left before the show ended?",
+  "gold": "SELECT count(*) FROM show_data WHERE status = 'LEFT'",
+  "sql": "SELECT COUNT(*) FROM show_data WHERE status = 'LEFT'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "original",
+  "question": "Average score of performers from Deadwood",
+  "gold": "SELECT avg(score) FROM show_data WHERE show_value = 'Deadwood'",
+  "sql": "SELECT AVG(score) FROM show_data WHERE show_value = 'Deadwood'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "original",
+  "question": "Which shows are still running?",
+  "gold": "SELECT DISTINCT show_value FROM show_data WHERE show_end = 'PRESENT'",
+  "sql": "SELECT DISTINCT show_value FROM show_data WHERE status = 'RUNNING'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "original",
+  "question": "Which performers had at least 5 lead roles?",
+  "gold": "SELECT performer FROM show_data WHERE lead >= 5",
+  "sql": "SELECT performer FROM show_data GROUP BY performer HAVING COUNT(*) >= 5",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "tidied",
+  "question": "Which performer has the highest score?",
+  "gold": "SELECT performer FROM show_data ORDER BY score DESC LIMIT 1",
+  "sql": "SELECT performer FROM show_data ORDER BY score DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "tidied",
+  "question": "How many performers are listed for each show?",
+  "gold": "SELECT show_value, count(*) FROM show_data GROUP BY show_value",
+  "sql": "SELECT show_value, COUNT(*) FROM show_data GROUP BY show_value",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "tidied",
+  "question": "How many performers left before the show ended?",
+  "gold": "SELECT count(*) FROM show_data WHERE status = 'LEFT'",
+  "sql": "SELECT COUNT(*) FROM show_data WHERE status = 'LEFT'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "tidied",
+  "question": "Average score of performers from Deadwood",
+  "gold": "SELECT avg(score) FROM show_data WHERE show_value = 'Deadwood'",
+  "sql": "SELECT AVG(score) FROM show_data WHERE show_value = 'Deadwood'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "tidied",
+  "question": "Which shows are still running?",
+  "gold": "SELECT DISTINCT show_value FROM show_data WHERE show_end = 'PRESENT'",
+  "sql": "SELECT DISTINCT show_value FROM show_data WHERE status = 'Running'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "show-data.csv",
+  "mode": "tidied",
+  "question": "Which performers had at least 5 lead roles?",
+  "gold": "SELECT performer FROM show_data WHERE lead >= 5",
+  "sql": "SELECT performer FROM show_data GROUP BY performer HAVING COUNT(*) >= 5",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "original",
+  "question": "Which city had the biggest increase in murders?",
+  "gold": "SELECT city FROM murder_2016_prelim ORDER BY change DESC LIMIT 1",
+  "sql": "SELECT city FROM murder_2016_prelim ORDER BY change DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "original",
+  "question": "Total murders in 2015 and 2016",
+  "gold": "SELECT sum(c_2015_murders), sum(c_2016_murders) FROM murder_2016_prelim",
+  "sql": "SELECT SUM(c_2015_murders) + SUM(c_2016_murders) FROM murder_2016_prelim",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "original",
+  "question": "How many cities had fewer murders in 2016 than in 2015?",
+  "gold": "SELECT count(*) FROM murder_2016_prelim WHERE c_2016_murders < c_2015_murders",
+  "sql": "SELECT COUNT(*) FROM murder_2016_prelim WHERE c_2016_murders < c_2015_murders",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "original",
+  "question": "Total 2016 murders by state, highest first",
+  "gold": "SELECT state, sum(c_2016_murders) FROM murder_2016_prelim GROUP BY state ORDER BY sum(c_2016_murders) DESC",
+  "sql": "SELECT state, SUM(c_2016_murders) FROM murder_2016_prelim GROUP BY state ORDER BY SUM(c_2016_murders) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "original",
+  "question": "Which Texas cities had more than 50 murders in 2016?",
+  "gold": "SELECT city FROM murder_2016_prelim WHERE state = 'Texas' AND c_2016_murders > 50",
+  "sql": "SELECT city FROM murder_2016_prelim WHERE state = 'Texas' AND c_2016_murders > 50",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "original",
+  "question": "What was the percentage change in murders for Chicago?",
+  "gold": "SELECT 100.0 * (c_2016_murders - c_2015_murders) / c_2015_murders FROM murder_2016_prelim WHERE city = 'Chicago'",
+  "sql": "SELECT change FROM murder_2016_prelim WHERE city = 'Chicago'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "tidied",
+  "question": "Which city had the biggest increase in murders?",
+  "gold": "SELECT city FROM murder_2016_prelim ORDER BY change DESC LIMIT 1",
+  "sql": "SELECT city FROM murder_2016_prelim ORDER BY change DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "tidied",
+  "question": "Total murders in 2015 and 2016",
+  "gold": "SELECT sum(c_2015_murders), sum(c_2016_murders) FROM murder_2016_prelim",
+  "sql": "SELECT SUM(c_2015_murders) + SUM(c_2016_murders) FROM murder_2016_prelim",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "tidied",
+  "question": "How many cities had fewer murders in 2016 than in 2015?",
+  "gold": "SELECT count(*) FROM murder_2016_prelim WHERE c_2016_murders < c_2015_murders",
+  "sql": "SELECT COUNT(*) FROM murder_2016_prelim WHERE c_2016_murders < c_2015_murders",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "tidied",
+  "question": "Total 2016 murders by state, highest first",
+  "gold": "SELECT state, sum(c_2016_murders) FROM murder_2016_prelim GROUP BY state ORDER BY sum(c_2016_murders) DESC",
+  "sql": "SELECT state, SUM(c_2016_murders) FROM murder_2016_prelim GROUP BY state ORDER BY SUM(c_2016_murders) DESC",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "tidied",
+  "question": "Which Texas cities had more than 50 murders in 2016?",
+  "gold": "SELECT city FROM murder_2016_prelim WHERE state = 'Texas' AND c_2016_murders > 50",
+  "sql": "SELECT city FROM murder_2016_prelim WHERE state = 'Texas' AND c_2016_murders > 50",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "murder_2016_prelim.csv",
+  "mode": "tidied",
+  "question": "What was the percentage change in murders for Chicago?",
+  "gold": "SELECT 100.0 * (c_2016_murders - c_2015_murders) / c_2015_murders FROM murder_2016_prelim WHERE city = 'Chicago'",
+  "sql": "SELECT 100.0 * SUM(c_2015_murders - c_2016_murders) FILTER (WHERE city = 'Chicago') / SUM(c_2015_murders) FROM murder_2016_prelim",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "original",
+  "question": "Which song was played the most?",
+  "gold": "SELECT song_clean FROM classic_rock_song_list ORDER BY play_count DESC LIMIT 1",
+  "sql": "SELECT song_clean FROM classic_rock_song_list ORDER BY play_count DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "original",
+  "question": "Top 10 artists by total plays",
+  "gold": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean ORDER BY sum(play_count) DESC LIMIT 10",
+  "sql": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean ORDER BY SUM(play_count) DESC LIMIT 10",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "original",
+  "question": "How many songs by Led Zeppelin are on the list?",
+  "gold": "SELECT count(*) FROM classic_rock_song_list WHERE artist_clean = 'Led Zeppelin'",
+  "sql": "SELECT COUNT(*) FROM classic_rock_song_list WHERE artist_clean = 'Led Zeppelin'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "original",
+  "question": "How many songs were released in 1973?",
+  "gold": "SELECT count(*) FROM classic_rock_song_list WHERE release_year = '1973'",
+  "sql": "SELECT COUNT(*) FROM classic_rock_song_list WHERE release_year = '1973'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "original",
+  "question": "How many songs have no release year?",
+  "gold": "SELECT count(*) FROM classic_rock_song_list WHERE release_year IS NULL",
+  "sql": "SELECT COUNT(*) FROM classic_rock_song_list WHERE release_year IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "original",
+  "question": "Which artists have more than 25 songs on the list?",
+  "gold": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean HAVING count(*) > 25",
+  "sql": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean HAVING COUNT(*) > 25",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "tidied",
+  "question": "Which song was played the most?",
+  "gold": "SELECT song_clean FROM classic_rock_song_list ORDER BY play_count DESC LIMIT 1",
+  "sql": "SELECT song_clean FROM classic_rock_song_list ORDER BY play_count DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "tidied",
+  "question": "Top 10 artists by total plays",
+  "gold": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean ORDER BY sum(play_count) DESC LIMIT 10",
+  "sql": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean ORDER BY SUM(play_count) DESC LIMIT 10",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "tidied",
+  "question": "How many songs by Led Zeppelin are on the list?",
+  "gold": "SELECT count(*) FROM classic_rock_song_list WHERE artist_clean = 'Led Zeppelin'",
+  "sql": "SELECT COUNT(*) FROM classic_rock_song_list WHERE artist_clean = 'Led Zeppelin'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "tidied",
+  "question": "How many songs were released in 1973?",
+  "gold": "SELECT count(*) FROM classic_rock_song_list WHERE release_year = '1973'",
+  "sql": "SELECT COUNT(*) FROM classic_rock_song_list WHERE release_year = '1973'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "tidied",
+  "question": "How many songs have no release year?",
+  "gold": "SELECT count(*) FROM classic_rock_song_list WHERE release_year IS NULL",
+  "sql": "SELECT COUNT(*) FROM classic_rock_song_list WHERE release_year IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "classic-rock-song-list.csv",
+  "mode": "tidied",
+  "question": "Which artists have more than 25 songs on the list?",
+  "gold": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean HAVING count(*) > 25",
+  "sql": "SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean HAVING COUNT(*) > 25",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "Which Ohio county had the highest turnout in 2023?",
+  "gold": "SELECT name FROM ohio ORDER BY c_2023_cvap_turnout DESC LIMIT 1",
+  "sql": "SELECT name FROM ohio ORDER BY c_2023_votes DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "How many votes were cast in Kentucky in 2023?",
+  "gold": "SELECT sum(c_2023_votes) FROM kentucky",
+  "sql": "SELECT SUM(c_2023_votes) FROM kentucky",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "Which 5 Pennsylvania counties had the most votes in 2023?",
+  "gold": "SELECT name FROM pennsylvania ORDER BY c_2023_votes DESC LIMIT 5",
+  "sql": "SELECT name FROM pennsylvania ORDER BY c_2023_votes DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "How many Virginia counties had a Biden margin above 0 in 2020?",
+  "gold": "SELECT count(*) FROM virginia WHERE biden_margin_2020 > 0",
+  "sql": "SELECT COUNT(*) FROM virginia WHERE biden_margin_2020 > 0",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "What is the average median age across New Jersey counties?",
+  "gold": "SELECT avg(age_median_estimate_18to22) FROM new_jersey",
+  "sql": "SELECT AVG(age_median_estimate_18to22) FROM new_jersey",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "Compare the total 2023 votes in Ohio and Virginia",
+  "gold": "SELECT (SELECT sum(c_2023_votes) FROM ohio), (SELECT sum(c_2023_votes) FROM virginia)",
+  "sql": "SELECT SUM(c_2023_votes) FROM ohio UNION ALL SELECT SUM(c_2023_votes) FROM virginia",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "original",
+  "question": "Which Virginia counties had fewer votes in 2023 than in 2019?",
+  "gold": "SELECT name FROM virginia WHERE c_2023_votes < c_2019_votes",
+  "sql": "SELECT name FROM virginia WHERE c_2023_votes < c_2019_votes",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Cannot compare values of type BIGINT and type VARCHAR - an explicit cast is required\n\nLINE 1: SELECT name FROM virginia WHERE c_2023_votes < c_2019_votes\n                                "
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "Which Ohio county had the highest turnout in 2023?",
+  "gold": "SELECT name FROM ohio ORDER BY c_2023_cvap_turnout DESC LIMIT 1",
+  "sql": "SELECT name FROM ohio ORDER BY c_2023_votes DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "How many votes were cast in Kentucky in 2023?",
+  "gold": "SELECT sum(c_2023_votes) FROM kentucky",
+  "sql": "SELECT SUM(c_2023_votes) FROM kentucky",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "Which 5 Pennsylvania counties had the most votes in 2023?",
+  "gold": "SELECT name FROM pennsylvania ORDER BY c_2023_votes DESC LIMIT 5",
+  "sql": "SELECT name FROM pennsylvania ORDER BY c_2023_votes DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "How many Virginia counties had a Biden margin above 0 in 2020?",
+  "gold": "SELECT count(*) FROM virginia WHERE biden_margin_2020 > 0",
+  "sql": "SELECT COUNT(*) FROM virginia WHERE biden_margin_2020 > 0",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "What is the average median age across New Jersey counties?",
+  "gold": "SELECT avg(age_median_estimate_18to22) FROM new_jersey",
+  "sql": "SELECT AVG(age_median_estimate_18to22) FROM new_jersey",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "Compare the total 2023 votes in Ohio and Virginia",
+  "gold": "SELECT (SELECT sum(c_2023_votes) FROM ohio), (SELECT sum(c_2023_votes) FROM virginia)",
+  "sql": "SELECT SUM(c_2023_votes) FROM ohio UNION ALL SELECT SUM(c_2023_votes) FROM virginia",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "off-year-turnout-2023.xlsx",
+  "mode": "tidied",
+  "question": "Which Virginia counties had fewer votes in 2023 than in 2019?",
+  "gold": "SELECT name FROM virginia WHERE c_2023_votes < c_2019_votes",
+  "sql": "SELECT name FROM virginia WHERE c_2023_votes < c_2019_votes",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "original",
+  "question": "How many of them are real groundhogs?",
+  "gold": "SELECT count(*) FROM groundhogs WHERE is_groundhog",
+  "sql": "SELECT COUNT(*) FROM groundhogs WHERE is_groundhog",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "original",
+  "question": "Which region has the most predictors?",
+  "gold": "SELECT region FROM groundhogs GROUP BY region ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT region FROM groundhogs GROUP BY region ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "original",
+  "question": "Who has made the most predictions?",
+  "gold": "SELECT name FROM groundhogs ORDER BY predictions_count DESC LIMIT 1",
+  "sql": "SELECT name FROM groundhogs GROUP BY name ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "original",
+  "question": "How many are in each country?",
+  "gold": "SELECT country, count(*) FROM groundhogs GROUP BY country",
+  "sql": "SELECT country, COUNT(*) FROM groundhogs GROUP BY country",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "original",
+  "question": "Which ones are no longer active?",
+  "gold": "SELECT name FROM groundhogs WHERE NOT active",
+  "sql": "SELECT name FROM groundhogs WHERE active = false",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "original",
+  "question": "What is the average number of predictions in Canada?",
+  "gold": "SELECT avg(predictions_count) FROM groundhogs WHERE country = 'Canada'",
+  "sql": "SELECT AVG(predictions_count) FROM groundhogs WHERE country = 'Canada'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "tidied",
+  "question": "How many of them are real groundhogs?",
+  "gold": "SELECT count(*) FROM groundhogs WHERE is_groundhog",
+  "sql": "SELECT COUNT(*) FROM groundhogs WHERE is_groundhog",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "tidied",
+  "question": "Which region has the most predictors?",
+  "gold": "SELECT region FROM groundhogs GROUP BY region ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT region FROM groundhogs GROUP BY region ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "tidied",
+  "question": "Who has made the most predictions?",
+  "gold": "SELECT name FROM groundhogs ORDER BY predictions_count DESC LIMIT 1",
+  "sql": "SELECT name FROM groundhogs GROUP BY name ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "tidied",
+  "question": "How many are in each country?",
+  "gold": "SELECT country, count(*) FROM groundhogs GROUP BY country",
+  "sql": "SELECT country, COUNT(*) FROM groundhogs GROUP BY country",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "tidied",
+  "question": "Which ones are no longer active?",
+  "gold": "SELECT name FROM groundhogs WHERE NOT active",
+  "sql": "SELECT name FROM groundhogs WHERE active = false",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "groundhogs.csv",
+  "mode": "tidied",
+  "question": "What is the average number of predictions in Canada?",
+  "gold": "SELECT avg(predictions_count) FROM groundhogs WHERE country = 'Canada'",
+  "sql": "SELECT AVG(predictions_count) FROM groundhogs WHERE country = 'Canada'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "What were the top 10 albums in 2020? Show rank, album and artist",
+  "gold": "SELECT rank_2020, album, clean_name FROM rolling_stone WHERE rank_2020 <= 10 ORDER BY rank_2020",
+  "sql": "SELECT rank_2020, album, clean_name FROM rolling_stone ORDER BY rank_2020 DESC LIMIT 10",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "Which artist has the most albums on the list?",
+  "gold": "SELECT clean_name FROM rolling_stone GROUP BY clean_name ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT clean_name FROM rolling_stone GROUP BY clean_name ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "How many albums are in the 2020 list but were not in the 2003 list?",
+  "gold": "SELECT count(*) FROM rolling_stone WHERE rank_2020 IS NOT NULL AND rank_2003 IS NULL",
+  "sql": "SELECT COUNT(*) FROM rolling_stone WHERE rank_2020 IS NOT NULL AND rank_2003 IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "Which album spent the most weeks on the Billboard chart?",
+  "gold": "SELECT album FROM rolling_stone ORDER BY weeks_on_billboard DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT album FROM rolling_stone ORDER BY weeks_on_billboard DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "Number of albums by artist gender",
+  "gold": "SELECT artist_gender, count(*) FROM rolling_stone GROUP BY artist_gender",
+  "sql": "SELECT artist_gender, COUNT(*) FROM rolling_stone GROUP BY artist_gender",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "How many live albums are there?",
+  "gold": "SELECT count(*) FROM rolling_stone WHERE type = 'Live'",
+  "sql": "SELECT COUNT(*) FROM rolling_stone WHERE type = 'Live'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "original",
+  "question": "Average Spotify popularity of albums released in the 1990s",
+  "gold": "SELECT avg(spotify_popularity) FROM rolling_stone WHERE release_year BETWEEN 1990 AND 1999",
+  "sql": "SELECT AVG(spotify_popularity) FROM rolling_stone WHERE release_year BETWEEN 1990 AND 1999",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "What were the top 10 albums in 2020? Show rank, album and artist",
+  "gold": "SELECT rank_2020, album, clean_name FROM rolling_stone WHERE rank_2020 <= 10 ORDER BY rank_2020",
+  "sql": "SELECT rank_2020, album, clean_name FROM rolling_stone ORDER BY rank_2020 DESC LIMIT 10",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "Which artist has the most albums on the list?",
+  "gold": "SELECT clean_name FROM rolling_stone GROUP BY clean_name ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT clean_name FROM rolling_stone GROUP BY clean_name ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "How many albums are in the 2020 list but were not in the 2003 list?",
+  "gold": "SELECT count(*) FROM rolling_stone WHERE rank_2020 IS NOT NULL AND rank_2003 IS NULL",
+  "sql": "SELECT COUNT(*) FROM rolling_stone WHERE rank_2020 IS NOT NULL AND rank_2003 IS NULL",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "Which album spent the most weeks on the Billboard chart?",
+  "gold": "SELECT album FROM rolling_stone ORDER BY weeks_on_billboard DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT album FROM rolling_stone ORDER BY weeks_on_billboard DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "Number of albums by artist gender",
+  "gold": "SELECT artist_gender, count(*) FROM rolling_stone GROUP BY artist_gender",
+  "sql": "SELECT artist_gender, COUNT(*) FROM rolling_stone GROUP BY artist_gender",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "How many live albums are there?",
+  "gold": "SELECT count(*) FROM rolling_stone WHERE type = 'Live'",
+  "sql": "SELECT COUNT(*) FROM rolling_stone WHERE type = 'Live'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "rolling_stone.csv",
+  "mode": "tidied",
+  "question": "Average Spotify popularity of albums released in the 1990s",
+  "gold": "SELECT avg(spotify_popularity) FROM rolling_stone WHERE release_year BETWEEN 1990 AND 1999",
+  "sql": "SELECT AVG(spotify_popularity) FROM rolling_stone WHERE release_year BETWEEN 1990 AND 1999",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "How many cheeses come from France?",
+  "gold": "SELECT count(*) FROM cheeses WHERE country = 'France'",
+  "sql": "SELECT COUNT(*) FROM cheeses WHERE country = 'France'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "How many cheeses are made only from goat milk?",
+  "gold": "SELECT count(*) FROM cheeses WHERE milk = 'goat'",
+  "sql": "SELECT COUNT(*) FROM cheeses WHERE milk = 'goat'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "Which 5 countries have the most cheeses?",
+  "gold": "SELECT country FROM cheeses WHERE country IS NOT NULL AND country <> 'NA' GROUP BY country ORDER BY count(*) DESC LIMIT 5",
+  "sql": "SELECT country FROM cheeses GROUP BY country ORDER BY COUNT(*) DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "List the vegan cheeses",
+  "gold": "SELECT cheese FROM cheeses WHERE vegan = 'TRUE'",
+  "sql": "SELECT DISTINCT cheese FROM cheeses WHERE vegan = 'TRUE'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "How many cheeses have a washed rind and are suitable for vegetarians?",
+  "gold": "SELECT count(*) FROM cheeses WHERE rind = 'washed' AND vegetarian = 'TRUE'",
+  "sql": "SELECT COUNT(*) FROM cheeses WHERE rind = 'washed' AND vegetarian = 'TRUE'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "What kinds of texture does Gouda-family cheese have?",
+  "gold": "SELECT DISTINCT texture FROM cheeses WHERE family = 'Gouda'",
+  "sql": "SELECT DISTINCT texture FROM cheeses WHERE family = 'Gouda-family'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "original",
+  "question": "Which cheeses contain sheep milk and come from Italy?",
+  "gold": "SELECT cheese FROM cheeses WHERE milk LIKE '%sheep%' AND country LIKE '%Italy%'",
+  "sql": "SELECT DISTINCT cheese FROM cheeses WHERE milk = 'sheep' AND country = 'Italy'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "How many cheeses come from France?",
+  "gold": "SELECT count(*) FROM cheeses WHERE country = 'France'",
+  "sql": "SELECT COUNT(*) FROM cheeses WHERE country = 'France'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "How many cheeses are made only from goat milk?",
+  "gold": "SELECT count(*) FROM cheeses WHERE milk = 'goat'",
+  "sql": "SELECT COUNT(*) FROM cheeses WHERE milk = 'goat'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "Which 5 countries have the most cheeses?",
+  "gold": "SELECT country FROM cheeses WHERE country IS NOT NULL AND country <> 'NA' GROUP BY country ORDER BY count(*) DESC LIMIT 5",
+  "sql": "SELECT country FROM cheeses GROUP BY country ORDER BY COUNT(*) DESC LIMIT 5",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "List the vegan cheeses",
+  "gold": "SELECT cheese FROM cheeses WHERE vegan = 'TRUE'",
+  "sql": "SELECT DISTINCT cheese FROM cheeses WHERE vegan = 'TRUE'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "How many cheeses have a washed rind and are suitable for vegetarians?",
+  "gold": "SELECT count(*) FROM cheeses WHERE rind = 'washed' AND vegetarian = 'TRUE'",
+  "sql": "SELECT COUNT(*) FROM cheeses WHERE rind = 'washed' AND vegetarian = 'TRUE'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "What kinds of texture does Gouda-family cheese have?",
+  "gold": "SELECT DISTINCT texture FROM cheeses WHERE family = 'Gouda'",
+  "sql": "SELECT DISTINCT texture FROM cheeses WHERE family = 'Gouda-family'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cheeses.csv",
+  "mode": "tidied",
+  "question": "Which cheeses contain sheep milk and come from Italy?",
+  "gold": "SELECT cheese FROM cheeses WHERE milk LIKE '%sheep%' AND country LIKE '%Italy%'",
+  "sql": "SELECT DISTINCT cheese FROM cheeses WHERE milk = 'sheep' AND country = 'Italy'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "original",
+  "question": "How much was spent in total, including tax?",
+  "gold": "SELECT sum(price_with_tax) FROM spending_2020",
+  "sql": "SELECT SUM(price_with_tax) FROM spending_2020",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "original",
+  "question": "Which vegetable cost the most in total before tax?",
+  "gold": "SELECT vegetable FROM spending_2020 GROUP BY vegetable ORDER BY sum(price) DESC LIMIT 1",
+  "sql": "SELECT vegetable FROM spending_2020 GROUP BY vegetable ORDER BY SUM(price) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "original",
+  "question": "Total spent at each brand, before tax",
+  "gold": "SELECT brand, sum(price) FROM spending_2020 GROUP BY brand",
+  "sql": "SELECT brand, SUM(price) FROM spending_2020 GROUP BY brand",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "original",
+  "question": "How many tomato varieties were bought?",
+  "gold": "SELECT count(DISTINCT variety) FROM spending_2020 WHERE vegetable = 'tomatoes'",
+  "sql": "SELECT COUNT(DISTINCT variety) FROM spending_2020 WHERE vegetable = 'tomatoes'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "original",
+  "question": "What was free? List the vegetable and variety",
+  "gold": "SELECT vegetable, variety FROM spending_2020 WHERE price = 0",
+  "sql": "SELECT vegetable, variety FROM spending_2020 WHERE brand = 'free'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "original",
+  "question": "How much tax was paid overall?",
+  "gold": "SELECT sum(price_with_tax - price) FROM spending_2020",
+  "sql": "SELECT SUM(price_with_tax) FROM spending_2020",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "tidied",
+  "question": "How much was spent in total, including tax?",
+  "gold": "SELECT sum(price_with_tax) FROM spending_2020",
+  "sql": "SELECT SUM(price_with_tax) FROM spending_2020",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "tidied",
+  "question": "Which vegetable cost the most in total before tax?",
+  "gold": "SELECT vegetable FROM spending_2020 GROUP BY vegetable ORDER BY sum(price) DESC LIMIT 1",
+  "sql": "SELECT vegetable FROM spending_2020 GROUP BY vegetable ORDER BY SUM(price) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "tidied",
+  "question": "Total spent at each brand, before tax",
+  "gold": "SELECT brand, sum(price) FROM spending_2020 GROUP BY brand",
+  "sql": "SELECT brand, SUM(price) FROM spending_2020 GROUP BY brand",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "tidied",
+  "question": "How many tomato varieties were bought?",
+  "gold": "SELECT count(DISTINCT variety) FROM spending_2020 WHERE vegetable = 'tomatoes'",
+  "sql": "SELECT COUNT(DISTINCT variety) FROM spending_2020 WHERE vegetable = 'tomatoes'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "tidied",
+  "question": "What was free? List the vegetable and variety",
+  "gold": "SELECT vegetable, variety FROM spending_2020 WHERE price = 0",
+  "sql": "SELECT vegetable, variety FROM spending_2020 WHERE brand = 'free'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "spending_2020.csv",
+  "mode": "tidied",
+  "question": "How much tax was paid overall?",
+  "gold": "SELECT sum(price_with_tax - price) FROM spending_2020",
+  "sql": "SELECT SUM(price_with_tax) FROM spending_2020",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "original",
+  "question": "Which holidays are always on a fixed date?",
+  "gold": "SELECT official_name FROM federal_holidays WHERE date_definition = 'fixed date'",
+  "sql": "SELECT official_name FROM federal_holidays WHERE date_definition = 'fixed date'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "original",
+  "question": "What is the newest federal holiday?",
+  "gold": "SELECT official_name FROM federal_holidays ORDER BY year_established DESC LIMIT 1",
+  "sql": "SELECT official_name FROM federal_holidays ORDER BY year_established DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "original",
+  "question": "How many holidays were established before 1900?",
+  "gold": "SELECT count(*) FROM federal_holidays WHERE year_established < 1900",
+  "sql": "SELECT COUNT(*) FROM federal_holidays WHERE year_established < 1900",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "original",
+  "question": "List the holidays from oldest to newest with the year established",
+  "gold": "SELECT official_name, year_established FROM federal_holidays ORDER BY year_established",
+  "sql": "SELECT official_name FROM federal_holidays ORDER BY date_established",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "original",
+  "question": "When is Labor Day?",
+  "gold": "SELECT date FROM federal_holidays WHERE official_name = 'Labor Day'",
+  "sql": "SELECT date FROM federal_holidays WHERE official_name = 'Labor Day'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "original",
+  "question": "How many holidays fall on a Monday?",
+  "gold": "SELECT count(*) FROM federal_holidays WHERE date_definition ILIKE '%monday%'",
+  "sql": "SELECT COUNT(*) FROM federal_holidays WHERE date_definition = 'monday'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "tidied",
+  "question": "Which holidays are always on a fixed date?",
+  "gold": "SELECT official_name FROM federal_holidays WHERE date_definition = 'fixed date'",
+  "sql": "SELECT official_name FROM federal_holidays WHERE date_definition = 'fixed date'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "tidied",
+  "question": "What is the newest federal holiday?",
+  "gold": "SELECT official_name FROM federal_holidays ORDER BY year_established DESC LIMIT 1",
+  "sql": "SELECT official_name FROM federal_holidays ORDER BY date_established DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "tidied",
+  "question": "How many holidays were established before 1900?",
+  "gold": "SELECT count(*) FROM federal_holidays WHERE year_established < 1900",
+  "sql": "SELECT COUNT(*) FROM federal_holidays WHERE year_established < 1900",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "tidied",
+  "question": "List the holidays from oldest to newest with the year established",
+  "gold": "SELECT official_name, year_established FROM federal_holidays ORDER BY year_established",
+  "sql": "SELECT official_name FROM federal_holidays ORDER BY year_established",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "tidied",
+  "question": "When is Labor Day?",
+  "gold": "SELECT date FROM federal_holidays WHERE official_name = 'Labor Day'",
+  "sql": "SELECT date FROM federal_holidays WHERE official_name = 'Labor Day'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "federal_holidays.csv",
+  "mode": "tidied",
+  "question": "How many holidays fall on a Monday?",
+  "gold": "SELECT count(*) FROM federal_holidays WHERE date_definition ILIKE '%monday%'",
+  "sql": "SELECT COUNT(*) FROM federal_holidays WHERE date_definition = 'monday'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "original",
+  "question": "What is the highest mountain?",
+  "gold": "SELECT name FROM scottish_munros ORDER BY height_m DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT name FROM scottish_munros ORDER BY height_m DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "original",
+  "question": "How many were classed as a Munro in 2021?",
+  "gold": "SELECT count(*) FROM scottish_munros WHERE c_2021 = 'Munro'",
+  "sql": "SELECT COUNT(*) FROM scottish_munros WHERE c_2021 = 'Munro'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "original",
+  "question": "How many are taller than 1,200 metres?",
+  "gold": "SELECT count(*) FROM scottish_munros WHERE height_m > 1200",
+  "sql": "SELECT COUNT(*) FROM scottish_munros WHERE height_m > 1200",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: SELECT COUNT(*) FROM scottish_munros WHERE height_m > 1200\n                        "
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "original",
+  "question": "Which ones were a Munro in 1891 but not a Munro in 2021?",
+  "gold": "SELECT name FROM scottish_munros WHERE c_1891 = 'Munro' AND c_2021 <> 'Munro'",
+  "sql": "SELECT name FROM scottish_munros WHERE c_1891 = 'Munro' AND c_2021 IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "original",
+  "question": "What is the average height in metres of the 2021 Munros and Munro Tops?",
+  "gold": "SELECT c_2021, avg(height_m) FROM scottish_munros WHERE c_2021 IN ('Munro', 'Munro Top') GROUP BY c_2021",
+  "sql": "SELECT AVG(height_m) FROM scottish_munros WHERE c_2021 = 'Munro Top'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "original",
+  "question": "List the 10 tallest with their height in feet",
+  "gold": "SELECT name, height_ft FROM scottish_munros ORDER BY height_ft DESC NULLS LAST LIMIT 10",
+  "sql": "SELECT name, height_ft FROM scottish_munros ORDER BY height_ft DESC LIMIT 10",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "tidied",
+  "question": "What is the highest mountain?",
+  "gold": "SELECT name FROM scottish_munros ORDER BY height_m DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT name FROM scottish_munros ORDER BY height_m DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "tidied",
+  "question": "How many were classed as a Munro in 2021?",
+  "gold": "SELECT count(*) FROM scottish_munros WHERE c_2021 = 'Munro'",
+  "sql": "SELECT COUNT(*) FROM scottish_munros WHERE c_2021 = 'Munro'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "tidied",
+  "question": "How many are taller than 1,200 metres?",
+  "gold": "SELECT count(*) FROM scottish_munros WHERE height_m > 1200",
+  "sql": "SELECT COUNT(*) FROM scottish_munros WHERE height_m > 1200",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "tidied",
+  "question": "Which ones were a Munro in 1891 but not a Munro in 2021?",
+  "gold": "SELECT name FROM scottish_munros WHERE c_1891 = 'Munro' AND c_2021 <> 'Munro'",
+  "sql": "SELECT name FROM scottish_munros WHERE c_1891 = 'Munro' AND c_2021 IS NULL",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "tidied",
+  "question": "What is the average height in metres of the 2021 Munros and Munro Tops?",
+  "gold": "SELECT c_2021, avg(height_m) FROM scottish_munros WHERE c_2021 IN ('Munro', 'Munro Top') GROUP BY c_2021",
+  "sql": "SELECT AVG(height_m) FROM scottish_munros WHERE c_2021 = 'Munro Top'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "scottish_munros.csv",
+  "mode": "tidied",
+  "question": "List the 10 tallest with their height in feet",
+  "gold": "SELECT name, height_ft FROM scottish_munros ORDER BY height_ft DESC NULLS LAST LIMIT 10",
+  "sql": "SELECT name, height_ft FROM scottish_munros ORDER BY height_ft DESC LIMIT 10",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "Which episode has the highest IMDb rating?",
+  "gold": "SELECT title FROM simpsons_episodes ORDER BY imdb_rating DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT title FROM simpsons_episodes ORDER BY imdb_rating DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "Average rating per season, in season order",
+  "gold": "SELECT season, avg(imdb_rating) FROM simpsons_episodes GROUP BY season ORDER BY season",
+  "sql": "SELECT season, AVG(imdb_rating) FROM simpsons_episodes GROUP BY season ORDER BY season",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "How many episodes aired in 2014?",
+  "gold": "SELECT count(*) FROM simpsons_episodes WHERE original_air_year = 2014",
+  "sql": "SELECT COUNT(*) FROM simpsons_episodes WHERE original_air_year = 2014",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "Which episodes had more than 10 million US viewers?",
+  "gold": "SELECT title FROM simpsons_episodes WHERE us_viewers_in_millions > 10",
+  "sql": "SELECT title FROM simpsons_episodes WHERE us_viewers_in_millions > 10",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: SELECT title FROM simpsons_episodes WHERE us_viewers_in_millions > 10\n             "
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "Which season had the most viewers on average?",
+  "gold": "SELECT season FROM simpsons_episodes GROUP BY season ORDER BY avg(us_viewers_in_millions) DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT season FROM simpsons_episodes GROUP BY season ORDER BY AVG(views) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "How many episodes were shown in each month of 2015?",
+  "gold": "SELECT date_trunc('month', original_air_date) AS m, count(*) FROM simpsons_episodes WHERE original_air_year = 2015 GROUP BY m",
+  "sql": "SELECT date_trunc('month', original_air_date) AS month, COUNT(*) FROM simpsons_episodes WHERE original_air_year = 2015 GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "original",
+  "question": "How many episodes are rated below 6?",
+  "gold": "SELECT count(*) FROM simpsons_episodes WHERE imdb_rating < 6",
+  "sql": "SELECT COUNT(*) FROM simpsons_episodes WHERE imdb_rating < '6'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "Which episode has the highest IMDb rating?",
+  "gold": "SELECT title FROM simpsons_episodes ORDER BY imdb_rating DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT title FROM simpsons_episodes ORDER BY imdb_rating DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "Average rating per season, in season order",
+  "gold": "SELECT season, avg(imdb_rating) FROM simpsons_episodes GROUP BY season ORDER BY season",
+  "sql": "SELECT season, AVG(imdb_rating) FROM simpsons_episodes GROUP BY season ORDER BY season",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "How many episodes aired in 2014?",
+  "gold": "SELECT count(*) FROM simpsons_episodes WHERE original_air_year = 2014",
+  "sql": "SELECT COUNT(*) FROM simpsons_episodes WHERE original_air_year = 2014",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "Which episodes had more than 10 million US viewers?",
+  "gold": "SELECT title FROM simpsons_episodes WHERE us_viewers_in_millions > 10",
+  "sql": "SELECT DISTINCT title FROM simpsons_episodes WHERE us_viewers_in_millions > 10",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "Which season had the most viewers on average?",
+  "gold": "SELECT season FROM simpsons_episodes GROUP BY season ORDER BY avg(us_viewers_in_millions) DESC NULLS LAST LIMIT 1",
+  "sql": "SELECT season FROM simpsons_episodes GROUP BY season ORDER BY AVG(us_viewers_in_millions) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "How many episodes were shown in each month of 2015?",
+  "gold": "SELECT date_trunc('month', original_air_date) AS m, count(*) FROM simpsons_episodes WHERE original_air_year = 2015 GROUP BY m",
+  "sql": "SELECT date_trunc('month', original_air_date) AS month, COUNT(*) FROM simpsons_episodes WHERE original_air_year = 2015 GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "simpsons_episodes.csv",
+  "mode": "tidied",
+  "question": "How many episodes are rated below 6?",
+  "gold": "SELECT count(*) FROM simpsons_episodes WHERE imdb_rating < 6",
+  "sql": "SELECT COUNT(*) FROM simpsons_episodes WHERE imdb_rating < 6",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "original",
+  "question": "How many artworks does each agency have?",
+  "gold": "SELECT agency, count(*) FROM mta_art GROUP BY agency",
+  "sql": "SELECT agency, COUNT(*) FROM mta_art GROUP BY agency",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "original",
+  "question": "Which artist has the most artworks?",
+  "gold": "SELECT artist FROM mta_art GROUP BY artist ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT artist FROM mta_art GROUP BY artist ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "original",
+  "question": "Which artworks were installed in 2020? Show the station and title",
+  "gold": "SELECT station_name, art_title FROM mta_art WHERE art_date = 2020",
+  "sql": "SELECT station_name , art_title FROM mta_art WHERE art_date = 2020",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "original",
+  "question": "How many artworks use mosaic?",
+  "gold": "SELECT count(*) FROM mta_art WHERE art_material ILIKE '%mosaic%'",
+  "sql": "SELECT COUNT(*) FROM mta_art WHERE art_material = 'Mosaic'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "original",
+  "question": "What is the oldest artwork's year?",
+  "gold": "SELECT min(art_date) FROM mta_art",
+  "sql": "SELECT MAX(art_date) FROM mta_art",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "original",
+  "question": "How many artworks were installed per decade?",
+  "gold": "SELECT art_date // 10 * 10 AS d, count(*) FROM mta_art GROUP BY d",
+  "sql": "SELECT art_date // 10 * 10 AS decade, COUNT(*) FROM mta_art GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "tidied",
+  "question": "How many artworks does each agency have?",
+  "gold": "SELECT agency, count(*) FROM mta_art GROUP BY agency",
+  "sql": "SELECT agency, COUNT(*) FROM mta_art GROUP BY agency",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "tidied",
+  "question": "Which artist has the most artworks?",
+  "gold": "SELECT artist FROM mta_art GROUP BY artist ORDER BY count(*) DESC LIMIT 1",
+  "sql": "SELECT artist FROM mta_art GROUP BY artist ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "tidied",
+  "question": "Which artworks were installed in 2020? Show the station and title",
+  "gold": "SELECT station_name, art_title FROM mta_art WHERE art_date = 2020",
+  "sql": "SELECT station_name , art_title FROM mta_art WHERE art_date = 2020",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "tidied",
+  "question": "How many artworks use mosaic?",
+  "gold": "SELECT count(*) FROM mta_art WHERE art_material ILIKE '%mosaic%'",
+  "sql": "SELECT COUNT(*) FROM mta_art WHERE art_material = 'Mosaic'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "tidied",
+  "question": "What is the oldest artwork's year?",
+  "gold": "SELECT min(art_date) FROM mta_art",
+  "sql": "SELECT MAX(art_date) FROM mta_art",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "mta_art.csv",
+  "mode": "tidied",
+  "question": "How many artworks were installed per decade?",
+  "gold": "SELECT art_date // 10 * 10 AS d, count(*) FROM mta_art GROUP BY d",
+  "sql": "SELECT art_date // 10 * 10 AS decade, COUNT(*) FROM mta_art GROUP BY 1 ORDER BY 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "How many penguins were studied on each island?",
+  "gold": "SELECT island, count(*) FROM penguins_raw GROUP BY island",
+  "sql": "SELECT island, COUNT(*) FROM penguins_raw GROUP BY island",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "What is the average body mass of male and female penguins?",
+  "gold": "SELECT sex, avg(body_mass_g) FROM penguins_raw WHERE sex IN ('MALE', 'FEMALE') GROUP BY sex",
+  "sql": "SELECT sex, AVG(body_mass_g) FROM penguins_raw WHERE sex IN ('MALE', 'FEMALE') GROUP BY sex",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "Which species has the longest flippers on average?",
+  "gold": "SELECT species FROM penguins_raw GROUP BY species ORDER BY avg(flipper_length_mm) DESC LIMIT 1",
+  "sql": "SELECT species FROM penguins_raw GROUP BY species ORDER BY AVG(flipper_length_mm) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: No function matches the given name and argument types 'avg(VARCHAR)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tavg(x DECIMAL) -> DECIMAL\n\tavg(x SMALLINT, /) -> D"
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "How many Gentoo penguins weigh over 5 kg?",
+  "gold": "SELECT count(*) FROM penguins_raw WHERE species LIKE 'Gentoo%' AND body_mass_g > 5000",
+  "sql": "SELECT COUNT(*) FROM penguins_raw WHERE body_mass_g > 5000",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Cannot compare values of type VARCHAR and type INTEGER_LITERAL - an explicit cast is required\n\nLINE 1: SELECT COUNT(*) FROM penguins_raw WHERE body_mass_g > 5000\n                        "
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "How many eggs were recorded in 2008?",
+  "gold": "SELECT count(*) FROM penguins_raw WHERE year(date_egg) = 2008",
+  "sql": "SELECT COUNT(*) FROM penguins_raw WHERE date_egg >= '2008-01-01' AND date_egg < '2009-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "Heaviest penguin on Dream island, in grams",
+  "gold": "SELECT max(body_mass_g) FROM penguins_raw WHERE island = 'Dream'",
+  "sql": "SELECT MAX(body_mass_g) FROM penguins_raw WHERE island = 'Dream'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "original",
+  "question": "How many penguins did not complete their clutch?",
+  "gold": "SELECT count(*) FROM penguins_raw WHERE NOT clutch_completion",
+  "sql": "SELECT COUNT(*) FROM penguins_raw WHERE clutch_completion",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "How many penguins were studied on each island?",
+  "gold": "SELECT island, count(*) FROM penguins_raw GROUP BY island",
+  "sql": "SELECT island, COUNT(*) FROM penguins_raw GROUP BY island",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "What is the average body mass of male and female penguins?",
+  "gold": "SELECT sex, avg(body_mass_g) FROM penguins_raw WHERE sex IN ('MALE', 'FEMALE') GROUP BY sex",
+  "sql": "SELECT sex, AVG(body_mass_g) FROM penguins_raw WHERE sex IN ('MALE', 'FEMALE') GROUP BY sex",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "Which species has the longest flippers on average?",
+  "gold": "SELECT species FROM penguins_raw GROUP BY species ORDER BY avg(flipper_length_mm) DESC LIMIT 1",
+  "sql": "SELECT species FROM penguins_raw GROUP BY species ORDER BY AVG(flipper_length_mm) DESC LIMIT 1",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "How many Gentoo penguins weigh over 5 kg?",
+  "gold": "SELECT count(*) FROM penguins_raw WHERE species LIKE 'Gentoo%' AND body_mass_g > 5000",
+  "sql": "SELECT COUNT(*) FROM penguins_raw WHERE species = 'Gentoo' AND body_mass_g > 5000",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "How many eggs were recorded in 2008?",
+  "gold": "SELECT count(*) FROM penguins_raw WHERE year(date_egg) = 2008",
+  "sql": "SELECT COUNT(*) FROM penguins_raw WHERE date_egg >= '2008-01-01' AND date_egg < '2009-01-01'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "Heaviest penguin on Dream island, in grams",
+  "gold": "SELECT max(body_mass_g) FROM penguins_raw WHERE island = 'Dream'",
+  "sql": "SELECT MAX(body_mass_g) FROM penguins_raw WHERE island = 'Dream'",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "penguins_raw.csv",
+  "mode": "tidied",
+  "question": "How many penguins did not complete their clutch?",
+  "gold": "SELECT count(*) FROM penguins_raw WHERE NOT clutch_completion",
+  "sql": "SELECT COUNT(*) FROM penguins_raw WHERE clutch_completion",
+  "ok": false,
+  "extra": false,
+  "error": null
+ }
+]

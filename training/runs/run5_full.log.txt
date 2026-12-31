@@ -1,0 +1,290 @@
+8.7s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.7s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.7s 3 0.00s - to python to disable frozen modules.
+8.7s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.3s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.3s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.3s 7 0.00s - to python to disable frozen modules.
+9.3s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+38.8s 9 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+38.8s 10 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+38.8s 11 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+38.8s 12 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+38.8s 13 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+38.8s 14 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+39.0s 15 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+39.0s 16 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+39.0s 17 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+39.0s 18 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+39.0s 19 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+39.0s 20 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+39.0s 21 
+39.0s 22 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+39.0s 23 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+39.0s 24 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+39.0s 25 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+39.0s 26 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+39.0s 27 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+39.2s 28 Writing t2s.py
+47.8s 29 GPU: Tesla T4 | torch 2.11.0+cu130 | transformers 5.27.1 | trl 1.20.0
+48.1s 30 Writing spreadsheets.txt
+48.4s 31 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+48.4s 32 
+48.4s 33 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+63.6s 34 [0.3 min] Test: 838 of 1034 questions have the same answer in DuckDB and are used
+75.0s 35 [0.4 min] Practice: 641 of 762 questions on 40 other databases
+117.0s 36 [1.2 min] Training, human-written: 4580 of 5869 questions on 106 databases
+331.3s 37 [4.7 min] Training, computer-made: 5234 of 10000 examples work
+332.5s 38 [4.7 min] Training, spreadsheets: 8964 examples from 147 files; practice: 200 questions
+333.1s 39 Examples showing a table they don't need: 56%, test 94%
+333.1s 40 Training mix: {'computer-made': 5234, 'spreadsheets': 8964, 'human-written': 4580}
+333.1s 41 Test mix:     {'one table': 489, 'several tables or steps': 349}
+333.1s 42 
+333.1s 43 Example prompt:
+333.1s 44 [system] You write DuckDB SQL. Reply with one SQL query and nothing else.
+333.1s 45 
+333.1s 46 CREATE TABLE animal_population(species VARCHAR /* Lion, Tiger */, year INTEGER, population INTEGER);
+333.1s 47 CREATE TABLE RefugeH(animal_id INTEGER, species VARCHAR /* Gibbon, Lemur, Orangutan */, refuge VARCHAR /* RefugeH */);
+333.1s 48 CREATE TABLE animal_daily_count(animal_id INTEGER, count INTEGER, date DATE);
+333.1s 49 CREATE TABLE RefugeG(animal_id INTEGER, species VARCHAR /* Howler Monkey, Spider Monkey, Tamarin */, refuge VARCHAR /* RefugeG */);
+333.1s 50 [user] What is the total number of 'Primate' species in 'Refuge G' and 'Refuge H'?
+333.1s 51 [answer] SELECT SUM(qty) FROM (SELECT COUNT(*) as qty FROM RefugeG WHERE species LIKE '%Primate%' UNION ALL SELECT COUNT(*) as qty FROM RefugeH WHERE species LIKE '%Primate%') as total
+345.3s 52 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+345.3s 53 
+345.3s 54 You are in 'detached HEAD' state. You can look around, make experimental
+345.3s 55 changes and commit them, and you can discard any commits you make in this
+345.3s 56 state without impacting any branches by switching back to a branch.
+345.3s 57 
+345.3s 58 If you want to create a new branch to retain commits you create, you may
+345.3s 59 do so (now or later) by using -c with the switch command. Example:
+345.3s 60 
+345.3s 61 git switch -c <new-branch-name>
+345.3s 62 
+345.3s 63 Or undo this operation with:
+345.3s 64 
+345.3s 65 git switch -
+345.3s 66 
+345.3s 67 Turn off this advice by setting config variable advice.detachedHead to false
+345.3s 68 
+345.5s 69 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+345.5s 70 
+345.5s 71 You are in 'detached HEAD' state. You can look around, make experimental
+345.5s 72 changes and commit them, and you can discard any commits you make in this
+345.5s 73 state without impacting any branches by switching back to a branch.
+345.5s 74 
+345.5s 75 If you want to create a new branch to retain commits you create, you may
+345.5s 76 do so (now or later) by using -c with the switch command. Example:
+345.5s 77 
+345.5s 78 git switch -c <new-branch-name>
+345.5s 79 
+345.5s 80 Or undo this operation with:
+345.5s 81 
+345.5s 82 git switch -
+345.5s 83 
+345.5s 84 Turn off this advice by setting config variable advice.detachedHead to false
+345.5s 85 
+345.5s 86 
+345.5s 87 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+345.5s 88 
+345.5s 89 You are in 'detached HEAD' state. You can look around, make experimental
+345.5s 90 changes and commit them, and you can discard any commits you make in this
+345.5s 91 state without impacting any branches by switching back to a branch.
+345.5s 92 
+345.5s 93 If you want to create a new branch to retain commits you create, you may
+345.5s 94 do so (now or later) by using -c with the switch command. Example:
+345.5s 95 
+345.5s 96 git switch -c <new-branch-name>
+345.5s 97 
+345.5s 98 Or undo this operation with:
+345.5s 99 
+345.5s 100 git switch -
+345.5s 101 
+345.5s 102 Turn off this advice by setting config variable advice.detachedHead to false
+345.5s 103 
+379.5s 104 [5.5 min] untrained_0.5B on spreadsheets: {'questions': 200, 'correct_pct': 50.5, 'margin_pct': 6.9, 'failed_to_run_pct': 7.0, 'correct_pct: spreadsheet': 50.5}
+457.8s 105 [6.8 min] untrained_0.5B on practice: {'questions': 641, 'correct_pct': 56.8, 'margin_pct': 3.8, 'failed_to_run_pct': 27.3, 'correct_pct: one table': 75.6, 'correct_pct: several tables or steps': 26.2}
+556.9s 106 [8.5 min] untrained_0.5B on test: {'questions': 838, 'correct_pct': 51.9, 'margin_pct': 3.4, 'failed_to_run_pct': 33.5, 'correct_pct: one table': 71.2, 'correct_pct: several tables or steps': 24.9}
+602.5s 107 [9.2 min] untrained_0.5B on test with second try: {'questions': 838, 'correct_pct': 52.0, 'margin_pct': 3.4, 'failed_to_run_pct': 32.0, 'correct_pct: one table': 71.4, 'correct_pct: several tables or steps': 24.9}
+615.4s 108 18720 training examples (58 very long ones left out)
+619.8s 109 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+619.8s 110 warnings.warn(
+619.8s 111 
+619.8s 112 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+619.8s 113 warnings.warn(
+655.5s 114 0.5B: starting from the beginning
+1971.1s 115 [32.0 min] Training finished: 0.5B
+2006.3s 116 [32.6 min] 0.5B_strength_0.5 on spreadsheets: {'questions': 200, 'correct_pct': 62.5, 'margin_pct': 6.7, 'failed_to_run_pct': 4.5, 'correct_pct: spreadsheet': 62.5}
+2174.2s 117 [35.4 min] 0.5B_strength_0.5 on practice: {'questions': 641, 'correct_pct': 66.8, 'margin_pct': 3.6, 'failed_to_run_pct': 18.1, 'correct_pct: one table': 84.1, 'correct_pct: several tables or steps': 38.5}
+2211.3s 118 [36.1 min] 0.5B_strength_1.0 on spreadsheets: {'questions': 200, 'correct_pct': 74.5, 'margin_pct': 6.0, 'failed_to_run_pct': 4.0, 'correct_pct: spreadsheet': 74.5}
+2396.8s 119 [39.1 min] 0.5B_strength_1.0 on practice: {'questions': 641, 'correct_pct': 71.3, 'margin_pct': 3.5, 'failed_to_run_pct': 15.8, 'correct_pct: one table': 85.9, 'correct_pct: several tables or steps': 47.5}
+2397.2s 120 0.5B practice scores by strength: {0.5: 64.7, 1.0: 72.9} | untrained: 53.6 | chosen: 1.0
+2419.6s 121 [39.5 min] finetuned_0.5B on spreadsheets: {'questions': 200, 'correct_pct': 74.5, 'margin_pct': 6.0, 'failed_to_run_pct': 4.0, 'correct_pct: spreadsheet': 74.5}
+2540.6s 122 [41.5 min] finetuned_0.5B on test: {'questions': 838, 'correct_pct': 59.1, 'margin_pct': 3.3, 'failed_to_run_pct': 21.4, 'correct_pct: one table': 75.7, 'correct_pct: several tables or steps': 35.8}
+2574.7s 123 [42.1 min] finetuned_0.5B on test with second try: {'questions': 838, 'correct_pct': 59.1, 'margin_pct': 3.3, 'failed_to_run_pct': 21.2, 'correct_pct: one table': 75.7, 'correct_pct: several tables or steps': 35.8}
+2591.3s 124 [42.4 min] Browser model saved: 0.5B, 398 MB
+2639.0s 125 [43.2 min] untrained_1.5B on spreadsheets: {'questions': 200, 'correct_pct': 68.5, 'margin_pct': 6.4, 'failed_to_run_pct': 6.5, 'correct_pct: spreadsheet': 68.5}
+2758.5s 126 [45.2 min] untrained_1.5B on practice: {'questions': 641, 'correct_pct': 71.5, 'margin_pct': 3.5, 'failed_to_run_pct': 15.9, 'correct_pct: one table': 86.9, 'correct_pct: several tables or steps': 46.3}
+2916.7s 127 [47.8 min] untrained_1.5B on test: {'questions': 838, 'correct_pct': 65.6, 'margin_pct': 3.2, 'failed_to_run_pct': 20.0, 'correct_pct: one table': 82.6, 'correct_pct: several tables or steps': 41.8}
+2991.7s 128 [49.1 min] untrained_1.5B on test with second try: {'questions': 838, 'correct_pct': 67.9, 'margin_pct': 3.2, 'failed_to_run_pct': 13.8, 'correct_pct: one table': 83.2, 'correct_pct: several tables or steps': 46.4}
+3004.9s 129 18720 training examples (58 very long ones left out)
+3042.2s 130 1.5B: starting from the beginning
+6350.0s 131 [105.0 min] Training finished: 1.5B
+6397.3s 132 [105.8 min] 1.5B_strength_0.5 on spreadsheets: {'questions': 200, 'correct_pct': 80.5, 'margin_pct': 5.5, 'failed_to_run_pct': 3.0, 'correct_pct: spreadsheet': 80.5}
+6627.4s 133 [109.7 min] 1.5B_strength_0.5 on practice: {'questions': 641, 'correct_pct': 77.7, 'margin_pct': 3.2, 'failed_to_run_pct': 10.1, 'correct_pct: one table': 90.2, 'correct_pct: several tables or steps': 57.4}
+6678.2s 134 [110.5 min] 1.5B_strength_1.0 on spreadsheets: {'questions': 200, 'correct_pct': 84.5, 'margin_pct': 5.0, 'failed_to_run_pct': 1.5, 'correct_pct: spreadsheet': 84.5}
+6918.2s 135 [114.5 min] 1.5B_strength_1.0 on practice: {'questions': 641, 'correct_pct': 80.8, 'margin_pct': 3.0, 'failed_to_run_pct': 7.8, 'correct_pct: one table': 89.7, 'correct_pct: several tables or steps': 66.4}
+6918.8s 136 1.5B practice scores by strength: {0.5: 79.1, 1.0: 82.7} | untrained: 70.0 | chosen: 1.0
+6953.7s 137 [115.1 min] finetuned_1.5B on spreadsheets: {'questions': 200, 'correct_pct': 84.5, 'margin_pct': 5.0, 'failed_to_run_pct': 1.5, 'correct_pct: spreadsheet': 84.5}
+7122.5s 138 [117.9 min] finetuned_1.5B on test: {'questions': 838, 'correct_pct': 72.7, 'margin_pct': 3.0, 'failed_to_run_pct': 9.7, 'correct_pct: one table': 84.0, 'correct_pct: several tables or steps': 56.7}
+7145.5s 139 [118.3 min] finetuned_1.5B on test with second try: {'questions': 838, 'correct_pct': 72.7, 'margin_pct': 3.0, 'failed_to_run_pct': 9.3, 'correct_pct: one table': 84.0, 'correct_pct: several tables or steps': 56.7}
+7224.8s 140 [119.6 min] Browser model saved: 1.5B, 986 MB
+7224.8s 141 Finished: ['0.5B', '1.5B'] | Problems: none
+7225.3s 142 RESULTS (copy from here)
+7225.3s 143 model,questions from,questions,correct_pct,margin_pct,failed_to_run_pct,correct_pct: spreadsheet,correct_pct: one table,correct_pct: several tables or steps
+7225.3s 144 1.5B_strength_1.0,practice,641,80.8,3.0,7.8,,89.7,66.4
+7225.3s 145 1.5B_strength_0.5,practice,641,77.7,3.2,10.1,,90.2,57.4
+7225.3s 146 untrained_1.5B,practice,641,71.5,3.5,15.9,,86.9,46.3
+7225.3s 147 0.5B_strength_1.0,practice,641,71.3,3.5,15.8,,85.9,47.5
+7225.3s 148 0.5B_strength_0.5,practice,641,66.8,3.6,18.1,,84.1,38.5
+7225.3s 149 untrained_0.5B,practice,641,56.8,3.8,27.3,,75.6,26.2
+7225.3s 150 1.5B_strength_1.0,spreadsheets,200,84.5,5.0,1.5,84.5,,
+7225.3s 151 finetuned_1.5B,spreadsheets,200,84.5,5.0,1.5,84.5,,
+7225.3s 152 1.5B_strength_0.5,spreadsheets,200,80.5,5.5,3.0,80.5,,
+7225.3s 153 0.5B_strength_1.0,spreadsheets,200,74.5,6.0,4.0,74.5,,
+7225.3s 154 finetuned_0.5B,spreadsheets,200,74.5,6.0,4.0,74.5,,
+7225.3s 155 untrained_1.5B,spreadsheets,200,68.5,6.4,6.5,68.5,,
+7225.3s 156 0.5B_strength_0.5,spreadsheets,200,62.5,6.7,4.5,62.5,,
+7225.3s 157 untrained_0.5B,spreadsheets,200,50.5,6.9,7.0,50.5,,
+7225.3s 158 finetuned_1.5B,test,838,72.7,3.0,9.7,,84.0,56.7
+7225.3s 159 untrained_1.5B,test,838,65.6,3.2,20.0,,82.6,41.8
+7225.3s 160 finetuned_0.5B,test,838,59.1,3.3,21.4,,75.7,35.8
+7225.3s 161 untrained_0.5B,test,838,51.9,3.4,33.5,,71.2,24.9
+7225.3s 162 finetuned_1.5B,test with second try,838,72.7,3.0,9.3,,84.0,56.7
+7225.3s 163 untrained_1.5B,test with second try,838,67.9,3.2,13.8,,83.2,46.4
+7225.3s 164 finetuned_0.5B,test with second try,838,59.1,3.3,21.2,,75.7,35.8
+7225.3s 165 untrained_0.5B,test with second try,838,52.0,3.4,32.0,,71.4,24.9
+7225.3s 166 
+7225.3s 167 
+7225.3s 168 ===== 0.5B: newly right 131, newly wrong 71
+7225.3s 169 
+7225.3s 170 NEWLY RIGHT: What are the names and release years for all the songs of the youngest singer?
+7225.3s 171 before: SELECT Name, Song_release_year FROM singer WHERE Age = (SELECT MIN(Age) FROM singer)
+7225.3s 172 after:  SELECT T1.Song_Name , T1.Song_release_year FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID ORDER BY T1.Age ASC LIMIT 1
+7225.3s 173 answer: SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1
+7225.3s 174 
+7225.3s 175 NEWLY RIGHT: What are the names of players who won in both 2013 and 2016?
+7225.3s 176 before: SELECT T1.first_name, T1.last_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id = T2.loser_id WHERE T2.year BETWEEN 2013 AND 2016
+7225.3s 177 after:  SELECT winner_name FROM matches WHERE year = 2013 INTERSECT SELECT winner_name FROM matches WHERE year = 2016
+7225.3s 178 answer: SELECT winner_name FROM matches WHERE YEAR  =  2013 INTERSECT SELECT winner_name FROM matches WHERE YEAR  =  2016
+7225.3s 179 
+7225.3s 180 NEWLY RIGHT: How many official languages does Afghanistan have?
+7225.3s 181 before: SELECT COUNT(*) FROM countrylanguage WHERE CountryCode = 'CAN'
+7225.3s 182 after:  SELECT COUNT(*) FROM countrylanguage WHERE CountryCode = 'CAN' AND IsOfficial = 'T'
+7225.3s 183 answer: SELECT COUNT(*) FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  'Afghanistan' AND IsOfficial  =  'T'
+7225.3s 184 
+7225.3s 185 NEWLY WRONG: What are all distinct countries where singers above age 20 are from?
+7225.3s 186 before: SELECT DISTINCT Country FROM singer WHERE Age > 20
+7225.3s 187 after:  SELECT DISTINCT T1.Country FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID WHERE T1.age > 20
+7225.3s 188 answer: SELECT DISTINCT country FROM singer WHERE age  >  20
+7225.3s 189 
+7225.3s 190 NEWLY WRONG: Find the major and age of students who do not have a cat pet.
+7225.3s 191 before: SELECT Major, Age FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'cat'))
+7225.3s 192 after:  SELECT major , age FROM Student EXCEPT SELECT major , age FROM Has_Pet WHERE PetID IN (SELECT PetID FROM Pets WHERE PetType = 'cat')
+7225.3s 193 answer: SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')
+7225.3s 194 
+7225.3s 195 NEWLY WRONG: Find the average age of students who do not have any pet .
+7225.3s 196 before: SELECT AVG(Age) FROM Student WHERE StuID NOT IN (SELECT StuID FROM Has_Pet)
+7225.3s 197 after:  SELECT avg(T1.age) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid WHERE T2.petid IS NULL
+7225.3s 198 answer: select avg(age) from student where stuid not in (select stuid from has_pet)
+7225.3s 199 
+7225.3s 200 NEWLY WRONG: Return the version numbers and template type codes of templates with a version number greater than 5.
+7225.3s 201 before: SELECT Version_Number, Template_Type_Code FROM Templates WHERE Version_Number > 5
+7225.3s 202 after:  SELECT version_number , template_type_code FROM Templates WHERE date_effective_to > '2016-01-01'
+7225.3s 203 answer: SELECT version_number ,  template_type_code FROM Templates WHERE version_number  >  5
+7225.3s 204 
+7225.3s 205 NEWLY WRONG: How is the math course described?
+7225.3s 206 before: SELECT course_description FROM Courses WHERE course_name = 'math'
+7225.3s 207 after:  SELECT T1.course_description FROM courses AS T1 JOIN sections AS T2 ON T1.course_id = T2.course_id WHERE T2.section_name = 'math'
+7225.3s 208 answer: SELECT course_description FROM Courses WHERE course_name  =  'math'
+7225.3s 209 
+7225.3s 210 NEWLY WRONG: Who is the first student to register? List the first name, middle name and last name.
+7225.3s 211 before: SELECT first_name, middle_name, last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1
+7225.3s 212 after:  SELECT T1.first_name , T1.middle_name , T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id ORDER BY T2.date_first_registered ASC LIMIT 1
+7225.3s 213 answer: SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1
+7225.3s 214 
+7225.3s 215 NEWLY WRONG: What is the maximum number of final tables made among poker players with earnings less than 200000?
+7225.3s 216 before: SELECT MAX(Final_Table_Made) FROM poker_player WHERE Earnings < 200000
+7225.3s 217 after:  SELECT max(T1.Final_Table_Made) FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID WHERE T2.Earnings < 200000
+7225.3s 218 answer: SELECT max(Final_Table_Made) FROM poker_player WHERE Earnings  <  200000
+7225.3s 219 
+7225.3s 220 NEWLY WRONG: Which languages are spoken by only one country in republic governments?
+7225.3s 221 before: SELECT Language FROM countrylanguage WHERE CountryCode IN (SELECT Code FROM country WHERE GovernmentForm = 'Republic') GROUP BY Language HAVING COUNT(*) = 1
+7225.3s 222 after:  SELECT T1.Language FROM countrylanguage AS T1 JOIN country AS T2 ON T1.CountryCode = T2.Code WHERE T1.IsOfficial = 'T' GROUP BY T1.Language HAVING COUNT(*) = 1
+7225.3s 223 answer: SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.GovernmentForm  =  'Republic' GROUP BY T2.Language HAVING COUNT(*)  =  1
+7225.3s 224 
+7225.3s 225 ===== 1.5B: newly right 103, newly wrong 44
+7225.3s 226 
+7225.3s 227 NEWLY RIGHT: Show the name and the release year of the song by the youngest singer.
+7225.3s 228 before: SELECT T2.Song_Name, T2.Song_release_year FROM singer AS T1 INNER JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID ORDER BY T1.Age ASC LIMIT 1
+7225.3s 229 after:  SELECT T1.Song_Name , T1.Song_release_year FROM singer AS T1 JOIN (SELECT min(Age) , Singer_ID FROM singer GROUP BY Singer_ID) AS T2 ON T1.Singer_ID = T2.Singer_ID ORDER BY T1.Age ASC LIMIT 1
+7225.3s 230 answer: SELECT song_name ,  song_release_year FROM singer ORDER BY age LIMIT 1
+7225.3s 231 
+7225.3s 232 NEWLY RIGHT: What is the average rank for winners in all matches?
+7225.3s 233 before: SELECT AVG(ranking_points) FROM rankings WHERE player_id IN (SELECT winner_id FROM matches)
+7225.3s 234 after:  SELECT AVG(winner_rank) FROM matches
+7225.3s 235 answer: SELECT avg(winner_rank) FROM matches
+7225.3s 236 
+7225.3s 237 NEWLY RIGHT: Give the name of the country in Asia with the lowest life expectancy.
+7225.3s 238 before: SELECT Name FROM country WHERE Region = 'Asia' ORDER BY LifeExpectancy ASC LIMIT 1
+7225.3s 239 after:  SELECT Name FROM country WHERE Continent = 'Asia' ORDER BY LifeExpectancy LIMIT 1
+7225.3s 240 answer: SELECT Name FROM country WHERE Continent  =  'Asia' ORDER BY LifeExpectancy LIMIT 1
+7225.3s 241 
+7225.3s 242 NEWLY WRONG: List the maximum weight and type for each type of pet.
+7225.3s 243 before: SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType
+7225.3s 244 after:  SELECT max(weight) , pet_type FROM Pets GROUP BY pet_type
+7225.3s 245 answer: SELECT max(weight) ,  petType FROM pets GROUP BY petType
+7225.3s 246 
+7225.3s 247 NEWLY WRONG: Find the average weight for each pet type.
+7225.3s 248 before: SELECT PetType, AVG(weight) FROM Pets GROUP BY PetType
+7225.3s 249 after:  SELECT avg(weight) , pet_type FROM Pets GROUP BY pet_type
+7225.3s 250 answer: SELECT avg(weight) ,  pettype FROM pets GROUP BY pettype
+7225.3s 251 
+7225.3s 252 NEWLY WRONG: What is the document id, template id and description for document named "Robbin CV"?
+7225.3s 253 before: SELECT T1.Document_ID, T1.Template_ID, T1.Document_Description FROM Documents AS T1 INNER JOIN Templates AS T2 ON T1.Template_ID = T2.Template_ID WHERE T1.Document_Name = 'Robbin CV'
+7225.3s 254 after:  SELECT T1.document_id , T1.template_id , T2.template_details FROM Documents AS T1 JOIN Templates AS T2 ON T1.template_id = T2.template_id WHERE T1.document_name = 'Robbin CV'
+7225.3s 255 answer: SELECT document_id ,  template_id ,  Document_Description FROM Documents WHERE document_name  =  'Robbin CV'
+7225.3s 256 
+7225.3s 257 NEWLY WRONG: What is the hometown of the youngest teacher?
+7225.3s 258 before: SELECT Hometown FROM teacher ORDER BY Age ASC LIMIT 1
+7225.3s 259 after:  SELECT T1.Hometown FROM teacher AS T1 JOIN (SELECT min(Age) FROM teacher) AS T2 ON T1.Age = T2.Age
+7225.3s 260 answer: SELECT Hometown FROM teacher ORDER BY Age ASC LIMIT 1
+7225.3s 261 
+7225.3s 262 NEWLY WRONG: What are the names of the winner and loser who played in the longest match?
+7225.3s 263 before: SELECT winner_name, loser_name FROM matches ORDER BY minutes DESC LIMIT 1
+7225.3s 264 after:  SELECT T1.winner_name , T1.loser_name FROM matches AS T1 JOIN (SELECT winner_name , loser_name , MAX(minutes) AS max_minutes FROM matches GROUP BY winner_name , loser_name) AS T2 ON T1.winner_name = T2.winner_name AND T1.loser_name = T2.loser_name AND T1.minutes = T2.max_minutes
+7225.3s 265 answer: SELECT winner_name ,  loser_name FROM matches ORDER BY minutes DESC LIMIT 1
+7225.3s 266 
+7225.3s 267 NEWLY WRONG: Who is the earliest graduate of the school? List the first name, middle name and last name.
+7225.3s 268 before: SELECT first_name, middle_name, last_name FROM Students ORDER BY date_first_registered ASC LIMIT 1
+7225.3s 269 after:  SELECT T1.first_name , T1.middle_name , T1.last_name FROM students AS T1 JOIN student_enrolment AS T2 ON T1.student_id = T2.student_id ORDER BY T2.date_left LIMIT 1
+7225.3s 270 answer: SELECT first_name ,  middle_name ,  last_name FROM Students ORDER BY date_left ASC LIMIT 1
+7225.3s 271 
+7225.3s 272 NEWLY WRONG: How much surface area do the countires in the Carribean cover together?
+7225.3s 273 before: SELECT SUM(SurfaceArea) FROM country WHERE Region = 'Caribbean'
+7225.3s 274 after:  SELECT sum(SurfaceArea) FROM country WHERE Region = 'Carribean'
+7225.3s 275 answer: SELECT sum(SurfaceArea) FROM country WHERE Region  =  'Caribbean'
+7225.3s 276 
+7225.3s 277 NEWLY WRONG: Which Asian countries have a population that is larger than any country in Africa?
+7225.3s 278 before: SELECT Name FROM country WHERE Continent = 'Asia' AND Population > (SELECT MAX(Population) FROM country WHERE Continent = 'Africa')
+7225.3s 279 after:  SELECT Name FROM country WHERE Region = 'Asia' AND Population > (SELECT max(Population) FROM country WHERE Region = 'Africa')
+7225.3s 280 answer: SELECT Name FROM country WHERE Continent  =  'Asia'  AND population  >  (SELECT max(population) FROM country WHERE Continent  =  'Africa')
+7231.7s 281 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+7231.7s 282 cells[i][c] = re.sub('\\\\\|', '|', cell)
+7231.8s 283 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+7231.8s 284 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+7232.7s 285 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+7233.1s 286 [NbConvertApp] Writing 3641397 bytes to __notebook__.ipynb
+7235.6s 287 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+7236.6s 288 [NbConvertApp] Support files will be in __results___files/
+7236.6s 289 [NbConvertApp] Making directory __results___files
+7236.6s 290 [NbConvertApp] Writing 3620346 bytes to __results__.html

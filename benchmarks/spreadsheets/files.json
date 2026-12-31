@@ -1,0 +1,40 @@
+{
+ "tuning": [
+  "538:sports-political-donations/sports-political-donations.csv",
+  "538:nfl-ticket-prices/2014-average-ticket-price.csv",
+  "538:avengers/avengers.csv",
+  "538:presidential-campaign-trail/trump.csv",
+  "538:marriage/divorce.csv",
+  "tt:2025/2025-12-09/qatarcars.csv",
+  "tt:2024/2024-08-13/worlds_fairs.csv",
+  "tt:2024/2024-03-05/trashwheel.csv",
+  "538:special-elections/special-elections.csv",
+  "538:presidential-commencement-speeches/commencement_speeches.csv"
+ ],
+ "locked": [
+  "538:russia-investigation/russia-investigation.csv",
+  "538:cabinet-turnover/cabinet-turnover.csv",
+  "538:biopics/biopics.csv",
+  "538:nfl-suspensions/nfl-suspensions-data.csv",
+  "538:candy-power-ranking/candy-data.csv",
+  "538:college-majors/recent-grads.csv",
+  "538:fight-songs/fight-songs.csv",
+  "538:foul-balls/foul-balls.csv",
+  "538:steak-survey/steak-risk-survey.csv",
+  "538:undefeated-boxers/undefeated.csv",
+  "538:trump-lawsuits/trump-lawsuits.csv",
+  "538:mad-men/show-data.csv",
+  "538:murder_2016/murder_2016_prelim.csv",
+  "538:classic-rock/classic-rock-song-list.csv",
+  "538:off-year-turnout-2023/off-year-turnout-2023.xlsx",
+  "tt:2024/2024-01-30/groundhogs.csv",
+  "tt:2024/2024-05-07/rolling_stone.csv",
+  "tt:2024/2024-06-04/cheeses.csv",
+  "tt:2024/2024-05-28/spending_2020.csv",
+  "tt:2024/2024-06-18/federal_holidays.csv",
+  "tt:2025/2025-08-19/scottish_munros.csv",
+  "tt:2025/2025-02-04/simpsons_episodes.csv",
+  "tt:2025/2025-07-22/mta_art.csv",
+  "tt:2025/2025-04-15/penguins_raw.csv"
+ ]
+}

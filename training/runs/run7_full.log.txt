@@ -1,0 +1,273 @@
+9.5s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.5s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.5s 3 0.00s - to python to disable frozen modules.
+9.5s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.2s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.2s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.2s 7 0.00s - to python to disable frozen modules.
+10.2s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+39.2s 9 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+39.2s 10 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+39.2s 11 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+39.2s 12 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+39.2s 13 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+39.2s 14 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+39.4s 15 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+39.4s 16 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+39.4s 17 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+39.4s 18 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+39.4s 19 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+39.4s 20 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+39.4s 21 
+39.4s 22 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+39.4s 23 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+39.4s 24 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+39.4s 25 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+39.4s 26 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+39.4s 27 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+39.5s 28 Writing t2s.py
+49.4s 29 GPU: Tesla T4 | torch 2.11.0+cu130 | transformers 5.27.1 | trl 1.20.0
+49.8s 30 Writing spreadsheets.txt
+50.4s 31 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+50.4s 32 
+50.4s 33 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+71.1s 34 [0.4 min] Test: 838 of 1034 questions have the same answer in DuckDB and are used
+93.7s 35 [0.7 min] Practice: 639 of 762 questions on 40 other databases
+162.1s 36 [1.9 min] Training, human-written: 4580 of 5869 questions on 106 databases
+334.9s 37 [4.8 min] Training, computer-made: 5234 of 10000 examples work
+335.7s 38 [4.8 min] Training, spreadsheets: 8958 general and 3124 targeted examples; practice: 200 questions
+1398.7s 39 1600 reworded, 1127 kept every fact, 628 also gave the same query
+1398.7s 40 was: What episodes are there for 2023?
+1398.7s 41 now: Which episodes are listed for 2023?
+1398.7s 42 was: Total wins and total draws
+1398.7s 43 now: What is the total number of wins and the total number of draws?
+1398.7s 44 was: Show place name and latitude for county Kalmar län
+1398.7s 45 now: Can you show the place name and latitude for county Kalmar län?
+1398.7s 46 was: What % of matches have a first team's score above 50
+1398.7s 47 now: What percentage of matches have the first team's score above 50?
+1398.7s 48 was: Number of away teams with stage Group D
+1398.7s 49 now: How many away teams are in Group D?
+1398.7s 50 was: list the companies with industry Logistics and their rank
+1398.7s 51 now: Can you list the companies with industry Logistics and their rank?
+1398.7s 52 was: What % of chart entries have a peak position above 90
+1398.7s 53 now: What percentage of chart entries have a peak position above 90?
+1398.7s 54 was: Show away goals minus home goals for each year
+1398.7s 55 now: Can you show away goals minus home goals for each year?
+1398.7s 56 was: What are the average transistor count and the average area?
+1398.7s 57 now: Average transistor count and area?
+1398.7s 58 was: what percentage of races in each participation type have the country Greece
+1398.7s 59 now: What percentage of races in each participation type have Greece as the country?
+1398.7s 60 was: How many transfers are dated on a Wednesday?
+1398.7s 61 now: Could you please tell me how many transfers are dated on a Wednesday?
+1398.7s 62 was: Number of resignations in November, any year
+1398.7s 63 now: How many resignations were there in November of any year?
+1398.7s 64 was: Show album and chart position for chart FRA
+1398.7s 65 now: What is the album and chart position for chart FRA?
+1398.7s 66 was: Number of hometowns with season 12
+1398.7s 67 now: How many hometowns are listed for season 12?
+1398.7s 68 was: Marble with the highest total points
+1398.7s 69 now: Which marble has the highest total points?
+1398.7s 70 was: Which player has the highest superstar probability? Show the player and position
+1398.7s 71 now: Which player has the highest superstar probability? Please show the player and position.
+1398.7s 72 was: show film and worldwide box office for director Hiroshi Sugawara
+1398.7s 73 now: Can you show me the film titles and their worldwide box office numbers for director Hiroshi Sugawara?
+1398.7s 74 was: Item and restaurant with the highest total fat
+1398.7s 75 now: Which item and restaurant have the highest total fat?
+1398.7s 76 was: How many animals include spotted in the species?
+1398.7s 77 now: How many animals in the species have "spotted" in their description?
+1398.7s 78 was: What are the average votes and the average IMDb rating?
+1398.7s 79 now: What's the average votes and the average IMDb rating?
+1398.7s 80 was: What % of songs in each artist gender have the artist A Tribe Called Quest?
+1398.7s 81 now: What percentage of songs in each artist's gender category have the artist A Tribe Called Quest?
+1398.7s 82 was: how many different hunting statuses are there where reproductive condition is spayed
+1398.7s 83 now: How many different hunting statuses are there where the reproductive condition is spayed?
+1398.7s 84 was: Can you tell me: what percentage of team seasons with season outcome No change have the division FA Women's Super League (WSL)?
+1398.7s 85 now: Can you tell me: what percentage of team seasons where the season outcome was "No change" have the division "FA Women's Super League (WSL)"?
+1398.7s 86 was: Names of the episode titles where season name is survivor: micronesia
+1398.7s 87 now: Season name: survivor: micronesia, episode titles?
+1398.7s 88 was: how many episodes are dated in December
+1398.7s 89 now: how many episodes have a date in december?
+1399.2s 90 [22.5 min] Reworded 628 questions
+1399.3s 91 Examples showing a table they don't need: 44%, test 94%
+1399.4s 92 Training mix: {'spreadsheets': 6500, 'human-written': 2000, 'computer-made': 500}
+1399.4s 93 Test mix:     {'one table': 489, 'several tables or steps': 349}
+1399.4s 94 
+1399.4s 95 Example prompt:
+1399.4s 96 [system] You write DuckDB SQL. Reply with one SQL query and nothing else.
+1399.4s 97 
+1399.4s 98 CREATE TABLE ninja_warrior(season BIGINT, location VARCHAR /* Las Vegas, Venice, Denver */, round_stage VARCHAR /* Finals (Regional/City), National Finals - Stage 1, National Finals - Stage 3 */, obstacle_name VARCHAR /* Warped Wall, Salmon Ladder, Quintuple Steps */, obstacle_order BIGINT);
+1399.4s 99 [user] Number of rounds whose season is 7
+1399.4s 100 [answer] SELECT COUNT(DISTINCT round_stage) FROM ninja_warrior WHERE season = 7
+1405.4s 101 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+1405.4s 102 
+1405.4s 103 You are in 'detached HEAD' state. You can look around, make experimental
+1405.4s 104 changes and commit them, and you can discard any commits you make in this
+1405.4s 105 state without impacting any branches by switching back to a branch.
+1405.4s 106 
+1405.4s 107 If you want to create a new branch to retain commits you create, you may
+1405.4s 108 do so (now or later) by using -c with the switch command. Example:
+1405.4s 109 
+1405.4s 110 git switch -c <new-branch-name>
+1405.4s 111 
+1405.4s 112 Or undo this operation with:
+1405.4s 113 
+1405.4s 114 git switch -
+1405.4s 115 
+1405.4s 116 Turn off this advice by setting config variable advice.detachedHead to false
+1405.4s 117 
+1405.6s 118 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+1405.6s 119 
+1405.6s 120 You are in 'detached HEAD' state. You can look around, make experimental
+1405.6s 121 changes and commit them, and you can discard any commits you make in this
+1405.6s 122 state without impacting any branches by switching back to a branch.
+1405.6s 123 
+1405.6s 124 If you want to create a new branch to retain commits you create, you may
+1405.6s 125 do so (now or later) by using -c with the switch command. Example:
+1405.6s 126 
+1405.6s 127 git switch -c <new-branch-name>
+1405.6s 128 
+1405.6s 129 Or undo this operation with:
+1405.6s 130 
+1405.6s 131 git switch -
+1405.6s 132 
+1405.6s 133 Turn off this advice by setting config variable advice.detachedHead to false
+1405.6s 134 
+1405.6s 135 
+1405.6s 136 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+1405.6s 137 
+1405.6s 138 You are in 'detached HEAD' state. You can look around, make experimental
+1405.6s 139 changes and commit them, and you can discard any commits you make in this
+1405.6s 140 state without impacting any branches by switching back to a branch.
+1405.6s 141 
+1405.6s 142 If you want to create a new branch to retain commits you create, you may
+1405.6s 143 do so (now or later) by using -c with the switch command. Example:
+1405.6s 144 
+1405.6s 145 git switch -c <new-branch-name>
+1405.6s 146 
+1405.6s 147 Or undo this operation with:
+1405.6s 148 
+1405.6s 149 git switch -
+1405.6s 150 
+1405.6s 151 Turn off this advice by setting config variable advice.detachedHead to false
+1405.6s 152 
+1477.1s 153 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1477.1s 154 
+1477.1s 155 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1481.9s 156 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1481.9s 157 
+1481.9s 158 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1482.8s 159 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1482.8s 160 
+1482.8s 161 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1482.9s 162 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1482.9s 163 
+1482.9s 164 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1606.6s 165 [26.0 min] untrained_4B on spreadsheets: {'questions': 200, 'correct_pct': 81.5, 'margin_pct': 5.4, 'failed_to_run_pct': 1.5, 'correct_pct: spreadsheet': 81.5}
+1651.5s 166 [26.7 min] untrained_4B on not in the file: {'questions': 35, 'correct_pct': 0.0, 'margin_pct': 0.0, 'failed_to_run_pct': 45.7, 'correct_pct: not in the file': 0.0}
+2181.7s 167 [35.5 min] untrained_4B on practice: {'questions': 639, 'correct_pct': 85.3, 'margin_pct': 2.7, 'failed_to_run_pct': 4.2, 'correct_pct: one table': 89.9, 'correct_pct: several tables or steps': 77.8}
+2198.9s 168 8972 training examples (28 very long ones left out)
+2198.9s 169 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+2198.9s 170 warnings.warn(
+2198.9s 171 
+2198.9s 172 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+2198.9s 173 warnings.warn(
+2219.1s 174 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+2219.1s 175 
+2219.1s 176 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+2219.6s 177 4B: starting from the beginning
+3900.2s 178 [64.2 min] step 100 of 561, about 129 minutes of training left
+5202.2s 179 [85.9 min] step 200 of 561, about 90 minutes of training left
+6517.9s 180 [107.8 min] step 300 of 561, about 62 minutes of training left
+7798.4s 181 [129.2 min] step 400 of 561, about 37 minutes of training left
+9099.1s 182 [150.8 min] step 500 of 561, about 14 minutes of training left
+9925.2s 183 [164.6 min] Training finished: 4B
+10093.6s 184 [167.4 min] 4B_strength_halfway on spreadsheets: {'questions': 200, 'correct_pct': 90.5, 'margin_pct': 4.1, 'failed_to_run_pct': 2.0, 'correct_pct: spreadsheet': 90.5}
+10974.6s 185 [182.1 min] 4B_strength_halfway on practice: {'questions': 639, 'correct_pct': 87.5, 'margin_pct': 2.6, 'failed_to_run_pct': 2.3, 'correct_pct: one table': 92.7, 'correct_pct: several tables or steps': 79.0}
+11136.2s 186 [184.8 min] 4B_strength_0.5 on spreadsheets: {'questions': 200, 'correct_pct': 90.0, 'margin_pct': 4.2, 'failed_to_run_pct': 0.5, 'correct_pct: spreadsheet': 90.0}
+11902.6s 187 [197.5 min] 4B_strength_0.5 on practice: {'questions': 639, 'correct_pct': 88.6, 'margin_pct': 2.5, 'failed_to_run_pct': 2.7, 'correct_pct: one table': 94.7, 'correct_pct: several tables or steps': 78.6}
+12059.3s 188 [200.2 min] 4B_strength_1.0 on spreadsheets: {'questions': 200, 'correct_pct': 90.0, 'margin_pct': 4.2, 'failed_to_run_pct': 0.5, 'correct_pct: spreadsheet': 90.0}
+12878.0s 189 [213.8 min] 4B_strength_1.0 on practice: {'questions': 639, 'correct_pct': 87.6, 'margin_pct': 2.6, 'failed_to_run_pct': 2.8, 'correct_pct: one table': 92.9, 'correct_pct: several tables or steps': 79.0}
+12878.6s 190 4B practice scores by strength: {'halfway': 89.0, 0.5: 89.3, 1.0: 88.8} | untrained: 83.4 | chosen: 0.5
+13045.2s 191 [216.6 min] finetuned_4B on spreadsheets: {'questions': 200, 'correct_pct': 90.0, 'margin_pct': 4.2, 'failed_to_run_pct': 0.5, 'correct_pct: spreadsheet': 90.0}
+13059.8s 192 [216.8 min] finetuned_4B on not in the file: {'questions': 35, 'correct_pct': 71.4, 'margin_pct': 15.0, 'failed_to_run_pct': 0.0, 'correct_pct: not in the file': 71.4}
+13724.6s 193 [227.9 min] finetuned_4B on test: {'questions': 838, 'correct_pct': 79.7, 'margin_pct': 2.7, 'failed_to_run_pct': 7.4, 'correct_pct: one table': 92.6, 'correct_pct: several tables or steps': 61.6}
+13798.4s 194 [229.1 min] finetuned_4B on test with second try: {'questions': 838, 'correct_pct': 82.2, 'margin_pct': 2.6, 'failed_to_run_pct': 3.6, 'correct_pct: one table': 94.1, 'correct_pct: several tables or steps': 65.6}
+14065.4s 195 [233.6 min] Browser model saved: 4B, 2741 MB
+14065.4s 196 Finished: ['4B'] | Problems: none
+14065.9s 197 RESULTS (copy from here)
+14065.9s 198 model,questions from,questions,correct_pct,margin_pct,failed_to_run_pct,correct_pct: spreadsheet,correct_pct: not in the file,correct_pct: one table,correct_pct: several tables or steps
+14065.9s 199 finetuned_4B,not in the file,35,71.4,15.0,0.0,,71.4,,
+14065.9s 200 untrained_4B,not in the file,35,0.0,0.0,45.7,,0.0,,
+14065.9s 201 4B_strength_0.5,practice,639,88.6,2.5,2.7,,,94.7,78.6
+14065.9s 202 4B_strength_1.0,practice,639,87.6,2.6,2.8,,,92.9,79.0
+14065.9s 203 4B_strength_halfway,practice,639,87.5,2.6,2.3,,,92.7,79.0
+14065.9s 204 untrained_4B,practice,639,85.3,2.7,4.2,,,89.9,77.8
+14065.9s 205 4B_strength_halfway,spreadsheets,200,90.5,4.1,2.0,90.5,,,
+14065.9s 206 4B_strength_0.5,spreadsheets,200,90.0,4.2,0.5,90.0,,,
+14065.9s 207 4B_strength_1.0,spreadsheets,200,90.0,4.2,0.5,90.0,,,
+14065.9s 208 finetuned_4B,spreadsheets,200,90.0,4.2,0.5,90.0,,,
+14065.9s 209 untrained_4B,spreadsheets,200,81.5,5.4,1.5,81.5,,,
+14065.9s 210 finetuned_4B,test,838,79.7,2.7,7.4,,,92.6,61.6
+14065.9s 211 finetuned_4B,test with second try,838,82.2,2.6,3.6,,,94.1,65.6
+14065.9s 212 
+14066.0s 213 
+14066.0s 214 ===== 4B: newly right 21, newly wrong 4
+14066.0s 215 
+14066.0s 216 NEWLY RIGHT: How many airlines had no fatal accidents from 1985 to 1999?
+14066.0s 217 before: SELECT COUNT(*)
+14066.0s 218 FROM airline_safety
+14066.0s 219 WHERE fatal_accidents_85_99 = 0
+14066.0s 220 AND fatal_accidents_00_14 = 0
+14066.0s 221 after:  SELECT COUNT(*) FROM airline_safety WHERE fatal_accidents_85_99 = 0
+14066.0s 222 answer: SELECT count(*) FROM airline_safety WHERE fatal_accidents_85_99 = 0
+14066.0s 223 
+14066.0s 224 NEWLY RIGHT: How many scenes are listed?
+14066.0s 225 before: SELECT COUNT(*) FROM love_actually_appearances
+14066.0s 226 after:  SELECT COUNT(DISTINCT scenes) FROM love_actually_appearances
+14066.0s 227 answer: SELECT count(scenes) FROM love_actually_appearances
+14066.0s 228 
+14066.0s 229 NEWLY RIGHT: How many races were won by someone taller than 1.8 metres?
+14066.0s 230 before: SELECT COUNT(*) AS race_count
+14066.0s 231 FROM tdf_winners
+14066.0s 232 WHERE height > 180
+14066.0s 233 after:  SELECT COUNT(*) FROM tdf_winners WHERE height > 1.8
+14066.0s 234 answer: SELECT count(*) FROM tdf_winners WHERE height > 1.8
+14066.0s 235 
+14066.0s 236 NEWLY WRONG: Who was the oldest at the time of a mission?
+14066.0s 237 before: SELECT name, year_of_birth, year_of_mission
+14066.0s 238 FROM astronauts
+14066.0s 239 ORDER BY year_of_mission - year_of_birth DESC
+14066.0s 240 LIMIT 1
+14066.0s 241 after:  SELECT name FROM astronauts ORDER BY year_of_birth DESC LIMIT 1
+14066.0s 242 answer: SELECT name FROM astronauts ORDER BY year_of_mission - year_of_birth DESC LIMIT 1
+14066.0s 243 
+14066.0s 244 NEWLY WRONG: Which races were not held in April?
+14066.0s 245 before: SELECT year, date
+14066.0s 246 FROM london_marathon
+14066.0s 247 WHERE MONTH(date) != 4
+14066.0s 248 after:  SELECT DISTINCT official_charity FROM london_marathon WHERE month(date) <> 4
+14066.0s 249 answer: SELECT year FROM london_marathon WHERE month(date) <> 4
+14066.0s 250 
+14066.0s 251 NEWLY WRONG: How many women have won the Physics prize?
+14066.0s 252 before: SELECT COUNT(*) AS women_physics_winners
+14066.0s 253 FROM nobel_winners
+14066.0s 254 WHERE category = 'Physics' AND gender = 'Female'
+14066.0s 255 after:  SELECT COUNT(*) FROM nobel_winners WHERE prize = 'Physics' AND gender = 'Female'
+14066.0s 256 answer: SELECT count(*) FROM nobel_winners WHERE gender = 'Female' AND category = 'Physics'
+14066.0s 257 
+14066.0s 258 NEWLY WRONG: How many lines started in 2017?
+14066.0s 259 before: SELECT COUNT(*) AS line_count
+14066.0s 260 FROM transit_cost
+14066.0s 261 WHERE start_year = '2017'
+14066.0s 262 after:  SELECT COUNT(DISTINCT line) FROM transit_cost WHERE start_year = '2017'
+14066.0s 263 answer: SELECT count(*) FROM transit_cost WHERE start_year = '2017'
+14073.9s 264 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+14073.9s 265 cells[i][c] = re.sub('\\\\\|', '|', cell)
+14074.2s 266 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+14074.2s 267 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+14075.5s 268 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+14076.0s 269 [NbConvertApp] Writing 3833988 bytes to __notebook__.ipynb
+14078.6s 270 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+14080.2s 271 [NbConvertApp] Support files will be in __results___files/
+14080.2s 272 [NbConvertApp] Making directory __results___files
+14080.2s 273 [NbConvertApp] Writing 3867921 bytes to __results__.html

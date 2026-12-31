@@ -1,0 +1,174 @@
+## russia-investigation.csv
+How many people were pardoned? ||| SELECT count(DISTINCT name) FROM russia_investigation WHERE pardoned
+How many entries are there for each investigation, most first? ||| SELECT investigation, count(*) FROM russia_investigation GROUP BY investigation ORDER BY count(*) DESC
+Which investigation lasted the longest? ||| SELECT investigation FROM russia_investigation ORDER BY investigation_days DESC LIMIT 1
+How many guilty pleas were there under Bill Clinton? ||| SELECT count(*) FROM russia_investigation WHERE type = 'guilty-plea' AND president = 'Bill Clinton'
+Which investigations have no end date? ||| SELECT DISTINCT investigation FROM russia_investigation WHERE investigation_end IS NULL
+What is the average number of days to indictment in the watergate investigation? ||| SELECT avg(indictment_days) FROM russia_investigation WHERE investigation = 'watergate'
+## cabinet-turnover.csv
+How many appointees did each president have? ||| SELECT president, count(*) FROM cabinet_turnover GROUP BY president
+How many women served under Obama? ||| SELECT count(*) FROM cabinet_turnover WHERE president = 'Obama' AND gender = 'Female'
+Which position has had the most appointees? ||| SELECT position_value FROM cabinet_turnover GROUP BY position_value ORDER BY count(*) DESC LIMIT 1
+Who are still in office? ||| SELECT appointee FROM cabinet_turnover WHERE end_date = 'Still in office'
+Who left on the earliest departure day under Trump? ||| SELECT appointee FROM cabinet_turnover WHERE president = 'Trump' ORDER BY departure_day NULLS LAST LIMIT 1
+What percentage of all appointees are women? ||| SELECT 100.0 * count(*) FILTER (gender = 'Female') / count(*) FROM cabinet_turnover
+## biopics.csv
+How many biopics are about musicians? ||| SELECT count(*) FROM biopics WHERE type_of_subject = 'Musician'
+Which director made the most biopics? ||| SELECT director FROM biopics GROUP BY director ORDER BY count(*) DESC LIMIT 1
+Number of biopics released each year since 2005, in order ||| SELECT year_release, count(*) FROM biopics WHERE year_release >= 2005 GROUP BY year_release ORDER BY year_release
+How many biopics have a female subject? ||| SELECT count(*) FROM biopics WHERE subject_sex = 'Female'
+Which 3 films made the most at the box office? ||| SELECT title FROM biopics WHERE box_office IS NOT NULL ORDER BY CASE WHEN box_office LIKE '%M' THEN 1e6 WHEN box_office LIKE '%K' THEN 1e3 ELSE 1 END * TRY_CAST(regexp_replace(box_office, '[^0-9.]', '', 'g') AS DOUBLE) DESC NULLS LAST LIMIT 3
+What are the 5 most common subject types? ||| SELECT type_of_subject FROM biopics GROUP BY type_of_subject ORDER BY count(*) DESC LIMIT 5
+## nfl-suspensions-data.csv
+How many suspensions were for PEDs? ||| SELECT count(*) FROM nfl_suspensions_data WHERE category = 'PEDs'
+Which team has the most suspensions? ||| SELECT team FROM nfl_suspensions_data GROUP BY team ORDER BY count(*) DESC LIMIT 1
+Suspensions per year since 2010 ||| SELECT year, count(*) FROM nfl_suspensions_data WHERE year >= 2010 GROUP BY year
+Which players were suspended indefinitely? ||| SELECT name FROM nfl_suspensions_data WHERE games = 'Indef.'
+What is the average length in games of a personal conduct suspension, leaving out indefinite ones? ||| SELECT avg(TRY_CAST(games AS DOUBLE)) FROM nfl_suspensions_data WHERE category = 'Personal conduct'
+Which players were suspended more than once? ||| SELECT name FROM nfl_suspensions_data GROUP BY name HAVING count(*) > 1
+## candy-data.csv
+Which candy has the highest win percentage? ||| SELECT competitorname FROM candy_data ORDER BY winpercent DESC LIMIT 1
+How many candies contain both chocolate and caramel? ||| SELECT count(*) FROM candy_data WHERE chocolate = 1 AND caramel = 1
+What is the average win percentage for chocolate candies compared with the rest? ||| SELECT chocolate, avg(winpercent) FROM candy_data GROUP BY chocolate
+List the fruity candies with a win percentage above 60 ||| SELECT competitorname FROM candy_data WHERE fruity = 1 AND winpercent > 60
+Top 5 candies by sugar percent ||| SELECT competitorname FROM candy_data ORDER BY sugarpercent DESC LIMIT 5
+How many candies have a higher win percentage than average? ||| SELECT count(*) FROM candy_data WHERE winpercent > (SELECT avg(winpercent) FROM candy_data)
+## recent-grads.csv
+Which major has the highest median salary? ||| SELECT major FROM recent_grads ORDER BY median DESC LIMIT 1
+Total number of graduates by major category, largest first ||| SELECT major_category, sum(total) FROM recent_grads GROUP BY major_category ORDER BY sum(total) DESC
+Which 5 majors have the highest unemployment rate? ||| SELECT major FROM recent_grads ORDER BY unemployment_rate DESC LIMIT 5
+How many majors are more than 80% women? ||| SELECT count(*) FROM recent_grads WHERE share_women > 0.8
+What is the average median salary for engineering majors? ||| SELECT avg(median) FROM recent_grads WHERE major_category = 'Engineering'
+Which major categories have an average median salary above 40000? ||| SELECT major_category FROM recent_grads GROUP BY major_category HAVING avg(median) > 40000
+Which business majors have more men than women? ||| SELECT major FROM recent_grads WHERE major_category = 'Business' AND men > women
+## fight-songs.csv
+Which school has the fastest fight song? ||| SELECT school FROM fight_songs ORDER BY bpm DESC LIMIT 1
+Average song length in seconds per conference ||| SELECT conference, avg(sec_duration) FROM fight_songs GROUP BY conference
+How many songs were written by a student? ||| SELECT count(*) FROM fight_songs WHERE student_writer = 'Yes'
+Which songs were written before 1905? Show school, song and year ||| SELECT school, song_name, year FROM fight_songs WHERE year < 1905
+How many SEC songs mention victory? ||| SELECT count(*) FROM fight_songs WHERE conference = 'SEC' AND victory
+Which school uses the word fight the most times? ||| SELECT school FROM fight_songs ORDER BY number_fights DESC LIMIT 1
+## foul-balls.csv
+How many foul balls were there of each type of hit? ||| SELECT type_of_hit, count(*) FROM foul_balls GROUP BY type_of_hit
+What is the average exit velocity of line drives? ||| SELECT avg(exit_velocity) FROM foul_balls WHERE type_of_hit = 'Line'
+Which matchup had the most foul balls? ||| SELECT matchup FROM foul_balls GROUP BY matchup ORDER BY count(*) DESC LIMIT 1
+How many foul balls have no exit velocity recorded? ||| SELECT count(*) FROM foul_balls WHERE exit_velocity IS NULL
+What was the fastest exit velocity in each used zone? ||| SELECT used_zone, max(exit_velocity) FROM foul_balls GROUP BY used_zone
+How many foul balls were hit in April 2019? ||| SELECT count(*) FROM foul_balls WHERE game_date >= '2019-04-01' AND game_date < '2019-05-01'
+## steak-risk-survey.csv
+How many people eat steak? ||| SELECT count(*) FROM steak_risk_survey WHERE do_you_eat_steak = 'Yes'
+What is the most popular way to have steak prepared? ||| SELECT how_do_you_like_your_steak_prepared FROM steak_risk_survey WHERE how_do_you_like_your_steak_prepared IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC LIMIT 1
+How many smokers also gamble? ||| SELECT count(*) FROM steak_risk_survey WHERE do_you_ever_smoke_cigarettes = 'Yes' AND do_you_ever_gamble = 'Yes'
+How many women have been skydiving? ||| SELECT count(*) FROM steak_risk_survey WHERE gender = 'Female' AND have_you_ever_been_skydiving = 'Yes'
+How many people in the Pacific region said they cheated on their partner? ||| SELECT count(*) FROM steak_risk_survey WHERE location_census_region = 'Pacific' AND have_you_ever_cheated_on_your_significant_other = 'Yes'
+How many people aged 18-29 drink alcohol? ||| SELECT count(*) FROM steak_risk_survey WHERE age = '18-29' AND do_you_ever_drink_alcohol = 'Yes'
+## undefeated.csv
+How many different boxers are listed? ||| SELECT count(DISTINCT name) FROM undefeated
+Who reached the most wins? ||| SELECT name FROM undefeated ORDER BY wins DESC LIMIT 1
+Which boxers reached more than 45 wins? ||| SELECT DISTINCT name FROM undefeated WHERE wins > 45
+When did Floyd Mayweather Jr. get his last win? ||| SELECT max(date) FROM undefeated WHERE name ILIKE '%mayweather%'
+How many wins were recorded in the 1950s? ||| SELECT count(*) FROM undefeated WHERE year(date) BETWEEN 1950 AND 1959
+Show each boxer's highest win count, highest first ||| SELECT name, max(wins) FROM undefeated GROUP BY name ORDER BY max(wins) DESC
+## trump-lawsuits.csv
+How many lawsuits were filed in 2018? ||| SELECT count(*) FROM trump_lawsuits WHERE year(date_filed) = 2018
+Which issue has the most cases? ||| SELECT issue FROM trump_lawsuits WHERE issue IS NOT NULL GROUP BY issue ORDER BY count(*) DESC LIMIT 1
+List the cases at the U.S. Supreme Court ||| SELECT case_name FROM trump_lawsuits WHERE current_location = 'U.S. Supreme Court'
+What was the first case to be filed, and when? ||| SELECT case_name, date_filed FROM trump_lawsuits ORDER BY date_filed LIMIT 1
+How many cases were filed each year? ||| SELECT year(date_filed) AS y, count(*) FROM trump_lawsuits GROUP BY y
+Which judges have more than 2 cases? ||| SELECT judge FROM trump_lawsuits WHERE judge IS NOT NULL GROUP BY judge HAVING count(*) > 2
+## show-data.csv
+Which performer has the highest score? ||| SELECT performer FROM show_data ORDER BY score DESC LIMIT 1
+How many performers are listed for each show? ||| SELECT show_value, count(*) FROM show_data GROUP BY show_value
+How many performers left before the show ended? ||| SELECT count(*) FROM show_data WHERE status = 'LEFT'
+Average score of performers from Deadwood ||| SELECT avg(score) FROM show_data WHERE show_value = 'Deadwood'
+Which shows are still running? ||| SELECT DISTINCT show_value FROM show_data WHERE show_end = 'PRESENT'
+Which performers had at least 5 lead roles? ||| SELECT performer FROM show_data WHERE lead >= 5
+## murder_2016_prelim.csv
+Which city had the biggest increase in murders? ||| SELECT city FROM murder_2016_prelim ORDER BY change DESC LIMIT 1
+Total murders in 2015 and 2016 ||| SELECT sum(c_2015_murders), sum(c_2016_murders) FROM murder_2016_prelim
+How many cities had fewer murders in 2016 than in 2015? ||| SELECT count(*) FROM murder_2016_prelim WHERE c_2016_murders < c_2015_murders
+Total 2016 murders by state, highest first ||| SELECT state, sum(c_2016_murders) FROM murder_2016_prelim GROUP BY state ORDER BY sum(c_2016_murders) DESC
+Which Texas cities had more than 50 murders in 2016? ||| SELECT city FROM murder_2016_prelim WHERE state = 'Texas' AND c_2016_murders > 50
+What was the percentage change in murders for Chicago? ||| SELECT 100.0 * (c_2016_murders - c_2015_murders) / c_2015_murders FROM murder_2016_prelim WHERE city = 'Chicago'
+## classic-rock-song-list.csv
+Which song was played the most? ||| SELECT song_clean FROM classic_rock_song_list ORDER BY play_count DESC LIMIT 1
+Top 10 artists by total plays ||| SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean ORDER BY sum(play_count) DESC LIMIT 10
+How many songs by Led Zeppelin are on the list? ||| SELECT count(*) FROM classic_rock_song_list WHERE artist_clean = 'Led Zeppelin'
+How many songs were released in 1973? ||| SELECT count(*) FROM classic_rock_song_list WHERE release_year = '1973'
+How many songs have no release year? ||| SELECT count(*) FROM classic_rock_song_list WHERE release_year IS NULL
+Which artists have more than 25 songs on the list? ||| SELECT artist_clean FROM classic_rock_song_list GROUP BY artist_clean HAVING count(*) > 25
+## off-year-turnout-2023.xlsx
+Which Ohio county had the highest turnout in 2023? ||| SELECT name FROM ohio ORDER BY c_2023_cvap_turnout DESC LIMIT 1
+How many votes were cast in Kentucky in 2023? ||| SELECT sum(c_2023_votes) FROM kentucky
+Which 5 Pennsylvania counties had the most votes in 2023? ||| SELECT name FROM pennsylvania ORDER BY c_2023_votes DESC LIMIT 5
+How many Virginia counties had a Biden margin above 0 in 2020? ||| SELECT count(*) FROM virginia WHERE biden_margin_2020 > 0
+What is the average median age across New Jersey counties? ||| SELECT avg(age_median_estimate_18to22) FROM new_jersey
+Compare the total 2023 votes in Ohio and Virginia ||| SELECT (SELECT sum(c_2023_votes) FROM ohio), (SELECT sum(c_2023_votes) FROM virginia)
+Which Virginia counties had fewer votes in 2023 than in 2019? ||| SELECT name FROM virginia WHERE c_2023_votes < c_2019_votes
+## groundhogs.csv
+How many of them are real groundhogs? ||| SELECT count(*) FROM groundhogs WHERE is_groundhog
+Which region has the most predictors? ||| SELECT region FROM groundhogs GROUP BY region ORDER BY count(*) DESC LIMIT 1
+Who has made the most predictions? ||| SELECT name FROM groundhogs ORDER BY predictions_count DESC LIMIT 1
+How many are in each country? ||| SELECT country, count(*) FROM groundhogs GROUP BY country
+Which ones are no longer active? ||| SELECT name FROM groundhogs WHERE NOT active
+What is the average number of predictions in Canada? ||| SELECT avg(predictions_count) FROM groundhogs WHERE country = 'Canada'
+## rolling_stone.csv
+What were the top 10 albums in 2020? Show rank, album and artist ||| SELECT rank_2020, album, clean_name FROM rolling_stone WHERE rank_2020 <= 10 ORDER BY rank_2020
+Which artist has the most albums on the list? ||| SELECT clean_name FROM rolling_stone GROUP BY clean_name ORDER BY count(*) DESC LIMIT 1
+How many albums are in the 2020 list but were not in the 2003 list? ||| SELECT count(*) FROM rolling_stone WHERE rank_2020 IS NOT NULL AND rank_2003 IS NULL
+Which album spent the most weeks on the Billboard chart? ||| SELECT album FROM rolling_stone ORDER BY weeks_on_billboard DESC NULLS LAST LIMIT 1
+Number of albums by artist gender ||| SELECT artist_gender, count(*) FROM rolling_stone GROUP BY artist_gender
+How many live albums are there? ||| SELECT count(*) FROM rolling_stone WHERE type = 'Live'
+Average Spotify popularity of albums released in the 1990s ||| SELECT avg(spotify_popularity) FROM rolling_stone WHERE release_year BETWEEN 1990 AND 1999
+## cheeses.csv
+How many cheeses come from France? ||| SELECT count(*) FROM cheeses WHERE country = 'France'
+How many cheeses are made only from goat milk? ||| SELECT count(*) FROM cheeses WHERE milk = 'goat'
+Which 5 countries have the most cheeses? ||| SELECT country FROM cheeses WHERE country IS NOT NULL AND country <> 'NA' GROUP BY country ORDER BY count(*) DESC LIMIT 5
+List the vegan cheeses ||| SELECT cheese FROM cheeses WHERE vegan = 'TRUE'
+How many cheeses have a washed rind and are suitable for vegetarians? ||| SELECT count(*) FROM cheeses WHERE rind = 'washed' AND vegetarian = 'TRUE'
+What kinds of texture does Gouda-family cheese have? ||| SELECT DISTINCT texture FROM cheeses WHERE family = 'Gouda'
+Which cheeses contain sheep milk and come from Italy? ||| SELECT cheese FROM cheeses WHERE milk LIKE '%sheep%' AND country LIKE '%Italy%'
+## spending_2020.csv
+How much was spent in total, including tax? ||| SELECT sum(price_with_tax) FROM spending_2020
+Which vegetable cost the most in total before tax? ||| SELECT vegetable FROM spending_2020 GROUP BY vegetable ORDER BY sum(price) DESC LIMIT 1
+Total spent at each brand, before tax ||| SELECT brand, sum(price) FROM spending_2020 GROUP BY brand
+How many tomato varieties were bought? ||| SELECT count(DISTINCT variety) FROM spending_2020 WHERE vegetable = 'tomatoes'
+What was free? List the vegetable and variety ||| SELECT vegetable, variety FROM spending_2020 WHERE price = 0
+How much tax was paid overall? ||| SELECT sum(price_with_tax - price) FROM spending_2020
+## federal_holidays.csv
+Which holidays are always on a fixed date? ||| SELECT official_name FROM federal_holidays WHERE date_definition = 'fixed date'
+What is the newest federal holiday? ||| SELECT official_name FROM federal_holidays ORDER BY year_established DESC LIMIT 1
+How many holidays were established before 1900? ||| SELECT count(*) FROM federal_holidays WHERE year_established < 1900
+List the holidays from oldest to newest with the year established ||| SELECT official_name, year_established FROM federal_holidays ORDER BY year_established
+When is Labor Day? ||| SELECT date FROM federal_holidays WHERE official_name = 'Labor Day'
+How many holidays fall on a Monday? ||| SELECT count(*) FROM federal_holidays WHERE date_definition ILIKE '%monday%'
+## scottish_munros.csv
+What is the highest mountain? ||| SELECT name FROM scottish_munros ORDER BY height_m DESC NULLS LAST LIMIT 1
+How many were classed as a Munro in 2021? ||| SELECT count(*) FROM scottish_munros WHERE c_2021 = 'Munro'
+How many are taller than 1,200 metres? ||| SELECT count(*) FROM scottish_munros WHERE height_m > 1200
+Which ones were a Munro in 1891 but not a Munro in 2021? ||| SELECT name FROM scottish_munros WHERE c_1891 = 'Munro' AND c_2021 <> 'Munro'
+What is the average height in metres of the 2021 Munros and Munro Tops? ||| SELECT c_2021, avg(height_m) FROM scottish_munros WHERE c_2021 IN ('Munro', 'Munro Top') GROUP BY c_2021
+List the 10 tallest with their height in feet ||| SELECT name, height_ft FROM scottish_munros ORDER BY height_ft DESC NULLS LAST LIMIT 10
+## simpsons_episodes.csv
+Which episode has the highest IMDb rating? ||| SELECT title FROM simpsons_episodes ORDER BY imdb_rating DESC NULLS LAST LIMIT 1
+Average rating per season, in season order ||| SELECT season, avg(imdb_rating) FROM simpsons_episodes GROUP BY season ORDER BY season
+How many episodes aired in 2014? ||| SELECT count(*) FROM simpsons_episodes WHERE original_air_year = 2014
+Which episodes had more than 10 million US viewers? ||| SELECT title FROM simpsons_episodes WHERE us_viewers_in_millions > 10
+Which season had the most viewers on average? ||| SELECT season FROM simpsons_episodes GROUP BY season ORDER BY avg(us_viewers_in_millions) DESC NULLS LAST LIMIT 1
+How many episodes were shown in each month of 2015? ||| SELECT date_trunc('month', original_air_date) AS m, count(*) FROM simpsons_episodes WHERE original_air_year = 2015 GROUP BY m
+How many episodes are rated below 6? ||| SELECT count(*) FROM simpsons_episodes WHERE imdb_rating < 6
+## mta_art.csv
+How many artworks does each agency have? ||| SELECT agency, count(*) FROM mta_art GROUP BY agency
+Which artist has the most artworks? ||| SELECT artist FROM mta_art GROUP BY artist ORDER BY count(*) DESC LIMIT 1
+Which artworks were installed in 2020? Show the station and title ||| SELECT station_name, art_title FROM mta_art WHERE art_date = 2020
+How many artworks use mosaic? ||| SELECT count(*) FROM mta_art WHERE art_material ILIKE '%mosaic%'
+What is the oldest artwork's year? ||| SELECT min(art_date) FROM mta_art
+How many artworks were installed per decade? ||| SELECT art_date // 10 * 10 AS d, count(*) FROM mta_art GROUP BY d
+## penguins_raw.csv
+How many penguins were studied on each island? ||| SELECT island, count(*) FROM penguins_raw GROUP BY island
+What is the average body mass of male and female penguins? ||| SELECT sex, avg(body_mass_g) FROM penguins_raw WHERE sex IN ('MALE', 'FEMALE') GROUP BY sex
+Which species has the longest flippers on average? ||| SELECT species FROM penguins_raw GROUP BY species ORDER BY avg(flipper_length_mm) DESC LIMIT 1
+How many Gentoo penguins weigh over 5 kg? ||| SELECT count(*) FROM penguins_raw WHERE species LIKE 'Gentoo%' AND body_mass_g > 5000
+How many eggs were recorded in 2008? ||| SELECT count(*) FROM penguins_raw WHERE year(date_egg) = 2008
+Heaviest penguin on Dream island, in grams ||| SELECT max(body_mass_g) FROM penguins_raw WHERE island = 'Dream'
+How many penguins did not complete their clutch? ||| SELECT count(*) FROM penguins_raw WHERE NOT clutch_completion

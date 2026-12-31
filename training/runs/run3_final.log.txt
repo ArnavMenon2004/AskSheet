@@ -1,0 +1,189 @@
+7.2s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.2s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.2s 3 0.00s - to python to disable frozen modules.
+7.2s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.7s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.7s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.7s 7 0.00s - to python to disable frozen modules.
+7.7s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+34.0s 9 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+34.0s 10 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+34.0s 11 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+34.0s 12 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+34.0s 13 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+34.0s 14 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+34.3s 15 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+34.3s 16 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+34.3s 17 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+34.3s 18 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+34.3s 19 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+34.3s 20 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+34.3s 21 
+34.3s 22 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+34.3s 23 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+34.3s 24 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+34.3s 25 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+34.3s 26 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+34.3s 27 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+34.4s 28 Writing t2s.py
+40.8s 29 GPU: Tesla T4 | torch 2.11.0+cu130 | transformers 5.27.1 | trl 1.20.0
+41.0s 30 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+41.0s 31 
+41.0s 32 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+55.8s 33 [0.2 min] Test: 837 of 1034 questions have the same answer in DuckDB and are used
+65.9s 34 [0.4 min] Practice: 639 of 762 questions on 40 other databases
+718.0s 35 [11.3 min] Training: 24856 of 43000 examples work
+719.6s 36 Examples showing a table they don't need: 3% before, 85% now, 94% in the test
+719.6s 37 Training mix: {'aggregation': 7735, 'basic SQL': 6656, 'single join': 3975, 'window functions': 2003, 'subqueries': 2941, 'set operations': 603, 'multiple_joins': 943}
+719.6s 38 Test mix:     {'one table': 488, 'several tables or steps': 349}
+719.6s 39 
+719.6s 40 Example prompt:
+719.6s 41 [system] You write DuckDB SQL. Reply with one SQL query and nothing else.
+719.6s 42 
+719.6s 43 CREATE TABLE garments(id INTEGER, manufacturer_id INTEGER, quantity_produced INTEGER, quantity_sold INTEGER);
+719.6s 44 CREATE TABLE brands(id INTEGER, name VARCHAR);
+719.6s 45 CREATE TABLE Production(id INTEGER, manufacturer_id INTEGER, quantity INTEGER, production_date DATE, category VARCHAR);
+719.6s 46 CREATE TABLE sales(product_category VARCHAR, sales_amount DECIMAL(18,3), sale_date DATE);
+719.6s 47 CREATE TABLE Water_Consumption(id INTEGER, process_id INTEGER, year INTEGER, consumption INTEGER);
+719.6s 48 [user] What was the total revenue for each product category in Q3 2021?
+719.6s 49 [answer] SELECT product_category, SUM(sales_amount) FROM sales WHERE sale_date BETWEEN '2021-07-01' AND '2021-09-30' GROUP BY product_category
+778.9s 50 [12.3 min] untrained_0.5B on practice: {'questions': 639, 'correct_pct': 56.3, 'margin_pct': 3.8, 'failed_to_run_pct': 26.9, 'correct_pct: one table': 75.3, 'correct_pct: several tables or steps': 25.5}
+836.7s 51 [13.3 min] untrained_0.5B on test: {'questions': 837, 'correct_pct': 50.7, 'margin_pct': 3.4, 'failed_to_run_pct': 34.2, 'correct_pct: one table': 68.6, 'correct_pct: several tables or steps': 25.5}
+842.0s 52 24856 training examples (0 very long ones left out)
+846.2s 53 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+846.2s 54 warnings.warn(
+846.2s 55 
+846.2s 56 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+846.2s 57 warnings.warn(
+882.9s 58 normal: starting from the beginning
+2056.5s 59 [33.6 min] Training finished: normal
+2155.2s 60 [35.2 min] normal_0.5 on practice: {'questions': 639, 'correct_pct': 62.6, 'margin_pct': 3.8, 'failed_to_run_pct': 18.6, 'correct_pct: one table': 83.3, 'correct_pct: several tables or steps': 28.8}
+2155.6s 61 Practice scores: {'normal_0.5': 62.6} | untrained: 56.3
+2155.6s 62 Chosen: normal_0.5
+2232.8s 63 [36.5 min] finetuned_0.5B on test: {'questions': 837, 'correct_pct': 57.2, 'margin_pct': 3.4, 'failed_to_run_pct': 24.4, 'correct_pct: one table': 78.3, 'correct_pct: several tables or steps': 27.8}
+2233.3s 64 RESULTS (copy from here)
+2233.3s 65 model,questions from,questions,correct_pct,margin_pct,failed_to_run_pct,correct_pct: one table,correct_pct: several tables or steps
+2233.3s 66 normal_0.5,practice,639,62.6,3.8,18.6,83.3,28.8
+2233.3s 67 untrained_0.5B,practice,639,56.3,3.8,26.9,75.3,25.5
+2233.3s 68 finetuned_0.5B,test,837,57.2,3.4,24.4,78.3,27.8
+2233.3s 69 untrained_0.5B,test,837,50.7,3.4,34.2,68.6,25.5
+2233.3s 70 
+2233.3s 71 Newly right: 90   Newly wrong: 35
+2233.3s 72 
+2233.3s 73 NEWLY RIGHT: Which year has most number of concerts?
+2233.3s 74 before: SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 75 after:  SELECT YEAR, COUNT(*) FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 76 answer: SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 77 
+2233.3s 78 NEWLY RIGHT: What is the name of each teacher and what course they teach?
+2233.3s 79 before: SELECT T1.Name, T2.Course FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID
+2233.3s 80 after:  SELECT t.Name, c.Course FROM teacher t JOIN course_arrange ca ON t.Teacher_ID = ca.Teacher_ID JOIN course c ON ca.Course_ID = c.Course_ID
+2233.3s 81 answer: SELECT T3.Name ,  T2.Course FROM course_arrange AS T1 JOIN course AS T2 ON T1.Course_ID  =  T2.Course_ID JOIN teacher AS T3 ON T1.Teacher_ID  =  T3.Teacher_ID
+2233.3s 82 
+2233.3s 83 NEWLY RIGHT: Give average earnings of poker players who are taller than 200.
+2233.3s 84 before: SELECT AVG(Earnings) FROM poker_player WHERE People_ID IN (SELECT People_ID FROM people WHERE Nationality = 'USA' AND Height > 200)
+2233.3s 85 after:  SELECT AVG(Earnings) FROM poker_player WHERE People_ID IN (SELECT People_ID FROM people WHERE Height > 200)
+2233.3s 86 answer: SELECT avg(T2.Earnings) FROM people AS T1 JOIN poker_player AS T2 ON T1.People_ID  =  T2.People_ID WHERE T1.Height  >  200
+2233.3s 87 
+2233.3s 88 NEWLY WRONG: What is the year that had the most concerts?
+2233.3s 89 before: SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 90 after:  SELECT YEAR FROM concert GROUP BY YEAR ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 91 answer: SELECT YEAR FROM concert GROUP BY YEAR ORDER BY count(*) DESC LIMIT 1
+2233.3s 92 
+2233.3s 93 NEWLY WRONG: What is the number of car models created by the car maker American Motor Company?
+2233.3s 94 before: SELECT COUNT(*) FROM car_makers WHERE FullName = 'American Motor Company'
+2233.3s 95 after:  SELECT COUNT(*) FROM model_list WHERE Maker = 'American Motor Company'
+2233.3s 96 answer: SELECT count(*) FROM CAR_MAKERS AS T1 JOIN MODEL_LIST AS T2 ON T1.Id  =  T2.Maker WHERE T1.FullName  =  'American Motor Company'
+2233.3s 97 
+2233.3s 98 NEWLY WRONG: Return the version numbers and template type codes of templates with a version number greater than 5.
+2233.3s 99 before: SELECT Version_Number, Template_Type_Code FROM Templates WHERE Version_Number > 5
+2233.3s 100 after:  SELECT Template_ID, Template_Type_Code FROM Templates WHERE Version_Number > 5
+2233.3s 101 answer: SELECT version_number ,  template_type_code FROM Templates WHERE version_number  >  5
+2233.3s 102 
+2233.3s 103 NEWLY WRONG: What are the country code and first name of the players who won in both tourney WTA Championships and Australian Open?
+2233.3s 104 before: SELECT country_code, first_name FROM players WHERE player_id IN (SELECT winner_id FROM matches WHERE tourney_name = 'WTA Championships' INTERSECT SELECT winner_id FROM matches WHERE tourney_name = 'Australian Open')
+2233.3s 105 after:  SELECT country_code, first_name FROM players WHERE player_id IN (SELECT winner_id FROM matches WHERE round = 'WTA Championships' INTERSECT SELECT winner_id FROM matches WHERE round = 'Australian Open')
+2233.3s 106 answer: SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'WTA Championships' INTERSECT SELECT T1.country_code ,  T1.first_name FROM players AS T1 JOIN matches AS T2 ON T1.player_id  =  T2.winner_id WHERE T2.tourney_name  =  'Australian Open'
+2233.3s 107 
+2233.3s 108 NEWLY WRONG: List the language used least number of TV Channel. List language and number of TV Channel.
+2233.3s 109 before: SELECT Language, COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC LIMIT 1
+2233.3s 110 after:  SELECT Language, COUNT(*) FROM TV_Channel GROUP BY Language ORDER BY COUNT(*) ASC
+2233.3s 111 answer: SELECT LANGUAGE ,  count(*) FROM TV_Channel GROUP BY LANGUAGE ORDER BY count(*) ASC LIMIT 1
+2233.3s 112 
+2233.3s 113 NEWLY WRONG: What is the continent name which Anguilla belongs to?
+2233.3s 114 before: SELECT Continent FROM country WHERE Name = 'Anguilla'
+2233.3s 115 after:  SELECT Continent FROM country WHERE Code = 'Anguilla'
+2233.3s 116 answer: SELECT Continent FROM country WHERE Name  =  'Anguilla'
+2233.3s 117 
+2233.3s 118 NEWLY WRONG: Which continent has the most diverse languages?
+2233.3s 119 before: SELECT Continent FROM country GROUP BY Continent ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 120 after:  SELECT Continent, COUNT(DISTINCT Language) FROM countrylanguage GROUP BY Continent ORDER BY COUNT(DISTINCT Language) DESC LIMIT 1
+2233.3s 121 answer: SELECT T1.Continent FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Continent ORDER BY COUNT(*) DESC LIMIT 1
+2233.3s 122 
+2233.3s 123 NEWLY WRONG: Count the number of friends Kyle has.
+2233.3s 124 before: SELECT COUNT(DISTINCT friend_id) FROM Friend WHERE student_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle')
+2233.3s 125 after:  SELECT COUNT(*) FROM Friend WHERE student_id = (SELECT student_id FROM Highschooler WHERE name = 'Kyle')
+2233.3s 126 answer: SELECT count(*) FROM Friend AS T1 JOIN Highschooler AS T2 ON T1.student_id  =  T2.id WHERE T2.name  =  'Kyle'
+2233.8s 127 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+2233.8s 128 
+2233.8s 129 You are in 'detached HEAD' state. You can look around, make experimental
+2233.8s 130 changes and commit them, and you can discard any commits you make in this
+2233.8s 131 state without impacting any branches by switching back to a branch.
+2233.8s 132 
+2233.8s 133 If you want to create a new branch to retain commits you create, you may
+2233.8s 134 do so (now or later) by using -c with the switch command. Example:
+2233.8s 135 
+2233.8s 136 git switch -c <new-branch-name>
+2233.8s 137 
+2233.8s 138 Or undo this operation with:
+2233.8s 139 
+2233.8s 140 git switch -
+2233.8s 141 
+2233.8s 142 Turn off this advice by setting config variable advice.detachedHead to false
+2233.8s 143 
+2234.0s 144 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+2234.0s 145 
+2234.0s 146 You are in 'detached HEAD' state. You can look around, make experimental
+2234.0s 147 changes and commit them, and you can discard any commits you make in this
+2234.0s 148 state without impacting any branches by switching back to a branch.
+2234.0s 149 
+2234.0s 150 If you want to create a new branch to retain commits you create, you may
+2234.0s 151 do so (now or later) by using -c with the switch command. Example:
+2234.0s 152 
+2234.0s 153 git switch -c <new-branch-name>
+2234.0s 154 
+2234.0s 155 Or undo this operation with:
+2234.0s 156 
+2234.0s 157 git switch -
+2234.0s 158 
+2234.0s 159 Turn off this advice by setting config variable advice.detachedHead to false
+2234.0s 160 
+2234.0s 161 
+2234.0s 162 Note: switching to '0dc1839057881c3e00f5dcfc8f957153586b2d6d'.
+2234.0s 163 
+2234.0s 164 You are in 'detached HEAD' state. You can look around, make experimental
+2234.0s 165 changes and commit them, and you can discard any commits you make in this
+2234.0s 166 state without impacting any branches by switching back to a branch.
+2234.0s 167 
+2234.0s 168 If you want to create a new branch to retain commits you create, you may
+2234.0s 169 do so (now or later) by using -c with the switch command. Example:
+2234.0s 170 
+2234.0s 171 git switch -c <new-branch-name>
+2234.0s 172 
+2234.0s 173 Or undo this operation with:
+2234.0s 174 
+2234.0s 175 git switch -
+2234.0s 176 
+2234.0s 177 Turn off this advice by setting config variable advice.detachedHead to false
+2234.0s 178 
+2250.5s 179 [36.8 min] Browser model saved: 398 MB
+2255.8s 180 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+2255.8s 181 cells[i][c] = re.sub('\\\\\|', '|', cell)
+2255.9s 182 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+2255.9s 183 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+2256.7s 184 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+2256.9s 185 [NbConvertApp] Writing 1247019 bytes to __notebook__.ipynb
+2259.4s 186 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+2260.1s 187 [NbConvertApp] Support files will be in __results___files/
+2260.1s 188 [NbConvertApp] Making directory __results___files
+2260.1s 189 [NbConvertApp] Writing 1359174 bytes to __results__.html

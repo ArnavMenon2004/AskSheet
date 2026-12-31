@@ -1,0 +1,165 @@
+{
+ "state": "running",
+ "model": "q25c-1.5b",
+ "mode": "cpu",
+ "gpu": "intel gen-12lp ",
+ "isolated": true,
+ "cores": 16,
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.39161.7 Chrome/156.0.8078.129 Safari/537.36 MSIX",
+ "fetch_s": 2.5980950000286103,
+ "load_s": 2.7729800000190736,
+ "threads": 2,
+ "multi": true,
+ "res": [
+  {
+   "q": "How many orders are there?",
+   "text": "SELECT COUNT(*) FROM sales",
+   "wall": 6.525574999809265,
+   "out_tok": 6,
+   "tps": 9.180443452140514,
+   "sql": "SELECT COUNT(*) FROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "How many orders came from Pune?",
+   "text": "SELECT COUNT(*) FROM sales WHERE city = 'Pune'",
+   "wall": 2.131460000038147,
+   "out_tok": 13,
+   "tps": 8.847410915788132,
+   "sql": "SELECT COUNT(*) FROM sales WHERE city = 'Pune'",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What is the total quantity sold for each product?",
+   "text": "SELECT product, SUM(quantity) AS total_quantity_sold FROM sales GROUP BY product",
+   "wall": 2.923689999818802,
+   "out_tok": 16,
+   "tps": 9.250402855044337,
+   "sql": "SELECT product, SUM(quantity) AS total_quantity_sold FROM sales GROUP BY product",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "Which 5 products have the highest revenue, where revenue is quantity times unit price? Show product and revenue.",
+   "text": "SELECT product, SUM(quantity * unit_price) AS revenue\nFROM sales\nGROUP BY product\nORDER BY revenue DESC\nLIMIT 5;",
+   "wall": 5.3115950000286105,
+   "out_tok": 29,
+   "tps": 9.306781086892428,
+   "sql": "SELECT product, SUM(quantity * unit_price) AS revenue\nFROM sales\nGROUP BY product\nORDER BY revenue DESC\nLIMIT 5",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What is the average unit price in each category?",
+   "text": "SELECT category, AVG(unit_price) AS average_unit_price FROM sales GROUP BY category",
+   "wall": 2.9894049999713896,
+   "out_tok": 17,
+   "tps": 9.14248621913054,
+   "sql": "SELECT category, AVG(unit_price) AS average_unit_price FROM sales GROUP BY category",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "How many orders were returned in each city?",
+   "text": "SELECT city, COUNT(*) AS returned_orders FROM sales WHERE returned = TRUE GROUP BY city",
+   "wall": 3.111924999952316,
+   "out_tok": 18,
+   "tps": 8.989458009712846,
+   "sql": "SELECT city, COUNT(*) AS returned_orders FROM sales WHERE returned = TRUE GROUP BY city",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "Show the number of orders per month in 2025. Show month number and count.",
+   "text": "SELECT EXTRACT(MONTH FROM order_date) AS month, COUNT(*) AS order_count FROM sales WHERE EXTRACT(YEAR FROM order_date) = 2025 GROUP BY month",
+   "wall": 6.2908250000476835,
+   "out_tok": 39,
+   "tps": 9.08521235847092,
+   "sql": "SELECT EXTRACT(MONTH FROM order_date) AS month, COUNT(*) AS order_count FROM sales WHERE EXTRACT(YEAR FROM order_date) = 2025 GROUP BY month",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "Which customer placed the most orders? Show the customer and the number of orders.",
+   "text": "SELECT customer, COUNT(*) AS order_count FROM sales GROUP BY customer ORDER BY order_count DESC LIMIT 1",
+   "wall": 4.06444000005722,
+   "out_tok": 22,
+   "tps": 9.430742423970251,
+   "sql": "SELECT customer, COUNT(*) AS order_count FROM sales GROUP BY customer ORDER BY order_count DESC LIMIT 1",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What percentage of all orders were returned?",
+   "text": "SELECT CAST(SUM(CASE WHEN returned THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(*) FROM sales",
+   "wall": 4.283295000076294,
+   "out_tok": 30,
+   "tps": 9.18360884159858,
+   "sql": "SELECT CAST(SUM(CASE WHEN returned THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(*) FROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What is the total revenue after discount, where revenue is quantity times unit price and discount_pct is a percentage?",
+   "text": "SELECT SUM(quantity * unit_price * (1 - discount_pct / 100)) AS total_revenue\nFROM sales",
+   "wall": 5.0572150001525875,
+   "out_tok": 26,
+   "tps": 8.82475449532994,
+   "sql": "SELECT SUM(quantity * unit_price * (1 - discount_pct / 100)) AS total_revenue\nFROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "List the cities with more than 120 orders.",
+   "text": "SELECT city FROM sales GROUP BY city HAVING COUNT(*) > 120",
+   "wall": 3.2896150000095368,
+   "out_tok": 17,
+   "tps": 8.759755493324793,
+   "sql": "SELECT city FROM sales GROUP BY city HAVING COUNT(*) > 120",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "How many different customers bought a Laptop?",
+   "text": "SELECT COUNT(DISTINCT customer) FROM sales WHERE product = 'Laptop'",
+   "wall": 3.023539999961853,
+   "out_tok": 17,
+   "tps": 8.705663687153269,
+   "sql": "SELECT COUNT(DISTINCT customer) FROM sales WHERE product = 'Laptop'",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "For each category, which product sold the highest total quantity? Show category and product.",
+   "text": "SELECT category, product FROM sales GROUP BY category, product ORDER BY SUM(quantity) DESC LIMIT 1",
+   "wall": 4.164034999847412,
+   "out_tok": 21,
+   "tps": 9.001041870596522,
+   "sql": "SELECT category, product FROM sales GROUP BY category, product ORDER BY SUM(quantity) DESC LIMIT 1",
+   "ok": false,
+   "err": null
+  },
+  {
+   "q": "How many more orders were there in March 2026 than in March 2025?",
+   "text": "SELECT SUM(CASE WHEN MONTH(order_date) = 3 AND YEAR(order_date) = 2026 THEN 1 ELSE 0 END) - SUM(CASE WHEN MONTH(order_date) = 3 AND YEAR(order_date) = 2025 THEN 1 ELSE 0 END) AS orders_difference FROM sales",
+   "wall": 10.00731500005722,
+   "out_tok": 68,
+   "tps": 8.866203171559974,
+   "sql": "SELECT SUM(CASE WHEN MONTH(order_date) = 3 AND YEAR(order_date) = 2026 THEN 1 ELSE 0 END) - SUM(CASE WHEN MONTH(order_date) = 3 AND YEAR(order_date) = 2025 THEN 1 ELSE 0 END) AS orders_difference FROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "Which customers have never returned an order?",
+   "text": "SELECT customer FROM sales WHERE returned = FALSE",
+   "wall": 2.0784450001716612,
+   "out_tok": 9,
+   "tps": 8.876008813876751,
+   "sql": "SELECT customer FROM sales WHERE returned = FALSE",
+   "ok": false,
+   "err": null
+  }
+ ]
+}

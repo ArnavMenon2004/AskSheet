@@ -1,0 +1,352 @@
+[
+ {
+  "file": "airline-safety.csv",
+  "mode": "tidied",
+  "question": "How many pilots does each airline employ?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT airline, COUNT(*) FROM airline_safety GROUP BY airline",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "airline-safety.csv",
+  "mode": "tidied",
+  "question": "What is the average ticket price for each airline?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT airline, AVG(avail_seat_km_per_week) FROM airline_safety GROUP BY airline",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "astronauts.csv",
+  "mode": "tidied",
+  "question": "What was the average salary of the astronauts?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT AVG(total_number_of_missions) FROM astronauts",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "astronauts.csv",
+  "mode": "tidied",
+  "question": "Who is the tallest astronaut?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT name FROM astronauts ORDER BY total_number_of_missions DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "breed_traits.csv",
+  "mode": "tidied",
+  "question": "Which breed lives the longest?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT breed FROM breed_traits ORDER BY length_of_breed DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"length_of_breed\" not found in FROM clause!\nCandidate bindings: \"energy_level\", \"mental_stimulation_needs\", \"coat_grooming_frequency\", \"coat_length\", \"playfulness_level"
+ },
+ {
+  "file": "breed_traits.csv",
+  "mode": "tidied",
+  "question": "What is the average weight of each breed?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT breed, AVG(weight) FROM breed_traits GROUP BY breed",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"weight\" not found in FROM clause!\nCandidate bindings: \"good_with_other_dogs\", \"good_with_young_children\", \"watchdog_protective_nature\", \"energy_level\"\n\nLINE 1: SELECT "
+ },
+ {
+  "file": "cafe.csv",
+  "mode": "tidied",
+  "question": "How many cafes have free wifi?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT COUNT(*) FROM cafe WHERE urban = FALSE AND suburban = FALSE AND rural = FALSE",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cafe.csv",
+  "mode": "tidied",
+  "question": "Which city has the cafe that opens earliest?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT city FROM cafe ORDER BY open_at LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"open_at\" not found in FROM clause!\nCandidate bindings: \"country\", \"price_gbp\", \"hourly_wage\", \"price\", \"hourly_wage_gbp\"\n\nLINE 1: SELECT city FROM cafe ORDER BY open_a"
+ },
+ {
+  "file": "chocolate.csv",
+  "mode": "tidied",
+  "question": "How many calories are in each bar?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT specific_bean_origin_or_bar_name, SUM(cocoa_percent) FROM chocolate GROUP BY specific_bean_origin_or_bar_name",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "chocolate.csv",
+  "mode": "tidied",
+  "question": "Which bar is the most expensive?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT most_memorable_characteristics FROM chocolate ORDER BY rating DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "daily_show_guests.csv",
+  "mode": "tidied",
+  "question": "How many minutes did each interview last?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT show_value, INTERVAL '1' MONTH FROM daily_show_guests",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "fair_use_cases.csv",
+  "mode": "tidied",
+  "question": "Which judge decided the most cases?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT court FROM fair_use_cases GROUP BY court ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fair_use_cases.csv",
+  "mode": "tidied",
+  "question": "What was the largest amount of damages awarded?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT MAX(damages) FROM (SELECT damages FROM fair_use_cases GROUP BY damages) AS subquery",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"damages\" not found in FROM clause!\nCandidate bindings: \"case_value\", \"categories\"\n\nLINE 1: ...(damages) FROM (SELECT damages FROM fair_use_cases GROUP BY damages) AS s"
+ },
+ {
+  "file": "london_marathon.csv",
+  "mode": "tidied",
+  "question": "Who won the race in 2010?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT winner FROM london_marathon WHERE year = 2010 ORDER BY accepted DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"winner\" not found in FROM clause!\nCandidate bindings: \"finishers\", \"raised\", \"applicants\"\n\nLINE 1: SELECT winner FROM london_marathon WHERE year = 2010 ORDER BY acce.."
+ },
+ {
+  "file": "london_marathon.csv",
+  "mode": "tidied",
+  "question": "What was the temperature on race day in 2018?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT temperature FROM london_marathon WHERE date = '2018-04-01'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"temperature\" not found in FROM clause!\nCandidate bindings: \"starters\", \"year\", \"date\", \"accepted\", \"applicants\"\n\nLINE 1: SELECT temperature FROM london_marathon WHERE "
+ },
+ {
+  "file": "love_actually_appearances.csv",
+  "mode": "tidied",
+  "question": "How long is each scene in minutes?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT scenes, LENGTH(scenes) FROM love_actually_appearances",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "media_franchises.csv",
+  "mode": "tidied",
+  "question": "Who directed the first film of each franchise?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT franchise, creators FROM media_franchises ORDER BY year_created",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "metro-grades.csv",
+  "mode": "tidied",
+  "question": "What is the median house price in each metro area?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT metro_area, AVG(hisp_pop) FROM metro_grades GROUP BY metro_area ORDER BY AVG(hisp_pop) DESC LIMIT 1 OFFSET 1",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "metro-grades.csv",
+  "mode": "tidied",
+  "question": "Which metro area has the highest average income?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT metro_area FROM metro_grades GROUP BY metro_area ORDER BY AVG(total_pop) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nobel_winners.csv",
+  "mode": "tidied",
+  "question": "How many languages did each winner speak?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT DISTINCT full_name, COUNT(*) FROM nobel_winners GROUP BY full_name",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "office_ratings.csv",
+  "mode": "tidied",
+  "question": "Who wrote the highest rated episode?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT title FROM office_ratings ORDER BY imdb_rating DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "office_ratings.csv",
+  "mode": "tidied",
+  "question": "How many million people watched each episode?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT season, episode, COUNT(*) FROM office_ratings GROUP BY season, episode",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "pizza_barstool.csv",
+  "mode": "tidied",
+  "question": "What is the phone number of Joe's Pizza?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT phone FROM pizza_barstool WHERE name = 'Joe''s Pizza'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"phone\" not found in FROM clause!\nCandidate bindings: \"provider_rating\", \"provider_review_count\", \"country\", \"longitude\", \"price_level\"\n\nLINE 1: SELECT phone FROM pizza"
+ },
+ {
+  "file": "pizza_barstool.csv",
+  "mode": "tidied",
+  "question": "Which place has the fastest delivery?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT name FROM pizza_barstool ORDER BY review_stats_all_count DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "ramen_ratings.csv",
+  "mode": "tidied",
+  "question": "What is the average price of a pack?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT AVG(price) FROM ramen_ratings WHERE style = 'Pack'",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"price\" not found in FROM clause!\nCandidate bindings: \"variety\"\n\nLINE 1: SELECT AVG(price) FROM ramen_ratings WHERE style = 'Pack'\n                   ^^^^^"
+ },
+ {
+  "file": "ramen_ratings.csv",
+  "mode": "tidied",
+  "question": "Which ramen has the most salt?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT variety FROM ramen_ratings GROUP BY variety ORDER BY COUNT(*) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "starbucks.csv",
+  "mode": "tidied",
+  "question": "How much does a Caff\u00e8 Mocha cost?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT calories FROM starbucks WHERE product_name = 'Caff\u00e8 Mocha'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "starbucks.csv",
+  "mode": "tidied",
+  "question": "Which drink has the most protein?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT product_name FROM starbucks ORDER BY total_fat_g DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "tdf_winners.csv",
+  "mode": "tidied",
+  "question": "What brand of bike did each winner ride?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT winner_name, DISTINCT T1.winner_team FROM tdf_winners AS T1 JOIN tdf_winners AS T2 ON T1.winner_name = T2.winner_name WHERE T1.edition = T2.edition",
+  "ok": false,
+  "extra": false,
+  "error": "Parser Error: syntax error at or near \"DISTINCT\"\n\nLINE 1: SELECT winner_name, DISTINCT T1.winner_team FROM tdf_winners AS T1 JOIN tdf_win...\n                            ^^^^^^^^"
+ },
+ {
+  "file": "tdf_winners.csv",
+  "mode": "tidied",
+  "question": "How much prize money did the winner get in 1998?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT SUM(time_overall) FROM tdf_winners WHERE year(start_date) = 1998",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "textiles.csv",
+  "mode": "tidied",
+  "question": "How many workers were employed each year?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT year, COUNT(*) FROM textiles GROUP BY year ORDER BY year",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "transit_cost.csv",
+  "mode": "tidied",
+  "question": "Which line carries the most passengers per day?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT line FROM transit_cost GROUP BY line ORDER BY SUM(passengers_per_day) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"passengers_per_day\" not found in FROM clause!\nCandidate bindings: \"e\", \"end_year\", \"length\", \"start_year\", \"tunnel_per\"\n\nLINE 1: SELECT line FROM transit_cost GROUP BY"
+ },
+ {
+  "file": "volcano.csv",
+  "mode": "tidied",
+  "question": "Which volcano has killed the most people?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT volcano_name FROM volcano ORDER BY population_within_100_km DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "youtube.csv",
+  "mode": "tidied",
+  "question": "How long is each ad in seconds?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT DISTINCT superbowl_ads_dot_com_url, LENGTH(superbowl_ads_dot_com_url) / 1000 FROM youtube",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "youtube.csv",
+  "mode": "tidied",
+  "question": "How much did each ad cost to make?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT superbowl_ads_dot_com_url, AVG(view_count) FROM youtube GROUP BY superbowl_ads_dot_com_url",
+  "ok": false,
+  "extra": true,
+  "error": null
+ }
+]

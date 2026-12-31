@@ -1,0 +1,231 @@
+{
+ "model": "options",
+ "runs": [
+  {
+   "name": "6 threads",
+   "load": 5.829425000000279,
+   "first": {
+    "wall": 15.42048499999987,
+    "text": "SELECT holc_grade, AVG(pct_white) FROM metro_grades GROUP BY holc_grade",
+    "t": {
+     "cache_n": 0,
+     "prompt_n": 240,
+     "prompt_ms": 13780.925,
+     "prompt_per_token_ms": 57.42052083333333,
+     "prompt_per_second": 17.415376689155483,
+     "predicted_n": 20,
+     "predicted_ms": 1623.455,
+     "predicted_per_token_ms": 85.445,
+     "predicted_per_second": 11.703434958160221
+    }
+   },
+   "next": {
+    "wall": 3.4554900000002235,
+    "text": "SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 24,
+     "prompt_ms": 1484.285,
+     "prompt_per_token_ms": 61.84520833333334,
+     "prompt_per_second": 16.16940142897085,
+     "predicted_n": 24,
+     "predicted_ms": 1966.471,
+     "predicted_per_token_ms": 85.49873913043479,
+     "predicted_per_second": 11.696078914970014
+    }
+   }
+  },
+  {
+   "name": "10 threads",
+   "load": 4.765790000000037,
+   "first": {
+    "wall": 16.326375,
+    "text": "SELECT holc_grade, AVG(pct_white) FROM metro_grades GROUP BY holc_grade",
+    "t": {
+     "cache_n": 0,
+     "prompt_n": 240,
+     "prompt_ms": 13747.654,
+     "prompt_per_token_ms": 57.28189166666667,
+     "prompt_per_second": 17.45752402555374,
+     "predicted_n": 20,
+     "predicted_ms": 2573.865,
+     "predicted_per_token_ms": 135.46657894736842,
+     "predicted_per_second": 7.381894543808631
+    }
+   },
+   "next": {
+    "wall": 5.025105000000447,
+    "text": "SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 24,
+     "prompt_ms": 1982.225,
+     "prompt_per_token_ms": 82.59270833333333,
+     "prompt_per_second": 12.1076063514485,
+     "predicted_n": 24,
+     "predicted_ms": 3035.429,
+     "predicted_per_token_ms": 131.97517391304348,
+     "predicted_per_second": 7.577182665119164
+    }
+   }
+  },
+  {
+   "name": "8 threads",
+   "load": 4.907599999999627,
+   "first": {
+    "wall": 20.35002999999933,
+    "text": "SELECT holc_grade, AVG(pct_white) FROM metro_grades GROUP BY holc_grade",
+    "t": {
+     "cache_n": 0,
+     "prompt_n": 240,
+     "prompt_ms": 17857.565,
+     "prompt_per_token_ms": 74.40652083333333,
+     "prompt_per_second": 13.439682285910763,
+     "predicted_n": 20,
+     "predicted_ms": 2488.14,
+     "predicted_per_token_ms": 130.95473684210526,
+     "predicted_per_second": 7.63622625736494
+    }
+   },
+   "next": {
+    "wall": 5.009379999999888,
+    "text": "SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 24,
+     "prompt_ms": 2001.456,
+     "prompt_per_token_ms": 83.39399999999999,
+     "prompt_per_second": 11.991270355181427,
+     "predicted_n": 24,
+     "predicted_ms": 2999.794,
+     "predicted_per_token_ms": 130.4258260869565,
+     "predicted_per_second": 7.667193147262778
+    }
+   }
+  },
+  {
+   "name": "4 threads",
+   "load": 4.821514999999665,
+   "first": {
+    "wall": 25.74412999999989,
+    "text": "SELECT holc_grade, AVG(pct_white) FROM metro_grades GROUP BY holc_grade",
+    "t": {
+     "cache_n": 0,
+     "prompt_n": 240,
+     "prompt_ms": 22816.691,
+     "prompt_per_token_ms": 95.06954583333332,
+     "prompt_per_second": 10.518615517035315,
+     "predicted_n": 20,
+     "predicted_ms": 2923.684,
+     "predicted_per_token_ms": 153.8781052631579,
+     "predicted_per_second": 6.4986503329361165
+    }
+   },
+   "next": {
+    "wall": 5.918495000000112,
+    "text": "SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 24,
+     "prompt_ms": 2536.135,
+     "prompt_per_token_ms": 105.67229166666668,
+     "prompt_per_second": 9.463218637809106,
+     "predicted_n": 24,
+     "predicted_ms": 3377.995,
+     "predicted_per_token_ms": 146.86934782608697,
+     "predicted_per_second": 6.808772659521402
+    }
+   }
+  },
+  {
+   "name": "6 threads, read early",
+   "load": 4.705894999999553,
+   "early": {
+    "wall": 18.911900000000372,
+    "text": "SELECT",
+    "t": {
+     "cache_n": 0,
+     "prompt_n": 232,
+     "prompt_ms": 18907.429,
+     "prompt_per_token_ms": 81.49753879310344,
+     "prompt_per_second": 12.2703091996273,
+     "predicted_n": 1,
+     "predicted_ms": 0.006,
+     "predicted_per_token_ms": 0,
+     "predicted_per_second": 0
+    }
+   },
+   "first": {
+    "wall": 4.683735000000335,
+    "text": "SELECT holc_grade, AVG(pct_white) FROM metro_grades GROUP BY holc_grade",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 26,
+     "prompt_ms": 2280.134,
+     "prompt_per_token_ms": 87.69746153846154,
+     "prompt_per_second": 11.402838605099525,
+     "predicted_n": 20,
+     "predicted_ms": 2397.706,
+     "predicted_per_token_ms": 126.19505263157896,
+     "predicted_per_second": 7.924240920279634
+    }
+   },
+   "next": {
+    "wall": 5.066189999999478,
+    "text": "SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 24,
+     "prompt_ms": 2006.305,
+     "prompt_per_token_ms": 83.59604166666666,
+     "prompt_per_second": 11.962288884292267,
+     "predicted_n": 24,
+     "predicted_ms": 3054.505,
+     "predicted_per_token_ms": 132.8045652173913,
+     "predicted_per_second": 7.529861630607906
+    }
+   }
+  },
+  {
+   "name": "graphics chip",
+   "load": 11.052924999999814,
+   "first": {
+    "wall": 16.233780000000262,
+    "text": "SELECT holc_grade, AVG(pct_white) FROM metro_grades GROUP BY holc_grade",
+    "t": {
+     "cache_n": 0,
+     "prompt_n": 240,
+     "prompt_ms": 12336.781,
+     "prompt_per_token_ms": 51.40325416666667,
+     "prompt_per_second": 19.45402127183744,
+     "predicted_n": 20,
+     "predicted_ms": 3890.429,
+     "predicted_per_token_ms": 204.75942105263158,
+     "predicted_per_second": 4.883780169230694
+    }
+   },
+   "next": {
+    "wall": 6.928019999999553,
+    "text": "SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1",
+    "t": {
+     "cache_n": 214,
+     "prompt_n": 24,
+     "prompt_ms": 2189.004,
+     "prompt_per_token_ms": 91.2085,
+     "prompt_per_second": 10.963890426879075,
+     "predicted_n": 24,
+     "predicted_ms": 4721.076,
+     "predicted_per_token_ms": 205.2641739130435,
+     "predicted_per_second": 4.871770757344301
+    }
+   }
+  }
+ ],
+ "webgpu": true,
+ "adapter": {
+  "v": "intel",
+  "a": "gen-12lp",
+  "f16": true
+ },
+ "done": true
+}

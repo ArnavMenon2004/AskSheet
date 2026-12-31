@@ -1,0 +1,60 @@
+## sports-political-donations.csv
+How much money was donated in total? ||| SELECT sum(amount) FROM sports_political_donations
+Which owner gave the most in total? ||| SELECT owner FROM sports_political_donations GROUP BY owner ORDER BY sum(amount) DESC LIMIT 1
+Total donations to each party, biggest first ||| SELECT party, sum(amount) FROM sports_political_donations GROUP BY party ORDER BY sum(amount) DESC
+How many donations were over $100,000? ||| SELECT count(*) FROM sports_political_donations WHERE amount > 100000
+What was the average donation by NBA owners in 2020? ||| SELECT avg(amount) FROM sports_political_donations WHERE league = 'NBA' AND election_year = 2020
+## 2014-average-ticket-price.csv
+What is the most expensive game? ||| SELECT event FROM t_2014_average_ticket_price ORDER BY avg_tp DESC NULLS LAST LIMIT 1
+Average ticket price per division ||| SELECT division, avg(avg_tp) FROM t_2014_average_ticket_price GROUP BY division
+How many games have a ticket price under 100? ||| SELECT count(*) FROM t_2014_average_ticket_price WHERE avg_tp < 100
+Which division has the highest average ticket price? ||| SELECT division FROM t_2014_average_ticket_price WHERE division IS NOT NULL GROUP BY division ORDER BY avg(avg_tp) DESC LIMIT 1
+Show the 5 cheapest games with their prices ||| SELECT event, avg_tp FROM t_2014_average_ticket_price WHERE avg_tp IS NOT NULL ORDER BY avg_tp LIMIT 5
+## avengers.csv
+How many Avengers are female? ||| SELECT count(*) FROM avengers WHERE gender = 'FEMALE'
+Which Avenger has the most appearances? ||| SELECT name_alias FROM avengers ORDER BY appearances DESC LIMIT 1
+How many Avengers died at least once and came back? ||| SELECT count(*) FROM avengers WHERE death1 AND return1
+What's the average number of appearances for men and women? ||| SELECT gender, avg(appearances) FROM avengers GROUP BY gender
+How many Avengers joined in each year since 2010? ||| SELECT year, count(*) FROM avengers WHERE year >= 2010 GROUP BY year
+## trump.csv
+How many rallies were held in Florida? ||| SELECT count(*) FROM trump WHERE state = 'FL'
+Which state was visited the most? ||| SELECT state FROM trump GROUP BY state ORDER BY count(*) DESC LIMIT 1
+How many stops were there each month? ||| SELECT date_trunc('month', date) AS m, count(*) FROM trump GROUP BY m
+List the cities visited in November 2016 ||| SELECT DISTINCT city FROM trump WHERE date >= '2016-11-01' AND date < '2016-12-01'
+How many different cities were visited? ||| SELECT count(DISTINCT city) FROM trump
+## divorce.csv
+What was the divorce rate for all 35-44 year olds in 2010? ||| SELECT all_3544 FROM divorce WHERE year = 2010
+In which year was the poor_4554 rate highest? ||| SELECT year FROM divorce ORDER BY poor_4554 DESC LIMIT 1
+Show the year and the gap between poor_3544 and rich_3544 ||| SELECT year, poor_3544 - rich_3544 FROM divorce
+What is the average all_4554 rate since 2000? ||| SELECT avg(all_4554) FROM divorce WHERE year >= 2000
+How many years are missing a value for gd_3544? ||| SELECT count(*) FROM divorce WHERE gd_3544 IS NULL
+## qatarcars.csv
+What is the average price of an SUV? ||| SELECT avg(price) FROM qatarcars WHERE type = 'SUV'
+Which 5 cars are the most expensive? Show make, model and price ||| SELECT make, model, price FROM qatarcars ORDER BY price DESC LIMIT 5
+How many electric cars are there? ||| SELECT count(*) FROM qatarcars WHERE enginetype = 'Electric'
+Average horsepower by country of origin, highest first ||| SELECT origin, avg(horsepower) FROM qatarcars GROUP BY origin ORDER BY avg(horsepower) DESC
+Which makes have at least 5 models listed? ||| SELECT make FROM qatarcars GROUP BY make HAVING count(*) >= 5
+## worlds_fairs.csv
+Which fair had the most visitors? ||| SELECT name_of_exposition FROM worlds_fairs ORDER BY visitors DESC NULLS LAST LIMIT 1
+How many fairs has each country hosted? ||| SELECT country, count(*) FROM worlds_fairs GROUP BY country
+What was the average cost of a World Expo? ||| SELECT avg(cost) FROM worlds_fairs WHERE category = 'World Expo'
+Which fairs were held in Paris, oldest first? ||| SELECT name_of_exposition FROM worlds_fairs WHERE city = 'Paris' ORDER BY start_year
+How many fairs started after 1950? ||| SELECT count(*) FROM worlds_fairs WHERE start_year > 1950
+## trashwheel.csv
+How many plastic bottles were collected in total? ||| SELECT sum(plastic_bottles) FROM trashwheel
+Total weight collected by each wheel ||| SELECT name, sum(weight) FROM trashwheel GROUP BY name
+Total weight per month in 2022, in date order ||| SELECT date_trunc('month', date) AS m, sum(weight) FROM trashwheel WHERE year(date) = 2022 GROUP BY m ORDER BY m
+On what date were the most cigarette butts collected? ||| SELECT date FROM trashwheel ORDER BY cigarette_butts DESC NULLS LAST LIMIT 1
+What was the average volume for Gwynnda Trash Wheel in July? ||| SELECT avg(volume) FROM trashwheel WHERE name = 'Gwynnda Trash Wheel' AND month = 'July'
+## special-elections.csv
+What is the average median household income in Virginia races? ||| SELECT avg(median_household_income) FROM special_elections WHERE state = 'Virginia'
+How many special elections took place in 2018? ||| SELECT count(*) FROM special_elections WHERE year(date) = 2018
+Which race had the highest share of people with a bachelor's degree? Show state and race ||| SELECT state, race FROM special_elections ORDER BY percent_bachelor_s_degree_or_higher DESC NULLS LAST LIMIT 1
+Number of elections per month in 2017 ||| SELECT date_trunc('month', date) AS m, count(*) FROM special_elections WHERE year(date) = 2017 GROUP BY m
+Which states had more than 8 special elections? ||| SELECT state FROM special_elections GROUP BY state HAVING count(*) > 8
+## commencement_speeches.csv
+How many speeches did each president give? ||| SELECT president_name, count(*) FROM commencement_speeches GROUP BY president_name
+When was the first speech? ||| SELECT min(date) FROM commencement_speeches
+How many speeches were given in the 1990s? ||| SELECT count(*) FROM commencement_speeches WHERE year(date) BETWEEN 1990 AND 1999
+Which state hosted the most speeches? ||| SELECT state FROM commencement_speeches WHERE state IS NOT NULL GROUP BY state ORDER BY count(*) DESC LIMIT 1
+List the speeches Barack Obama gave in 2010 with their dates ||| SELECT title, date FROM commencement_speeches WHERE president_name = 'Barack Obama' AND year(date) = 2010

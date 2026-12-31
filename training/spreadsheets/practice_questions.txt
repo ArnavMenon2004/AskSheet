@@ -1,0 +1,171 @@
+## airline-safety.csv
+Which airline had the most fatalities between 2000 and 2014? ||| SELECT airline FROM airline_safety ORDER BY fatalities_00_14 DESC LIMIT 1
+How many airlines had no fatal accidents from 1985 to 1999? ||| SELECT count(*) FROM airline_safety WHERE fatal_accidents_85_99 = 0
+What was the total number of incidents in each period? ||| SELECT sum(incidents_85_99), sum(incidents_00_14) FROM airline_safety
+Which airlines had more incidents in 2000-2014 than in 1985-1999? ||| SELECT airline FROM airline_safety WHERE incidents_00_14 > incidents_85_99
+Top 5 airlines by available seat kilometres per week ||| SELECT airline FROM airline_safety ORDER BY avail_seat_km_per_week DESC LIMIT 5
+What is the average number of fatalities per airline in 1985-1999? ||| SELECT avg(fatalities_85_99) FROM airline_safety
+How many fatalities did each airline have across both periods? Highest first ||| SELECT airline, fatalities_85_99 + fatalities_00_14 AS f FROM airline_safety ORDER BY f DESC
+## astronauts.csv
+How many different astronauts are there? ||| SELECT count(DISTINCT name) FROM astronauts
+How many different women have flown? ||| SELECT count(DISTINCT name) FROM astronauts WHERE sex = 'female'
+Which mission was the longest in hours? ||| SELECT mission_title FROM astronauts ORDER BY hours_mission DESC LIMIT 1
+How many different astronauts does each nationality have, most first? ||| SELECT nationality, count(DISTINCT name) FROM astronauts GROUP BY nationality ORDER BY count(DISTINCT name) DESC
+What is the average mission length in hours for commanders? ||| SELECT avg(hours_mission) FROM astronauts WHERE occupation = 'commander'
+Who was the oldest at the time of a mission? ||| SELECT name FROM astronauts ORDER BY year_of_mission - year_of_birth DESC LIMIT 1
+Who flew more than 6 missions? ||| SELECT DISTINCT name FROM astronauts WHERE total_number_of_missions > 6
+What share of rows are military, as a percentage? ||| SELECT 100.0 * count(*) FILTER (military_civilian = 'military') / count(*) FROM astronauts
+## breed_traits.csv
+Which breeds score 5 for energy and 5 for trainability? ||| SELECT breed FROM breed_traits WHERE energy_level = 5 AND trainability_level = 5
+How many breeds have a long coat? ||| SELECT count(*) FROM breed_traits WHERE coat_length = 'Long'
+Average shedding level by coat type ||| SELECT coat_type, avg(shedding_level) FROM breed_traits GROUP BY coat_type
+How many breeds are very good with young children, scoring 5? ||| SELECT count(*) FROM breed_traits WHERE good_with_young_children = 5
+Which coat type is most common? ||| SELECT coat_type FROM breed_traits GROUP BY coat_type ORDER BY count(*) DESC LIMIT 1
+List short-coated breeds that drool the most, with a drooling level of 5 ||| SELECT breed FROM breed_traits WHERE coat_length = 'Short' AND drooling_level = 5
+What is the barking level of French Bulldogs? ||| SELECT barking_level FROM breed_traits WHERE breed = 'French Bulldogs'
+## cafe.csv
+What is the average price in pounds of a coffee in London? ||| SELECT avg(price_gbp) FROM cafe WHERE city = 'London'
+Which 5 countries have the highest average price in GBP? ||| SELECT country FROM cafe GROUP BY country ORDER BY avg(price_gbp) DESC LIMIT 5
+How many cafes are in rural areas? ||| SELECT count(*) FROM cafe WHERE rural
+Average hourly wage in GBP for the USA and the UK ||| SELECT country, avg(hourly_wage_gbp) FROM cafe WHERE country IN ('USA', 'UK') GROUP BY country
+How many cafes are there per country, for countries with more than 50? ||| SELECT country, count(*) FROM cafe GROUP BY country HAVING count(*) > 50
+What is the cheapest price in GBP in Australia? ||| SELECT min(price_gbp) FROM cafe WHERE country = 'Australia'
+Is coffee more expensive in urban or non-urban places? Show the average GBP price for both ||| SELECT urban, avg(price_gbp) FROM cafe GROUP BY urban
+## chocolate.csv
+Which country of bean origin has the highest average rating? ||| SELECT country_of_bean_origin FROM chocolate GROUP BY country_of_bean_origin ORDER BY avg(rating) DESC LIMIT 1
+How many reviews were there each year, in order? ||| SELECT review_date, count(*) FROM chocolate GROUP BY review_date ORDER BY review_date
+How many bars are 70% cocoa? ||| SELECT count(*) FROM chocolate WHERE cocoa_percent = 70
+Which manufacturers have more than 30 reviews? ||| SELECT company_manufacturer FROM chocolate GROUP BY company_manufacturer HAVING count(*) > 30
+How many bars got the top rating of 4? ||| SELECT count(*) FROM chocolate WHERE rating = 4
+What is the average cocoa percent of bars made in France? ||| SELECT avg(cocoa_percent) FROM chocolate WHERE company_location = 'France'
+How many bars are described as nutty? ||| SELECT count(*) FROM chocolate WHERE most_memorable_characteristics ILIKE '%nutty%'
+How many different companies are located in Canada? ||| SELECT count(DISTINCT company_manufacturer) FROM chocolate WHERE company_location = 'Canada'
+## daily_show_guests.csv
+Who has been a guest the most times? ||| SELECT raw_guest_list FROM daily_show_guests GROUP BY raw_guest_list ORDER BY count(*) DESC LIMIT 1
+How many guests were there in 2010? ||| SELECT count(*) FROM daily_show_guests WHERE year = 2010
+Number of guests in each group ||| SELECT group_value, count(*) FROM daily_show_guests GROUP BY group_value
+How many comedians appeared each year? Use the Comedy group ||| SELECT year, count(*) FROM daily_show_guests WHERE group_value = 'Comedy' GROUP BY year
+When did Fareed Zakaria first appear? ||| SELECT min(show_value) FROM daily_show_guests WHERE raw_guest_list = 'Fareed Zakaria'
+Which guests appeared in March 2015? ||| SELECT raw_guest_list FROM daily_show_guests WHERE show_value >= '2015-03-01' AND show_value < '2015-04-01'
+How many guests were on in each month of 2014? ||| SELECT date_trunc('month', show_value) AS m, count(*) FROM daily_show_guests WHERE year = 2014 GROUP BY m
+## fair_use_cases.csv
+In how many cases was fair use found? ||| SELECT count(*) FROM fair_use_cases WHERE fair_use_found
+How many cases were heard in each jurisdiction, most first? ||| SELECT jurisdiction, count(*) FROM fair_use_cases GROUP BY jurisdiction ORDER BY count(*) DESC
+What is the oldest case? ||| SELECT case_value FROM fair_use_cases ORDER BY year LIMIT 1
+How many cases involve music? ||| SELECT count(*) FROM fair_use_cases WHERE categories ILIKE '%music%'
+What percentage of 9th Circuit jurisdiction cases found fair use? ||| SELECT 100.0 * count(*) FILTER (fair_use_found) / count(*) FROM fair_use_cases WHERE jurisdiction = '9th Circuit'
+How many cases have there been since 2015? ||| SELECT count(*) FROM fair_use_cases WHERE year >= 2015
+Which courts have handled at least 10 cases? ||| SELECT court FROM fair_use_cases GROUP BY court HAVING count(*) >= 10
+## london_marathon.csv
+In which year were there the most finishers? ||| SELECT year FROM london_marathon ORDER BY finishers DESC NULLS LAST LIMIT 1
+What percentage of starters finished in 2019? ||| SELECT 100.0 * finishers / starters FROM london_marathon WHERE year = 2019
+How many people have finished in total? ||| SELECT sum(finishers) FROM london_marathon
+How much was raised in total since 2010? ||| SELECT sum(raised) FROM london_marathon WHERE year >= 2010
+Show the number of applicants for each year from 2015 onwards ||| SELECT year, applicants FROM london_marathon WHERE year >= 2015
+Which races were not held in April? ||| SELECT year FROM london_marathon WHERE month(date) <> 4
+Who was the official charity in 2010? ||| SELECT official_charity FROM london_marathon WHERE year = 2010
+## love_actually_appearances.csv
+How many scenes is Hugh Grant in? ||| SELECT count(*) FROM love_actually_appearances WHERE hugh_grant
+Which scenes have both Colin Firth and Emma Thompson? ||| SELECT scenes FROM love_actually_appearances WHERE colin_firth AND emma_thompson
+How many scenes are listed? ||| SELECT count(scenes) FROM love_actually_appearances
+List the scenes with Rowan Atkinson ||| SELECT scenes FROM love_actually_appearances WHERE rowan_atkinson
+How many scenes have Hugh Grant but not Liam Neeson? ||| SELECT count(*) FROM love_actually_appearances WHERE hugh_grant AND liam_neeson IS NOT TRUE
+## media_franchises.csv
+Which franchise has made the most money in total? ||| SELECT franchise FROM media_franchises GROUP BY franchise ORDER BY sum(revenue) DESC LIMIT 1
+Total revenue by category, largest first ||| SELECT revenue_category, sum(revenue) FROM media_franchises GROUP BY revenue_category ORDER BY sum(revenue) DESC
+How many franchises started as a video game? ||| SELECT count(DISTINCT franchise) FROM media_franchises WHERE original_media = 'Video game'
+How much box office revenue did Spider-Man make? ||| SELECT sum(revenue) FROM media_franchises WHERE franchise = 'Spider-Man' AND revenue_category = 'Box Office'
+Which franchises are owned by The Walt Disney Company? ||| SELECT DISTINCT franchise FROM media_franchises WHERE owners = 'The Walt Disney Company'
+Which franchises were created before 1950? ||| SELECT DISTINCT franchise FROM media_franchises WHERE year_created < 1950
+Which franchises have total revenue over 50? ||| SELECT franchise FROM media_franchises GROUP BY franchise HAVING sum(revenue) > 50
+## metro-grades.csv
+What is the average percentage of white residents for each HOLC grade? ||| SELECT holc_grade, avg(pct_white) FROM metro_grades GROUP BY holc_grade
+Which metro area has the largest total population in grade D? ||| SELECT metro_area FROM metro_grades WHERE holc_grade = 'D' ORDER BY total_pop DESC LIMIT 1
+Total population by grade ||| SELECT holc_grade, sum(total_pop) FROM metro_grades GROUP BY holc_grade
+How many metro areas are there? ||| SELECT count(DISTINCT metro_area) FROM metro_grades
+In how many grade D areas are more than half of residents Black? ||| SELECT count(*) FROM metro_grades WHERE holc_grade = 'D' AND pct_black > 50
+What is the percentage of Hispanic residents in each grade in Akron, OH? ||| SELECT holc_grade, pct_hisp FROM metro_grades WHERE metro_area = 'Akron, OH'
+Top 3 metro areas by total Asian population ||| SELECT metro_area FROM metro_grades GROUP BY metro_area ORDER BY sum(asian_pop) DESC LIMIT 3
+## nobel_winners.csv
+How many women have won the Physics prize? ||| SELECT count(*) FROM nobel_winners WHERE gender = 'Female' AND category = 'Physics'
+How many prizes in each category were won by organizations? ||| SELECT category, count(*) FROM nobel_winners WHERE laureate_type = 'Organization' GROUP BY category
+Which 5 birth countries have the most winners? ||| SELECT birth_country FROM nobel_winners WHERE birth_country <> 'NA' GROUP BY birth_country ORDER BY count(*) DESC LIMIT 5
+Who was the youngest winner? ||| SELECT full_name FROM nobel_winners ORDER BY birth_date DESC NULLS LAST LIMIT 1
+Who won the Literature prize in 1954? ||| SELECT full_name FROM nobel_winners WHERE category = 'Literature' AND prize_year = 1954
+How many winners were there per decade? ||| SELECT prize_year // 10 * 10 AS d, count(*) FROM nobel_winners GROUP BY d
+How many winners have no death date? ||| SELECT count(*) FROM nobel_winners WHERE death_date IS NULL
+Which people died in Sweden? ||| SELECT DISTINCT full_name FROM nobel_winners WHERE death_country = 'Sweden'
+## office_ratings.csv
+What is the best rated episode? ||| SELECT title FROM office_ratings ORDER BY imdb_rating DESC LIMIT 1
+Average IMDb rating per season in order ||| SELECT season, avg(imdb_rating) FROM office_ratings GROUP BY season ORDER BY season
+How many episodes are rated 9 or higher? ||| SELECT count(*) FROM office_ratings WHERE imdb_rating >= 9
+Which season has the lowest average rating? ||| SELECT season FROM office_ratings GROUP BY season ORDER BY avg(imdb_rating) LIMIT 1
+Which episodes aired in December 2006? ||| SELECT title FROM office_ratings WHERE air_date >= '2006-12-01' AND air_date < '2007-01-01'
+How many episodes aired each year? ||| SELECT year(air_date) AS y, count(*) FROM office_ratings GROUP BY y
+Show the 3 episodes with the fewest votes and their vote counts ||| SELECT title, total_votes FROM office_ratings ORDER BY total_votes LIMIT 3
+How many episodes are rated above the overall average? ||| SELECT count(*) FROM office_ratings WHERE imdb_rating > (SELECT avg(imdb_rating) FROM office_ratings)
+## pizza_barstool.csv
+Which pizza place has the most provider reviews? ||| SELECT name FROM pizza_barstool ORDER BY provider_review_count DESC LIMIT 1
+How many places are in Brooklyn? ||| SELECT count(*) FROM pizza_barstool WHERE city = 'Brooklyn'
+What is Dave's average score by city, for cities with at least 5 places? ||| SELECT city, avg(review_stats_dave_average_score) FROM pizza_barstool GROUP BY city HAVING count(*) >= 5
+Top 10 places by Dave's score ||| SELECT name FROM pizza_barstool ORDER BY review_stats_dave_average_score DESC LIMIT 10
+What is the average provider rating for each price level? ||| SELECT price_level, avg(provider_rating) FROM pizza_barstool GROUP BY price_level
+How many places did Dave score below 5? ||| SELECT count(*) FROM pizza_barstool WHERE review_stats_dave_average_score < 5
+How many places have the word Joe in their name? ||| SELECT count(*) FROM pizza_barstool WHERE name ILIKE '%joe%'
+## ramen_ratings.csv
+Which brand has the most reviews? ||| SELECT brand FROM ramen_ratings GROUP BY brand ORDER BY count(*) DESC LIMIT 1
+Average stars by style ||| SELECT style, avg(stars) FROM ramen_ratings GROUP BY style
+How many ramen from Japan got 5 stars? ||| SELECT count(*) FROM ramen_ratings WHERE country = 'Japan' AND stars = 5
+Which countries have an average rating above 4? ||| SELECT country FROM ramen_ratings GROUP BY country HAVING avg(stars) > 4
+How many reviews have no star rating? ||| SELECT count(*) FROM ramen_ratings WHERE stars IS NULL
+How many different brands come from South Korea? ||| SELECT count(DISTINCT brand) FROM ramen_ratings WHERE country = 'South Korea'
+What percentage of ramen come in a cup? ||| SELECT 100.0 * count(*) FILTER (style = 'Cup') / count(*) FROM ramen_ratings
+## starbucks.csv
+Which drink has the most calories? ||| SELECT product_name FROM starbucks ORDER BY calories DESC LIMIT 1
+What is the average caffeine in a grande? ||| SELECT avg(caffeine_mg) FROM starbucks WHERE size = 'grande'
+How many different drinks are on the menu? ||| SELECT count(DISTINCT product_name) FROM starbucks
+Average sugar for each size, highest first ||| SELECT size, avg(sugar_g) FROM starbucks GROUP BY size ORDER BY avg(sugar_g) DESC
+Which drinks have no caffeine at all? ||| SELECT DISTINCT product_name FROM starbucks WHERE caffeine_mg = 0
+How many tall drinks have under 100 calories? ||| SELECT count(*) FROM starbucks WHERE size = 'tall' AND calories < 100
+What is the maximum fat in a Caffè Mocha? ||| SELECT max(total_fat_g) FROM starbucks WHERE product_name = 'Caffè Mocha'
+## tdf_winners.csv
+Who has won the race the most times? ||| SELECT winner_name FROM tdf_winners GROUP BY winner_name ORDER BY count(*) DESC LIMIT 1
+How many wins does each nationality have, most first? ||| SELECT nationality, count(*) FROM tdf_winners GROUP BY nationality ORDER BY count(*) DESC
+What was the longest race distance? ||| SELECT max(distance) FROM tdf_winners
+Who was the youngest winner? ||| SELECT winner_name FROM tdf_winners ORDER BY age LIMIT 1
+What is the average age of French winners? ||| SELECT avg(age) FROM tdf_winners WHERE nationality = 'France'
+Who won in 1998? ||| SELECT winner_name FROM tdf_winners WHERE year(start_date) = 1998
+Which winners took the race without winning a stage? ||| SELECT DISTINCT winner_name FROM tdf_winners WHERE stage_wins = 0
+How many races were won by someone taller than 1.8 metres? ||| SELECT count(*) FROM tdf_winners WHERE height > 1.8
+## textiles.csv
+In which year was total yarn the highest? ||| SELECT year FROM textiles ORDER BY total_yarn DESC NULLS LAST LIMIT 1
+What was the average raw silk between 1900 and 1909? ||| SELECT avg(raw_silk) FROM textiles WHERE year BETWEEN 1900 AND 1909
+For how many years is cotton yarn missing? ||| SELECT count(*) FROM textiles WHERE cotton_yarn IS NULL
+How much raw silk was there in 1950? ||| SELECT raw_silk FROM textiles WHERE year = 1950
+In how many years was cotton yarn greater than other yarn? ||| SELECT count(*) FROM textiles WHERE cotton_yarn > other_yarn
+Average total textiles per decade, in order ||| SELECT year // 10 * 10 AS d, avg(total_textiles) FROM textiles GROUP BY d ORDER BY d
+Which 3 years had the most raw silk? ||| SELECT year FROM textiles ORDER BY raw_silk DESC NULLS LAST LIMIT 3
+## transit_cost.csv
+Which country has the most lines? ||| SELECT country FROM transit_cost WHERE country IS NOT NULL GROUP BY country ORDER BY count(*) DESC LIMIT 1
+What is the average cost per km in millions in China (CN)? ||| SELECT avg(cost_km_millions) FROM transit_cost WHERE country = 'CN'
+Which line has the most stations? Show the city and line ||| SELECT city, line FROM transit_cost ORDER BY stations DESC NULLS LAST LIMIT 1
+How many lines started in 2017? ||| SELECT count(*) FROM transit_cost WHERE start_year = '2017'
+Total number of stations in Shanghai ||| SELECT sum(stations) FROM transit_cost WHERE city = 'Shanghai'
+Which 5 cities have the most lines? ||| SELECT city FROM transit_cost WHERE city IS NOT NULL GROUP BY city ORDER BY count(*) DESC LIMIT 5
+How many lines are completely in tunnels, with 100 percent tunnel? ||| SELECT count(*) FROM transit_cost WHERE tunnel_per = 100
+## volcano.csv
+What is the highest volcano? ||| SELECT volcano_name FROM volcano ORDER BY elevation DESC LIMIT 1
+How many volcanoes are there per region, most first? ||| SELECT region, count(*) FROM volcano GROUP BY region ORDER BY count(*) DESC
+How many volcanoes in Japan have erupted since 2000? ||| SELECT count(*) FROM volcano WHERE country = 'Japan' AND last_eruption_year >= 2000
+Which volcanoes have more than 5 million people living within 5 km? ||| SELECT volcano_name FROM volcano WHERE population_within_5_km > 5000000
+How many volcanoes are below sea level? ||| SELECT count(*) FROM volcano WHERE elevation < 0
+Average elevation of shield volcanoes ||| SELECT avg(elevation) FROM volcano WHERE primary_volcano_type = 'Shield'
+Which country has the most stratovolcanoes? Count only the type Stratovolcano ||| SELECT country FROM volcano WHERE primary_volcano_type = 'Stratovolcano' GROUP BY country ORDER BY count(*) DESC LIMIT 1
+## youtube.csv
+Which ad has the most views? ||| SELECT title FROM youtube ORDER BY view_count DESC NULLS LAST LIMIT 1
+Total views for each brand, highest first ||| SELECT brand, sum(view_count) FROM youtube GROUP BY brand ORDER BY sum(view_count) DESC
+How many ads were both funny and had a celebrity? ||| SELECT count(*) FROM youtube WHERE funny AND celebrity
+What percentage of Bud Light ads used animals? ||| SELECT 100.0 * count(*) FILTER (animals) / count(*) FROM youtube WHERE brand = 'Bud Light'
+How many ads were there each year? ||| SELECT year, count(*) FROM youtube GROUP BY year
+What is the average number of likes for patriotic ads? ||| SELECT avg(like_count) FROM youtube WHERE patriotic
+Which brands have more than 20 ads? ||| SELECT brand FROM youtube GROUP BY brand HAVING count(*) > 20

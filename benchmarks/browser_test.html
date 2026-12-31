@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Browser model test</title>
+<body style="font:16px system-ui;max-width:900px;margin:30px auto"><h2>Browser model test</h2><pre id="o" style="white-space:pre-wrap">starting…</pre>
+<script type="module">
+import { Wllama } from './wllama/esm/index.js';
+const o=document.getElementById('o'), log=s=>{o.textContent+='\n'+s};
+const p=new URLSearchParams(location.search), model=p.get('m'), mode=p.get('mode');
+window.R={state:'running',model,mode};
+try{
+  if(!model){log('no model given');throw 'idle'}
+  const {system,questions}=await (await fetch('/questions')).json();
+  let gpu=null; if(navigator.gpu){const a=await navigator.gpu.requestAdapter(); if(a) gpu=[a.info?.vendor,a.info?.architecture,a.info?.description].join(' ')}
+  Object.assign(R,{gpu,isolated:crossOriginIsolated,cores:navigator.hardwareConcurrency,ua:navigator.userAgent});
+  log(`${model} / ${mode} | gpu: ${gpu} | multithread allowed: ${crossOriginIsolated} | cores: ${R.cores}`);
+  const w=new Wllama({default:'/wllama/esm/wasm/wllama.wasm'});
+  let t=performance.now(); const blob=await (await fetch('/models/'+model+'.gguf')).blob(); R.fetch_s=(performance.now()-t)/1e3;
+  t=performance.now();
+  const cfg={n_ctx:2048,n_gpu_layers:mode==='gpu'?999:0}; if(mode==='cpu') cfg.n_threads=+(p.get('t')||6);
+  await w.loadModel([blob],cfg); R.load_s=(performance.now()-t)/1e3; R.threads=w.getNumThreads(); R.multi=w.isMultithread();
+  log(`loaded in ${R.load_s.toFixed(1)}s, threads ${R.threads}, multithread ${R.multi}`);
+  R.res=[];
+  for(const q of questions){
+    t=performance.now();
+    const r=await w.createChatCompletion({messages:[{role:'system',content:system},{role:'user',content:q}],temperature:0,max_tokens:300,cache_prompt:true});
+    const s=(performance.now()-t)/1e3, text=r.choices[0].message.content;
+    R.res.push({q,text,wall:s,out_tok:r.usage?.completion_tokens,tps:r.timings?.predicted_per_second});
+    log(`${s.toFixed(2)}s  ${q}\n        ${text.replace(/\s+/g,' ').slice(0,150)}`);
+  }
+  R.score=await (await fetch('/results',{method:'POST',body:JSON.stringify(R)})).json();
+  R.state='done'; log('\nRESULT '+JSON.stringify(R.score));
+}catch(e){R.state='error';R.error=String(e?.stack||e);log('ERROR '+R.error)}
+</script>

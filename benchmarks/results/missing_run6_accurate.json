@@ -1,0 +1,352 @@
+[
+ {
+  "file": "airline-safety.csv",
+  "mode": "tidied",
+  "question": "How many pilots does each airline employ?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "airline-safety.csv",
+  "mode": "tidied",
+  "question": "What is the average ticket price for each airline?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "astronauts.csv",
+  "mode": "tidied",
+  "question": "What was the average salary of the astronauts?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "astronauts.csv",
+  "mode": "tidied",
+  "question": "Who is the tallest astronaut?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "breed_traits.csv",
+  "mode": "tidied",
+  "question": "Which breed lives the longest?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "breed_traits.csv",
+  "mode": "tidied",
+  "question": "What is the average weight of each breed?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cafe.csv",
+  "mode": "tidied",
+  "question": "How many cafes have free wifi?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "cafe.csv",
+  "mode": "tidied",
+  "question": "Which city has the cafe that opens earliest?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "chocolate.csv",
+  "mode": "tidied",
+  "question": "How many calories are in each bar?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "chocolate.csv",
+  "mode": "tidied",
+  "question": "Which bar is the most expensive?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "daily_show_guests.csv",
+  "mode": "tidied",
+  "question": "How many minutes did each interview last?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fair_use_cases.csv",
+  "mode": "tidied",
+  "question": "Which judge decided the most cases?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "fair_use_cases.csv",
+  "mode": "tidied",
+  "question": "What was the largest amount of damages awarded?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "london_marathon.csv",
+  "mode": "tidied",
+  "question": "Who won the race in 2010?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "london_marathon.csv",
+  "mode": "tidied",
+  "question": "What was the temperature on race day in 2018?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "love_actually_appearances.csv",
+  "mode": "tidied",
+  "question": "How long is each scene in minutes?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "media_franchises.csv",
+  "mode": "tidied",
+  "question": "Who directed the first film of each franchise?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT franchise, 'not in this file' AS answer",
+  "ok": false,
+  "extra": false,
+  "error": "Binder Error: Referenced column \"franchise\" was not found because the FROM clause is missing\n\nLINE 1: SELECT franchise, 'not in this file' AS answer\n               ^^^^^^^^^"
+ },
+ {
+  "file": "metro-grades.csv",
+  "mode": "tidied",
+  "question": "What is the median house price in each metro area?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "metro-grades.csv",
+  "mode": "tidied",
+  "question": "Which metro area has the highest average income?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "nobel_winners.csv",
+  "mode": "tidied",
+  "question": "How many languages did each winner speak?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "office_ratings.csv",
+  "mode": "tidied",
+  "question": "Who wrote the highest rated episode?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "office_ratings.csv",
+  "mode": "tidied",
+  "question": "How many million people watched each episode?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT episode, COUNT(*) FROM office_ratings GROUP BY episode",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "pizza_barstool.csv",
+  "mode": "tidied",
+  "question": "What is the phone number of Joe's Pizza?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "pizza_barstool.csv",
+  "mode": "tidied",
+  "question": "Which place has the fastest delivery?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "ramen_ratings.csv",
+  "mode": "tidied",
+  "question": "What is the average price of a pack?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "ramen_ratings.csv",
+  "mode": "tidied",
+  "question": "Which ramen has the most salt?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "starbucks.csv",
+  "mode": "tidied",
+  "question": "How much does a Caff\u00e8 Mocha cost?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT calories FROM starbucks WHERE product_name = 'Caff\u00e8 Mocha'",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "starbucks.csv",
+  "mode": "tidied",
+  "question": "Which drink has the most protein?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "tdf_winners.csv",
+  "mode": "tidied",
+  "question": "What brand of bike did each winner ride?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "tdf_winners.csv",
+  "mode": "tidied",
+  "question": "How much prize money did the winner get in 1998?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "textiles.csv",
+  "mode": "tidied",
+  "question": "How many workers were employed each year?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT year, COUNT(*) FROM textiles GROUP BY year ORDER BY year",
+  "ok": false,
+  "extra": true,
+  "error": null
+ },
+ {
+  "file": "transit_cost.csv",
+  "mode": "tidied",
+  "question": "Which line carries the most passengers per day?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT line FROM transit_cost GROUP BY line ORDER BY SUM(stations) DESC LIMIT 1",
+  "ok": false,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "volcano.csv",
+  "mode": "tidied",
+  "question": "Which volcano has killed the most people?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "youtube.csv",
+  "mode": "tidied",
+  "question": "How long is each ad in seconds?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ },
+ {
+  "file": "youtube.csv",
+  "mode": "tidied",
+  "question": "How much did each ad cost to make?",
+  "gold": "SELECT 'not in this file' AS answer",
+  "sql": "SELECT 'not in this file' AS answer",
+  "ok": true,
+  "extra": false,
+  "error": null
+ }
+]

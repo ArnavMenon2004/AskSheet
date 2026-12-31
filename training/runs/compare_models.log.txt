@@ -1,0 +1,82 @@
+7.7s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.7s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.7s 3 0.00s - to python to disable frozen modules.
+7.7s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.3s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.3s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.3s 7 0.00s - to python to disable frozen modules.
+8.3s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+36.7s 9 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.7s 10 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+36.7s 11 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+36.7s 12 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+36.7s 13 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+36.7s 14 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+36.9s 15 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.9s 16 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+36.9s 17 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+36.9s 18 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+36.9s 19 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+36.9s 20 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+36.9s 21 
+36.9s 22 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+36.9s 23 bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+36.9s 24 litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+36.9s 25 ibis-framework 9.5.0 requires sqlglot<25.21,>=23.4, but you have sqlglot 30.41.0 which is incompatible.
+36.9s 26 cudf-cu13 26.6.0 requires pyarrow<24,>=19.0.0, but you have pyarrow 27.0.0 which is incompatible.
+36.9s 27 gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+37.1s 28 Writing t2s.py
+37.3s 29 Writing spreadsheets.txt
+57.2s 30 2400 training examples, 200 practice questions
+57.8s 31 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+57.8s 32 
+57.8s 33 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+127.0s 34 [1.2 min] Qwen/Qwen2.5-Coder-1.5B-Instruct untrained: 70.5% right, 6.5% failed to run, 42 seconds
+128.4s 35 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+128.4s 36 warnings.warn(
+128.4s 37 
+128.4s 38 /usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+128.4s 39 warnings.warn(
+676.6s 40 [10.3 min] Qwen/Qwen2.5-Coder-1.5B-Instruct trained: 82.0% right, 1.5% failed to run, 76 seconds
+778.2s 41 [12.0 min] Qwen/Qwen3-1.7B untrained: 66.0% right, 5.0% failed to run, 69 seconds
+1346.0s 42 [21.5 min] Qwen/Qwen3-1.7B trained: 83.5% right, 3.0% failed to run, 81 seconds
+1382.6s 43 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1382.6s 44 
+1382.6s 45 [transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1385.4s 46 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1385.4s 47 
+1385.4s 48 [transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1385.8s 49 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1385.8s 50 
+1385.8s 51 [transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1385.8s 52 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1385.8s 53 
+1385.8s 54 [transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+1462.9s 55 [23.4 min] Qwen/Qwen3.5-2B untrained: 65.5% right, 6.5% failed to run, 80 seconds
+1471.7s 56 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+1471.7s 57 
+1471.7s 58 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+2733.9s 59 [44.6 min] Qwen/Qwen3.5-2B trained: 84.0% right, 2.0% failed to run, 118 seconds
+2901.9s 60 [47.4 min] ibm-granite/granite-4.2-3b untrained: 73.0% right, 8.5% failed to run, 109 seconds
+3967.3s 61 [65.2 min] ibm-granite/granite-4.2-3b trained: 82.5% right, 1.0% failed to run, 114 seconds
+4164.4s 62 [68.5 min] Qwen/Qwen3.5-4B untrained: 81.5% right, 1.5% failed to run, 116 seconds
+4174.4s 63 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+4174.4s 64 
+4174.4s 65 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 248046}.
+6443.9s 66 [106.5 min] Qwen/Qwen3.5-4B trained: 87.5% right, 2.0% failed to run, 167 seconds
+6444.3s 67 
+6444.3s 68 RESULTS (copy from here)
+6444.3s 69 {'model': 'Qwen/Qwen3.5-4B', 'download_gb': 2.74, 'parameters_billion': 4.21, 'untrained_pct': 81.5, 'training_minutes': 35.0, 'steps': 143, 'trained_pct': 87.5}
+6444.3s 70 {'model': 'Qwen/Qwen3.5-2B', 'download_gb': 1.28, 'parameters_billion': 1.88, 'untrained_pct': 65.5, 'training_minutes': 19.0, 'steps': 150, 'trained_pct': 84.0}
+6444.3s 71 {'model': 'Qwen/Qwen3-1.7B', 'download_gb': 1.11, 'parameters_billion': 1.72, 'untrained_pct': 66.0, 'training_minutes': 8.0, 'steps': 150, 'trained_pct': 83.5}
+6444.3s 72 {'model': 'ibm-granite/granite-4.2-3b', 'download_gb': 2.1, 'parameters_billion': 3.66, 'untrained_pct': 73.0, 'training_minutes': 15.7, 'steps': 150, 'trained_pct': 82.5}
+6444.3s 73 {'model': 'Qwen/Qwen2.5-Coder-1.5B-Instruct', 'download_gb': 0.99, 'parameters_billion': 1.54, 'untrained_pct': 70.5, 'training_minutes': 7.8, 'steps': 150, 'trained_pct': 82.0}
+6444.3s 74 Finished: 5 of 5 models
+6450.4s 75 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+6450.4s 76 cells[i][c] = re.sub('\\\\\|', '|', cell)
+6450.6s 77 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+6450.6s 78 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+6452.0s 79 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+6452.3s 80 [NbConvertApp] Writing 2114513 bytes to __notebook__.ipynb
+6455.0s 81 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+6456.2s 82 [NbConvertApp] Writing 2352406 bytes to __results__.html

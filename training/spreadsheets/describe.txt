@@ -1,0 +1,148 @@
+# file | what one row is (plural) | l: name column=what it names | c: categories | m: numbers (+ can be added up) | y: year column | d: date column | b: yes/no=what is true of them
+KPHX | days | | | m:actual_mean_temp=mean temperature,actual_max_temp=maximum temperature,actual_min_temp=minimum temperature,+actual_precipitation=precipitation,record_max_temp=record high temperature | | d:date
+IMDb_Economist_tv_ratings | TV seasons | l:title=show | c:genres=genre | m:av_rating=average rating,share=share | | d:date
+Oregon_spotted_frog_telemetry_at_Crane_Prairie_OR | frog sightings | | c:subsite=subsite,hab_type=habitat type,water=water type,structure=structure,detection=detection method | m:frequency=frequency | | d:survey_date
+fifteens | matches | | c:winner=winning team,tournament=tournament,venue=venue,team_1=first team | m:margin_of_victory=margin of victory,score_1=first team's score | | d:date
+US_births_2000-2014_SSA | days | | c:month=month number,day_of_week=day of the week | m:+births=births | y:year
+actions | conservation actions | | c:country=country,continent=continent,group_value=species group,action_type=type of action,red_list_category=red list category
+actions_under_antiquities_act | actions | | c:states=state,action=action,pres_or_congress=president,current_agency=current agency | | y:year
+africa | language entries | l:language=language | c:family=language family,country=country | m:+native_speakers=native speakers
+africa_species | species records | l:species=species | c:country=country,kingdom=kingdom,environment_system=environment,origin=origin
+allCetaceanData | animals | l:name=animal | c:species=species,sex=sex,acquisition=way acquired,status=status
+allNumbers | foundation shades | l:name=shade | c:brand=brand,product=product | m:lightness=lightness
+allstar_player_talent | player appearances | | c:lg_id=league,starting_pos=starting position | m:totper9inn_asg=total talent per 9 innings,asg_pa=plate appearances | y:year_id
+animal_outcomes | records | | c:animal_type=animal type,outcome=outcome | m:+total=total animals,+nsw=animals in NSW,+vic=animals in Victoria,+qld=animals in Queensland | y:year
+apisguru_apis | APIs | l:name=API | c:openapi_ver=OpenAPI version | | | d:updated
+applicants | records | | c:sex=sex | m:+n_all=applicants | y:year
+artists | artists | l:name=artist | c:gender=gender,place_of_birth=place of birth,place_of_death=place of death | m:year_of_birth=year of birth
+artists_230117 | artist entries | l:artist_name=artist | c:artist_nationality=nationality,artist_gender=gender,artist_race=race,book=book | m:space_ratio_per_page_total=page space ratio | y:year
+attribution_studies | studies | l:event_name=event | c:cb_region=region,event_type=event type,classification=classification,study_focus=study focus | | y:publication_year | | b:rapid_study=were rapid studies
+axios | company rankings | l:company=company | c:industry=industry | m:rank=rank,rq=reputation score,change=change in rank | y:year
+baltimore_bridges | bridges | l:carries=bridge | c:county=county,bridge_condition=condition,owner=owner | m:avg_daily_traffic=average daily traffic,yr_built=year built,+total_improve_cost_thousands=improvement cost in thousands
+beer_taxed | records | | c:type=type,tax_status=tax status,month=month number,tax_rate=tax rate | m:+month_current=barrels this month | y:year
+births | people | l:person=person | | m:year_death=year of death | y:year_birth
+bl_funding | years | | | m:+nominal_gbp_millions=nominal funding in millions of pounds,+voluntary_gbp_millions=voluntary funding in millions of pounds,+investment_gbp_millions=investment income in millions of pounds,+services_gbp_millions=income from services in millions of pounds | y:year
+book | award entries | l:title=book | c:subcategory=subcategory,rank=rank,publisher=publisher,name=author | | y:year
+broadband | counties | l:county_name=county | c:st=state | m:broadband_usage=broadband usage,broadband_availability_per_fcc=broadband availability
+cable_weekly | weekly records | | c:name=candidate | m:+matched_clips=matched clips,pct_of_all_candidate_clips=percentage of clips | | d:date
+cal-fire-incidents | years | | | m:+number_of_fires=fires,+acres_burned=acres burned,+dollar_damage=damage in dollars | y:year
+care_state | measurements | | c:state=state,condition=condition,measure_name=measure | m:score=score
+cars-bis-open-data-animal-related-complaints-jul-to-sep-2019 | complaints | | c:category_type=complaint type,location_suburb=suburb,office_responsible_office=responsible office,category_reporting_level=reporting level
+cats_uk_reference | cats | l:tag_id=cat | c:animal_sex=sex,animal_reproductive_condition=reproductive condition,hunt=hunting status | m:prey_p_month=prey per month,hrs_indoors=hours indoors,age_years=age in years,n_cats=cats in the home | | | b:food_dry=eat dry food,food_wet=eat wet food
+centenarians | people | l:name=person | c:gender=gender,place_of_death_or_residence=place of residence,still_alive=still alive status | m:age=age | | d:birth_date
+cereal_crop_yield_vs_fertilizer_application | records | | c:entity=country | m:cereal_yield_tonnes_per_hectare=cereal yield in tonnes per hectare | y:year
+challenges | challenge results | l:title=episode title | c:season_name=season name,challenge_type=challenge type,winners=winner,winning_tribe=winning tribe | m:day=day | |
+challenges_221025 | results | | c:baker=baker,result=result,series=series number | m:technical=technical place
+characters | characters | l:name=character | c:uni_name=show or film | m:notability=notability
+charts | chart entries | l:title=album | c:artist=artist,chart=chart,label=label | m:chart_position=chart position
+chopped-raw | episodes | l:episode_name=episode | c:season=season,judge1=first judge,judge2=second judge | | | d:air_date
+christmas_songs | chart entries | l:song=song | c:performer=performer | m:week_position=position that week,weeks_on_chart=weeks on the chart,peak_position=peak position | y:year
+cia_factbook | countries | l:country=country | | m:+area=area,birth_rate=birth rate,death_rate=death rate,+internet_users=internet users,life_exp_at_birth=life expectancy,+population=population,population_growth_rate=population growth rate
+clustered_congress | members | l:name=member | c:party=party,cluster=cluster | m:agreement_score=agreement score
+clutch_size_cleaned | tortoises | l:individual=tortoise | c:locality=locality | m:+eggs=eggs,body_mass_grams=body mass in grams,age=age | | d:date
+cocktails | ingredient rows | l:drink=drink | c:category=category,glass=glass,ingredient=ingredient,alcoholic=alcoholic type
+congressional_resignations | resignations | l:member=member | c:party=party,category=category,congress=Congress | | | d:resignation_date
+country_results_df | team results | | c:country=country,leader=leader | m:+awards_gold=gold medals,+awards_silver=silver medals,+awards_bronze=bronze medals,team_size_all=team size | y:year
+cpu | processors | l:processor=processor | c:designer=designer | m:transistor_count=transistor count,process=process size,area=area | y:date_of_introduction
+gpu | graphics chips | l:processor=processor | c:designer_s=designer,manufacturer_s=manufacturer | m:transistor_count=transistor count,process=process size,area=area | y:date_of_introduction
+cranes | counts | | c:comment=comment | m:+observations=cranes observed | | d:date | b:weather_disruption=had weather disruption
+crops | sub-counties | l:sub_county=sub-county | | m:+farming=farming population,+tea=people growing tea,+coffee=people growing coffee,+avocado=people growing avocado,+mango=people growing mango
+daily_accidents_420 | days | | | m:+fatalities_count=fatalities | | d:date
+dead_sea_scrolls | manuscripts | l:short_name=manuscript | c:language=language,material=material,period=period,site=site,script_type=script type | m:+num_images=images
+detectors | tests | | c:detector=detector,pred_class=predicted class,model=model,kind=kind,native=native speaker status | m:pred_ai=AI probability
+drivers | driver results | l:player=driver | c:nation=nation | m:+total=total,position_value=position,+records=records | y:year
+earn | records | | c:sex=sex,race=race,age=age group,quarter=quarter | m:median_weekly_earn=median weekly earnings,n_persons=people | y:year
+edible_plants | plants | l:common_name=plant | c:sunlight=sunlight need,water=water need,season=season,nutrients=nutrient need,cultivation=cultivation class | m:preferred_ph_lower=lowest preferred pH,energy=energy
+egg-production | records | | c:prod_type=product type,prod_process=production process | m:+n_eggs=eggs,+n_hens=hens | | d:observed_month
+energy_spending | records | | c:department=department | m:+energy_spending=energy spending | y:year
+energy_types | records | | c:country_name=country,type=energy type,level=level | m:+c_2016=energy in 2016,+c_2017=energy in 2017,+c_2018=energy in 2018
+episodes | episodes | l:episode_title=episode | c:season_number=season,type=type | m:uk_viewers=UK viewers,rating=rating,duration=duration in minutes | | d:first_aired
+episodes_230808 | episodes | l:title=episode | c:season=season,guest=guest | | | d:original_release | b:finished=were finished
+eurovision | entries | l:song=song | c:artist_country=country,host_city=host city,section=section,host_country=host country | m:total_points=points,rank=rank,running_order=running order | y:year | | b:winner=won,qualified=qualified
+ewf_matches | matches | | c:division=division,home_team_name=home team,away_team_name=away team,season=season | m:+attendance=attendance,+home_team_score=home goals,+away_team_score=away goals | | d:date | b:home_team_win=were won by the home team
+ewf_standings | team seasons | l:team_name=team | c:division=division,season=season,season_outcome=season outcome | m:+wins=wins,+losses=losses,+goals_for=goals scored,+goals_against=goals conceded,points=points
+fair_use_findings | cases | l:title=case | c:court=court,outcome=outcome
+fandango_score_comparison | films | l:film=film | | m:rotten_tomatoes=Rotten Tomatoes score,metacritic=Metacritic score,imdb=IMDb score,fandango_stars=Fandango stars,fandango_votes=Fandango votes
+fastfood_calories | menu items | l:item=item | c:restaurant=restaurant | m:calories=calories,total_fat=total fat,sodium=sodium,sugar=sugar,protein=protein,cholesterol=cholesterol
+fed_r_d_spending | records | | c:department=department | m:+rd_budget=R&D budget | y:year
+fiction_rankings | characters | l:name=character | c:franchise=franchise,tier=tier,media=media | m:rank=rank,citations=citations | | | b:eligible=are eligible
+finalists | finalists | l:contestant=contestant | c:season=season,hometown=hometown | | | d:birthday
+firsts | achievements | l:person=person | c:category=category,gender=group | | y:year
+food_beverages | years | | | m:+sugar=sugar production,+beer=beer production,+glucose=glucose production,+seed_oil=seed oil production | y:year
+forecast_results_2018 | race forecasts | l:race=race | c:branch=branch,category=category,version=version | m:democrat_win_probability=Democratic win probability | | | b:democrat_won=were won by the Democrat
+forest_area | records | | c:entity=country | m:forest_area=share of global forest area | y:year
+frog_names | frogs | l:common_name=frog | c:subfamily=subfamily,tribe=tribe
+game_films | films | l:title=film | c:category=category,director=director,distributor=distributor,subcategory=subcategory | m:rotten_tomatoes=Rotten Tomatoes score,metacritic=Metacritic score,worldwide_box_office=worldwide box office | | d:release_date
+gender | counties | l:county=county | | m:+male=male population,+female=female population,+total=total population,+intersex=intersex population
+global_temps | years | | | m:jan=January temperature change,jul=July temperature change,j_d=yearly temperature change,dec_value=December temperature change | y:year
+grand_slams | titles | | c:name=player,grand_slam=tournament,gender=gender | | y:year | d:tournament_date
+historical_projections | players | l:player=player | c:position_value=position | m:projected_spm=projected plus-minus,superstar=superstar probability,bust=bust probability | y:draft_year
+holiday_movies | films | l:primary_title=film | c:title_type=type | m:runtime_minutes=runtime in minutes,average_rating=average rating,num_votes=votes | y:year | | b:christmas=mention Christmas,hanukkah=mention Hanukkah
+horror_articles | articles | l:title=article | c:rating=rating,author=author | | | d:published
+ikea_places | places | l:name=place name | c:county=county,municipality=municipality,place_type=place type | m:latitude=latitude
+imdb | episodes | l:desc_value=episode description | c:season=season | m:rating=rating,rating_n=number of ratings | | d:air_date
+income_mean | records | | c:race=race,income_quintile=income group,dollar_type=dollar type | m:income_dollars=income in dollars | y:year
+individuals | whales | l:animal_id=whale | c:sex=sex,study_site=study site,life_stage=life stage,death_cause=cause of death
+isc_grants | grants | l:title=grant | c:year=year,proposed_by=proposer | m:+funded=funding | y:year
+items | items | l:name=item | c:category=category,sell_currency=selling currency,buy_currency=buying currency | m:sell_value=selling price,buy_value=buying price
+jobs_gender | records | | c:occupation=occupation,major_category=major category,minor_category=minor category | m:total_earnings=total earnings,percent_female=percentage of women,+total_workers=workers,+workers_female=female workers,+workers_male=male workers | y:year
+judges_appointments | appointments | | c:court_name=court,court_type=court type,president_name=president,president_party=president's party,termination_reason=reason for ending
+landline | records | | c:entity=country,continent=continent | m:landline_subs=landline subscriptions,gdp_per_cap=GDP per person | y:year
+languages | languages | l:name=language | c:macroarea=region | m:latitude=latitude | | | b:is_isolate=are isolates
+launches | launches | l:mission=mission | c:agency=agency,state_code=state code,agency_type=agency type,category=outcome category,type=vehicle type | | y:launch_year | d:launch_date
+loadouts | items | l:item_detailed=item | c:name=contestant,season=season,item=item type
+loans | records | | c:agency_name=agency,quarter=quarter | m:+total=total repaid,+consolidation=consolidation payments,+voluntary_payments=voluntary payments | y:year
+major_occupations | matches | | c:field_of_study=field of study,occupation=occupation | m:ai_exposure=AI exposure
+marbles | race results | l:marble_name=marble | c:team_name=team,race=race,site=site | m:time_s=time in seconds,+points=points,avg_time_lap=average lap time | | d:date | b:host=were the host
+milk_products_facts | years | | | m:fluid_milk=fluid milk,butter=butter,fluid_yogurt=yogurt,cheese_american=American cheese,frozen_ice_cream_regular=regular ice cream | y:year
+monthly_losses_data | records | | c:species=species,region=region,geo_group=area group | m:+losses=losses,+dead=dead fish,+escaped=escaped fish | | d:date
+monthly_passengers | records | | c:iso3=country code,month=month number | m:+total=passengers in thousands,+domestic=domestic passengers in thousands,+international=international passengers in thousands | y:year
+mortgage | weeks | | | m:fixed_rate_30_yr=30-year fixed rate,fixed_rate_15_yr=15-year fixed rate | | d:date
+movie_profit | films | l:movie=film | c:genre=genre,distributor=distributor,mpaa_rating=MPAA rating | m:+production_budget=production budget,+domestic_gross=domestic gross,+worldwide_gross=worldwide gross | | d:release_date
+nde_experiences | accounts | | c:gender=gender,country=country,classification=classification,language=language | m:greyson_score=Greyson score,narrative_length=narrative length
+new_construction | records | | c:county=county | m:+totalproduction=homes built,+sfproduction=single-family homes built,+mfproduction=multi-family homes built | y:year
+ninja_warrior | obstacles | l:obstacle_name=obstacle | c:season=season,location=location,round_stage=round
+nuclear_explosions | explosions | l:name=test | c:country=country,region=region,purpose=purpose,type=type | m:magnitude_body=body wave magnitude,depth=depth | y:year
+numbats | sightings | | c:month=month,wday=day of the week,scientific_name=scientific name,data_resource_name=data source | m:tmax=maximum temperature,prcp=rainfall | y:year
+palomar_survey | galaxies | l:galaxy_name=galaxy | c:activity_type=activity type,spectral_class=spectral class | m:helio_velocity_km_s=velocity in km/s,b_magnitude=magnitude,velocity_dispersion_km_s=velocity dispersion
+papal_encyclicals | encyclicals | l:title=encyclical | c:pope=pope,birth_country=pope's birth country | | y:year
+peaks | peaks | l:peak_name=peak | c:climbing_status=climbing status,first_ascent_country=country of first ascent | m:height_metres=height in metres,first_ascent_year=year of first ascent
+pokemon_df | Pokémon | l:pokemon=Pokémon | c:type_1=main type,color_1=colour,egg_group_1=egg group,generation_id=generation | m:hp=HP,attack=attack,defense=defense,speed=speed,weight=weight,height=height
+power_rangers_episodes | episodes | l:episode_title=episode | c:season_title=season | m:imdb_rating=IMDb rating,+total_votes=votes | | d:air_date
+pride_sponsors | sponsorships | l:company=company | c:pride_event_sponsored=Pride event | | y:year
+pulitzer-circulation-data | newspapers | l:newspaper=newspaper | | m:+daily_circulation_2004=daily circulation in 2004,+daily_circulation_2013=daily circulation in 2013
+race | races | l:race=race | c:country=country,city=city,event=event,participation=participation type | m:distance=distance,elevation_gain=elevation gain,+participants=participants,aid_stations=aid stations | | d:date
+rankings | songs | l:title=song | c:artist=artist,gender=artist gender | m:points=points,n=votes | y:year
+records | records | | c:track=track,player=player,type=record type,system_played=system | m:time_value=time in seconds,record_duration=days the record lasted | | d:date
+reputation | scores | | c:company=company,industry=industry,name=category | m:score=score,rank=rank
+richmondway | episodes | l:season_episode=episode | c:season=season | m:+f_count_rk=swear words by Roy Kent,+f_count_total=total swear words,imdb_rating=IMDb rating | | | b:dating_flag=happened while dating
+sauces | sauces | l:sauce_name=sauce | c:season=season,sauce_number=sauce number | m:scoville=Scoville rating
+schedule | sessions | l:event_description=event | c:discipline_name=discipline,venue_name=venue,day_of_week=day of the week | | | d:date | b:is_medal_event=are medal events,is_training=are training sessions
+soccer21-22 | matches | | c:home_team=home team,away_team=away team,referee=referee,ftr=full-time result | m:+fthg=home goals,+ftag=away goals,+hy=home yellow cards,+hs=home shots | | d:date
+solar | records | | | m:solar_mwh=solar price per MWh,solar_capacity=solar capacity | | d:date
+spi_indicators | records | | c:country=country,region=region,income=income group | m:population=population,overall_score=overall score | y:year
+squads | players | l:player=player | c:country=country,pos=position,club=club | m:age=age,caps=caps,+goals=goals
+state_pop | records | | c:state=state | m:pop=population | y:year
+student_diversity | institutions | l:institution=institution | | m:+enrollment=enrollment,+women=women enrolled,+asian=Asian students,+black=Black students,+hispanic=Hispanic students
+student_teacher_ratio | records | | c:country=country,indicator=education level | m:student_ratio=students per teacher | y:year
+tbi_military | records | | c:service=service,component=component,severity=severity | m:+diagnosed=people diagnosed | y:year
+tenth-circuit | cases | l:title=case | c:judge1=first judge,category=category | | | d:date
+threats | threat records | | c:country=country,continent=continent,group_value=species group,threat_type=threat type | | | | b:threatened=are threatened
+tlBooks | books | l:title=book | c:series=series,format=format,setting=setting | | y:primary_entry_year | | b:novelization=are novelizations
+top_250 | players | l:player=player | c:active=active status | m:+total_goals=goals,yr_start=first year
+tortoise_body_condition_cleaned | measurements | | c:season=season,locality=locality,sex=sex | m:body_mass_grams=body mass in grams,body_condition_index=body condition index | y:year
+transfers | transfers | | c:federation=federation,form_fed=former federation | | | d:transfer_date
+treasure | records | | c:area=area,country=country | m:+n=finds | y:year
+trump-poll-issue-questions | poll questions | l:question=question | c:category=category,pollster=pollster | m:yes=percentage saying yes,no=percentage saying no,net=net score
+trump_news_data | news items | l:detail=headline | c:major_category=category | | | d:date
+tx_injuries | injuries | | c:city=city,gender=gender,body_part=body part,ride_name=ride,name_of_operation=park
+ufcstats_data | fighters | l:name=fighter | c:stance=stance,height=height | m:+wins=wins,+losses=losses,+draws=draws | | d:dob
+urbanization-index-2022 | districts | l:stcd=district | c:state=state,grouping_value=group | m:urbanindex=urbanization index,rural=rural share,urban=urban share
+villagers | villagers | l:name=villager | c:species=species,personality=personality,gender=gender,song=favourite song
+wages | records | | c:facet=group | m:wage=wage,union_wage=union wage,nonunion_wage=non-union wage | y:year
+wcmatches | matches | | c:country=host country,home_team=home team,away_team=away team,stage=stage,dayofweek=day of the week | m:+home_score=home goals,+away_score=away goals | y:year | d:date
+week4_australian_salary | records | | c:occupation=occupation,gender=gender | m:average_taxable_income=average taxable income,+individuals=people
+wheels | wheels | l:name=wheel | c:country=country,location=location,status=status,design_manufacturer=manufacturer | m:height=height,diameter=diameter,seating_capacity=seating capacity,ride_duration_minutes=ride duration in minutes | | d:opened
+winners | race wins | | c:athlete=athlete,nationality=nationality,category=category | | y:year
+women | women | l:name=woman | c:category=category,country=country
+wwc_outcomes | team results | | c:team=team,round=round,win_status=result | m:+score=goals | y:year

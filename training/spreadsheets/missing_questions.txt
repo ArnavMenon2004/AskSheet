@@ -1,0 +1,56 @@
+## airline-safety.csv
+How many pilots does each airline employ? ||| SELECT 'not in this file' AS answer
+What is the average ticket price for each airline? ||| SELECT 'not in this file' AS answer
+## astronauts.csv
+What was the average salary of the astronauts? ||| SELECT 'not in this file' AS answer
+Who is the tallest astronaut? ||| SELECT 'not in this file' AS answer
+## breed_traits.csv
+Which breed lives the longest? ||| SELECT 'not in this file' AS answer
+What is the average weight of each breed? ||| SELECT 'not in this file' AS answer
+## cafe.csv
+How many cafes have free wifi? ||| SELECT 'not in this file' AS answer
+Which city has the cafe that opens earliest? ||| SELECT 'not in this file' AS answer
+## chocolate.csv
+How many calories are in each bar? ||| SELECT 'not in this file' AS answer
+Which bar is the most expensive? ||| SELECT 'not in this file' AS answer
+## daily_show_guests.csv
+How many minutes did each interview last? ||| SELECT 'not in this file' AS answer
+## fair_use_cases.csv
+Which judge decided the most cases? ||| SELECT 'not in this file' AS answer
+What was the largest amount of damages awarded? ||| SELECT 'not in this file' AS answer
+## london_marathon.csv
+Who won the race in 2010? ||| SELECT 'not in this file' AS answer
+What was the temperature on race day in 2018? ||| SELECT 'not in this file' AS answer
+## love_actually_appearances.csv
+How long is each scene in minutes? ||| SELECT 'not in this file' AS answer
+## media_franchises.csv
+Who directed the first film of each franchise? ||| SELECT 'not in this file' AS answer
+## metro-grades.csv
+What is the median house price in each metro area? ||| SELECT 'not in this file' AS answer
+Which metro area has the highest average income? ||| SELECT 'not in this file' AS answer
+## nobel_winners.csv
+How many languages did each winner speak? ||| SELECT 'not in this file' AS answer
+## office_ratings.csv
+Who wrote the highest rated episode? ||| SELECT 'not in this file' AS answer
+How many million people watched each episode? ||| SELECT 'not in this file' AS answer
+## pizza_barstool.csv
+What is the phone number of Joe's Pizza? ||| SELECT 'not in this file' AS answer
+Which place has the fastest delivery? ||| SELECT 'not in this file' AS answer
+## ramen_ratings.csv
+What is the average price of a pack? ||| SELECT 'not in this file' AS answer
+Which ramen has the most salt? ||| SELECT 'not in this file' AS answer
+## starbucks.csv
+How much does a Caffè Mocha cost? ||| SELECT 'not in this file' AS answer
+Which drink has the most protein? ||| SELECT 'not in this file' AS answer
+## tdf_winners.csv
+What brand of bike did each winner ride? ||| SELECT 'not in this file' AS answer
+How much prize money did the winner get in 1998? ||| SELECT 'not in this file' AS answer
+## textiles.csv
+How many workers were employed each year? ||| SELECT 'not in this file' AS answer
+## transit_cost.csv
+Which line carries the most passengers per day? ||| SELECT 'not in this file' AS answer
+## volcano.csv
+Which volcano has killed the most people? ||| SELECT 'not in this file' AS answer
+## youtube.csv
+How long is each ad in seconds? ||| SELECT 'not in this file' AS answer
+How much did each ad cost to make? ||| SELECT 'not in this file' AS answer

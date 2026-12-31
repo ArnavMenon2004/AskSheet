@@ -1,0 +1,165 @@
+{
+ "state": "running",
+ "model": "q25c-0.5b",
+ "mode": "gpu",
+ "gpu": "intel gen-12lp ",
+ "isolated": true,
+ "cores": 16,
+ "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Claude/19.39161.7 Chrome/156.0.8078.129 Safari/537.36 MSIX",
+ "fetch_s": 0.8746449999809265,
+ "load_s": 4.47415499997139,
+ "threads": 8,
+ "multi": true,
+ "res": [
+  {
+   "q": "How many orders are there?",
+   "text": "SELECT count(*) FROM sales",
+   "wall": 2.924234999895096,
+   "out_tok": 6,
+   "tps": 10.769827251970877,
+   "sql": "SELECT count(*) FROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "How many orders came from Pune?",
+   "text": "SELECT COUNT(order_id) FROM sales WHERE city = 'Pune'",
+   "wall": 1.074729999780655,
+   "out_tok": 15,
+   "tps": 19.7546472807728,
+   "sql": "SELECT COUNT(order_id) FROM sales WHERE city = 'Pune'",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What is the total quantity sold for each product?",
+   "text": "SELECT product, SUM(quantity) as total_quantity_sold FROM sales GROUP BY product",
+   "wall": 0.991789999961853,
+   "out_tok": 16,
+   "tps": 19.751135690302192,
+   "sql": "SELECT product, SUM(quantity) as total_quantity_sold FROM sales GROUP BY product",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "Which 5 products have the highest revenue, where revenue is quantity times unit price? Show product and revenue.",
+   "text": "SELECT product, quantity * unit_price AS revenue FROM sales ORDER BY revenue DESC LIMIT 5",
+   "wall": 1.1496100001335143,
+   "out_tok": 19,
+   "tps": 19.58789250599879,
+   "sql": "SELECT product, quantity * unit_price AS revenue FROM sales ORDER BY revenue DESC LIMIT 5",
+   "ok": false,
+   "err": null
+  },
+  {
+   "q": "What is the average unit price in each category?",
+   "text": "SELECT category, AVG(unit_price) FROM sales GROUP BY category",
+   "wall": 0.815880000114441,
+   "out_tok": 13,
+   "tps": 20.6231986924892,
+   "sql": "SELECT category, AVG(unit_price) FROM sales GROUP BY category",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "How many orders were returned in each city?",
+   "text": "SELECT city, COUNT(order_id) AS returned_orders\nFROM sales\nWHERE returned = TRUE\nGROUP BY city",
+   "wall": 1.3384049999713898,
+   "out_tok": 23,
+   "tps": 19.945602901178603,
+   "sql": "SELECT city, COUNT(order_id) AS returned_orders\nFROM sales\nWHERE returned = TRUE\nGROUP BY city",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "Show the number of orders per month in 2025. Show month number and count.",
+   "text": "SELECT month, COUNT(order_id) FROM sales WHERE YEAR(order_date) = 2025 GROUP BY month",
+   "wall": 1.3799049999713897,
+   "out_tok": 24,
+   "tps": 20.10895556707692,
+   "sql": "SELECT month, COUNT(order_id) FROM sales WHERE YEAR(order_date) = 2025 GROUP BY month",
+   "ok": false,
+   "err": "Binder Error: Referenced column \"month\" not found in FROM clause!\nCandidate bindings: \"discount_pct\", \"quantity\", \"unit_price\"\n\nLINE 1: ...("
+  },
+  {
+   "q": "Which customer placed the most orders? Show the customer and the number of orders.",
+   "text": "SELECT customer, COUNT(*) FROM sales GROUP BY customer ORDER BY COUNT(*) DESC LIMIT 1",
+   "wall": 1.1804649999141694,
+   "out_tok": 19,
+   "tps": 19.12500956250478,
+   "sql": "SELECT customer, COUNT(*) FROM sales GROUP BY customer ORDER BY COUNT(*) DESC LIMIT 1",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What percentage of all orders were returned?",
+   "text": "SELECT CAST(SUM(CASE WHEN returned THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM sales",
+   "wall": 1.6882200000286103,
+   "out_tok": 30,
+   "tps": 19.993657184617295,
+   "sql": "SELECT CAST(SUM(CASE WHEN returned THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "What is the total revenue after discount, where revenue is quantity times unit price and discount_pct is a percentage?",
+   "text": "SELECT SUM(quantity * unit_price * (1 - discount_pct / 100)) AS total_revenue FROM sales",
+   "wall": 1.4026000001430512,
+   "out_tok": 25,
+   "tps": 20.511330373434408,
+   "sql": "SELECT SUM(quantity * unit_price * (1 - discount_pct / 100)) AS total_revenue FROM sales",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "List the cities with more than 120 orders.",
+   "text": "SELECT city FROM sales GROUP BY city HAVING COUNT(order_id) > 120",
+   "wall": 1.119875,
+   "out_tok": 19,
+   "tps": 20.560877903795653,
+   "sql": "SELECT city FROM sales GROUP BY city HAVING COUNT(order_id) > 120",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "How many different customers bought a Laptop?",
+   "text": "SELECT count(DISTINCT customer) FROM sales WHERE product = 'Laptop'",
+   "wall": 0.9919300000667572,
+   "out_tok": 17,
+   "tps": 21.325940340681896,
+   "sql": "SELECT count(DISTINCT customer) FROM sales WHERE product = 'Laptop'",
+   "ok": true,
+   "err": null
+  },
+  {
+   "q": "For each category, which product sold the highest total quantity? Show category and product.",
+   "text": "SELECT category, product, SUM(quantity) as total_quantity\nFROM sales\nGROUP BY category\nORDER BY total_quantity DESC\nLIMIT 1",
+   "wall": 1.6653099999427796,
+   "out_tok": 29,
+   "tps": 19.60714288215197,
+   "sql": "SELECT category, product, SUM(quantity) as total_quantity\nFROM sales\nGROUP BY category\nORDER BY total_quantity DESC\nLIMIT 1",
+   "ok": false,
+   "err": "Binder Error: column \"product\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY li"
+  },
+  {
+   "q": "How many more orders were there in March 2026 than in March 2025?",
+   "text": "SELECT COUNT(order_id) FROM sales WHERE order_date BETWEEN '2026-03-01' AND '2026-03-31' AND city = 'New York' AND product = 'Electronics' AND category = 'Electronics' AND quantity > 0 AND unit_price > 0 AND discount_pct > 0 AND returned = FALSE",
+   "wall": 4.156179999828338,
+   "out_tok": 79,
+   "tps": 19.951859743541867,
+   "sql": "SELECT COUNT(order_id) FROM sales WHERE order_date BETWEEN '2026-03-01' AND '2026-03-31' AND city = 'New York' AND product = 'Electronics' AND category = 'Electronics' AND quantity > 0 AND unit_price > 0 AND discount_pct > 0 AND returned = FALSE",
+   "ok": false,
+   "err": null
+  },
+  {
+   "q": "Which customers have never returned an order?",
+   "text": "SELECT customer FROM sales WHERE returned = FALSE",
+   "wall": 0.6624400000572205,
+   "out_tok": 9,
+   "tps": 19.518145776151265,
+   "sql": "SELECT customer FROM sales WHERE returned = FALSE",
+   "ok": false,
+   "err": null
+  }
+ ]
+}

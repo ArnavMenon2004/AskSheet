@@ -1,0 +1,210 @@
+{
+ "state": "done",
+ "model": "q35",
+ "res": [
+  {
+   "file": "textiles.csv",
+   "turn": 1,
+   "wall": 11.45940000000596,
+   "text": "SELECT year\nFROM textiles\nORDER BY total_yarn DESC\nLIMIT 1;",
+   "usage": {
+    "completion_tokens": 18,
+    "prompt_tokens": 103,
+    "total_tokens": 121,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 103,
+    "prompt_ms": 9325.82,
+    "prompt_per_token_ms": 90.5419417475728,
+    "prompt_per_second": 11.044605192894567,
+    "predicted_n": 18,
+    "predicted_ms": 2109.475,
+    "predicted_per_token_ms": 124.08676470588235,
+    "predicted_per_second": 8.058877208784176
+   }
+  },
+  {
+   "file": "textiles.csv",
+   "turn": 2,
+   "wall": 6.548790000006557,
+   "text": "SELECT AVG(raw_silk) AS average_raw_silk\nFROM textiles\nWHERE year BETWEEN 1900 AND 1909;",
+   "usage": {
+    "completion_tokens": 31,
+    "prompt_tokens": 113,
+    "total_tokens": 144,
+    "prompt_tokens_details": {
+     "cached_tokens": 82
+    }
+   },
+   "timings": {
+    "cache_n": 82,
+    "prompt_n": 31,
+    "prompt_ms": 2778.325,
+    "prompt_per_token_ms": 89.62338709677418,
+    "prompt_per_second": 11.157801913023135,
+    "predicted_n": 31,
+    "predicted_ms": 3763.751,
+    "predicted_per_token_ms": 125.45836666666668,
+    "predicted_per_second": 7.970771711518641
+   }
+  },
+  {
+   "file": "media_franchises.csv",
+   "turn": 1,
+   "wall": 16.629179999992253,
+   "text": "SELECT franchise, SUM(revenue) AS total_revenue\nFROM media_franchises\nGROUP BY franchise\nORDER BY total_revenue DESC\nLIMIT 1;",
+   "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 138,
+    "total_tokens": 172,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 138,
+    "prompt_ms": 12462.054,
+    "prompt_per_token_ms": 90.30473913043478,
+    "prompt_per_second": 11.0736159544807,
+    "predicted_n": 34,
+    "predicted_ms": 4142.99,
+    "predicted_per_token_ms": 125.5451515151515,
+    "predicted_per_second": 7.965261803673193
+   }
+  },
+  {
+   "file": "media_franchises.csv",
+   "turn": 2,
+   "wall": 5.388615000009537,
+   "text": "SELECT revenue_category, SUM(revenue) AS total_revenue\nFROM media_franchises\nGROUP BY revenue_category\nORDER BY total_revenue DESC;",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 135,
+    "total_tokens": 167,
+    "prompt_tokens_details": {
+     "cached_tokens": 116
+    }
+   },
+   "timings": {
+    "cache_n": 116,
+    "prompt_n": 19,
+    "prompt_ms": 1733.79,
+    "prompt_per_token_ms": 91.25210526315789,
+    "prompt_per_second": 10.958651278413187,
+    "predicted_n": 32,
+    "predicted_ms": 3648.96,
+    "predicted_per_token_ms": 117.70838709677419,
+    "predicted_per_second": 8.495571340875209
+   }
+  },
+  {
+   "file": "metro-grades.csv",
+   "turn": 1,
+   "wall": 23.45871999999881,
+   "text": "SELECT holc_grade, AVG(pct_white) AS avg_pct_white\nFROM metro_grades\nGROUP BY holc_grade;",
+   "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 240,
+    "total_tokens": 267,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 240,
+    "prompt_ms": 20294.52,
+    "prompt_per_token_ms": 84.5605,
+    "prompt_per_second": 11.825852496141815,
+    "predicted_n": 27,
+    "predicted_ms": 3113.059,
+    "predicted_per_token_ms": 119.73303846153847,
+    "predicted_per_second": 8.351913664341087
+   }
+  },
+  {
+   "file": "metro-grades.csv",
+   "turn": 2,
+   "wall": 5.818454999998212,
+   "text": "SELECT metro_area, total_pop\nFROM metro_grades\nWHERE holc_grade = 'D'\nORDER BY total_pop DESC\nLIMIT 1;",
+   "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 238,
+    "total_tokens": 270,
+    "prompt_tokens_details": {
+     "cached_tokens": 214
+    }
+   },
+   "timings": {
+    "cache_n": 214,
+    "prompt_n": 24,
+    "prompt_ms": 2131.31,
+    "prompt_per_token_ms": 88.80458333333333,
+    "prompt_per_second": 11.260680051236095,
+    "predicted_n": 32,
+    "predicted_ms": 3681.166,
+    "predicted_per_token_ms": 118.74729032258065,
+    "predicted_per_second": 8.421244790373484
+   }
+  },
+  {
+   "file": "astronauts.csv",
+   "turn": 1,
+   "wall": 27.521159999996424,
+   "text": "SELECT COUNT(DISTINCT id) FROM astronauts;",
+   "usage": {
+    "completion_tokens": 11,
+    "prompt_tokens": 313,
+    "total_tokens": 324,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "timings": {
+    "cache_n": 0,
+    "prompt_n": 313,
+    "prompt_ms": 26357.419,
+    "prompt_per_token_ms": 84.20900638977636,
+    "prompt_per_second": 11.875214337185291,
+    "predicted_n": 11,
+    "predicted_ms": 1140.645,
+    "predicted_per_token_ms": 114.0645,
+    "predicted_per_second": 8.766969565465153
+   }
+  },
+  {
+   "file": "astronauts.csv",
+   "turn": 2,
+   "wall": 4.49604999999702,
+   "text": "SELECT COUNT(DISTINCT CASE WHEN sex = 'female' THEN id END) AS different_women_count\nFROM astronauts;",
+   "usage": {
+    "completion_tokens": 26,
+    "prompt_tokens": 313,
+    "total_tokens": 339,
+    "prompt_tokens_details": {
+     "cached_tokens": 294
+    }
+   },
+   "timings": {
+    "cache_n": 294,
+    "prompt_n": 19,
+    "prompt_ms": 1648.27,
+    "prompt_per_token_ms": 86.75105263157894,
+    "prompt_per_second": 11.527237649171557,
+    "predicted_n": 26,
+    "predicted_ms": 2842.821,
+    "predicted_per_token_ms": 113.71284,
+    "predicted_per_second": 8.794081653399916
+   }
+  }
+ ],
+ "isolated": true,
+ "cores": 16,
+ "load_s": 12.759310000002385,
+ "threads": 6
+}

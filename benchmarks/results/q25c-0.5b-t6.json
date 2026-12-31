@@ -1,0 +1,172 @@
+{
+ "model": "q25c-0.5b.gguf",
+ "threads": "6",
+ "load": 1.1449496746063232,
+ "res": [
+  {
+   "q": "How many orders are there?",
+   "sql": "SELECT count(*) FROM sales",
+   "ok": true,
+   "err": null,
+   "wall": 0.44901108741760254,
+   "out_tok": 6,
+   "tps": 79.01265782778401,
+   "pps": 193.11530343582046,
+   "prompt_n": 71
+  },
+  {
+   "q": "How many orders came from Pune?",
+   "sql": "SELECT COUNT(order_id) FROM sales WHERE city = 'Pune'",
+   "ok": true,
+   "err": null,
+   "wall": 0.24392032623291016,
+   "out_tok": 15,
+   "tps": 79.38938223719279,
+   "pps": 163.18537859007833,
+   "prompt_n": 9
+  },
+  {
+   "q": "What is the total quantity sold for each product?",
+   "sql": "SELECT product, SUM(quantity) as total_quantity_sold FROM sales GROUP BY product",
+   "ok": true,
+   "err": null,
+   "wall": 0.28472185134887695,
+   "out_tok": 16,
+   "tps": 80.33849284987414,
+   "pps": 173.75792046520786,
+   "prompt_n": 15
+  },
+  {
+   "q": "Which 5 products have the highest revenue, where revenue is quantity times unit price? Show product and revenue.",
+   "sql": "SELECT product, quantity * unit_price AS revenue\nFROM sales\nGROUP BY product\nORDER BY revenue DESC\nLIMIT 5",
+   "ok": false,
+   "err": "Binder Error: column \"quantity\" must appear in the GROUP BY clause or must be part of an aggregate function.",
+   "wall": 0.44663000106811523,
+   "out_tok": 26,
+   "tps": 80.23467036388028,
+   "pps": 198.7998380149468,
+   "prompt_n": 27
+  },
+  {
+   "q": "What is the average unit price in each category?",
+   "sql": "SELECT category, AVG(unit_price) FROM sales GROUP BY category",
+   "ok": true,
+   "err": null,
+   "wall": 0.25186681747436523,
+   "out_tok": 13,
+   "tps": 80.26218982007893,
+   "pps": 193.49096397198252,
+   "prompt_n": 15
+  },
+  {
+   "q": "How many orders were returned in each city?",
+   "sql": "SELECT city, COUNT(order_id) AS returned_orders\nFROM sales\nWHERE returned = TRUE\nGROUP BY city",
+   "ok": true,
+   "err": null,
+   "wall": 0.3764622211456299,
+   "out_tok": 23,
+   "tps": 79.90295423013504,
+   "pps": 174.04060118596237,
+   "prompt_n": 14
+  },
+  {
+   "q": "Show the number of orders per month in 2025. Show month number and count.",
+   "sql": "SELECT month, COUNT(order_id) FROM sales WHERE YEAR(order_date) = 2025 GROUP BY month",
+   "ok": false,
+   "err": "Binder Error: Referenced column \"month\" not found in FROM clause!",
+   "wall": 0.44559741020202637,
+   "out_tok": 24,
+   "tps": 78.94366511410793,
+   "pps": 185.11388206024347,
+   "prompt_n": 25
+  },
+  {
+   "q": "Which customer placed the most orders? Show the customer and the number of orders.",
+   "sql": "SELECT customer, COUNT(*) FROM sales GROUP BY customer ORDER BY COUNT(*) DESC LIMIT 1",
+   "ok": true,
+   "err": null,
+   "wall": 0.36769819259643555,
+   "out_tok": 19,
+   "tps": 77.58252841460103,
+   "pps": 179.52247022919036,
+   "prompt_n": 21
+  },
+  {
+   "q": "What percentage of all orders were returned?",
+   "sql": "SELECT CAST(SUM(CASE WHEN returned THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM sales",
+   "ok": true,
+   "err": null,
+   "wall": 0.43063902854919434,
+   "out_tok": 30,
+   "tps": 79.77070049677891,
+   "pps": 191.83095266202338,
+   "prompt_n": 13
+  },
+  {
+   "q": "What is the total revenue after discount, where revenue is quantity times unit price and discount_pct is a percentage?",
+   "sql": "SELECT SUM(quantity * unit_price * (1 - discount_pct / 100)) AS total_revenue FROM sales",
+   "ok": true,
+   "err": null,
+   "wall": 0.47293710708618164,
+   "out_tok": 25,
+   "tps": 75.56341974849977,
+   "pps": 191.35516254149096,
+   "prompt_n": 26
+  },
+  {
+   "q": "List the cities with more than 120 orders.",
+   "sql": "SELECT city FROM sales GROUP BY city HAVING COUNT(order_id) > 120",
+   "ok": true,
+   "err": null,
+   "wall": 0.35530757904052734,
+   "out_tok": 19,
+   "tps": 76.88463460577404,
+   "pps": 168.02569804793674,
+   "prompt_n": 17
+  },
+  {
+   "q": "How many different customers bought a Laptop?",
+   "sql": "SELECT count(DISTINCT customer) FROM sales WHERE product = 'Laptop'",
+   "ok": true,
+   "err": null,
+   "wall": 0.2998356819152832,
+   "out_tok": 17,
+   "tps": 73.69943527807717,
+   "pps": 167.40496548882248,
+   "prompt_n": 13
+  },
+  {
+   "q": "For each category, which product sold the highest total quantity? Show category and product.",
+   "sql": "SELECT category, product, SUM(quantity) AS total_quantity\nFROM sales\nGROUP BY category, product\nORDER BY total_quantity DESC\nLIMIT 1",
+   "ok": false,
+   "err": null,
+   "wall": 0.527590274810791,
+   "out_tok": 31,
+   "tps": 74.14547341884777,
+   "pps": 183.00240398612507,
+   "prompt_n": 22
+  },
+  {
+   "q": "How many more orders were there in March 2026 than in March 2025?",
+   "sql": "SELECT COUNT(order_id) FROM sales WHERE order_date BETWEEN '2026-03-01' AND '2026-03-31' AND city = 'New York'",
+   "ok": false,
+   "err": null,
+   "wall": 0.7598252296447754,
+   "out_tok": 44,
+   "tps": 74.71919483985764,
+   "pps": 177.34456077663782,
+   "prompt_n": 27
+  },
+  {
+   "q": "Which customers have never returned an order?",
+   "sql": "SELECT customer FROM sales WHERE returned = FALSE",
+   "ok": false,
+   "err": null,
+   "wall": 0.22500205039978027,
+   "out_tok": 9,
+   "tps": 72.59791643979818,
+   "pps": 150.157087414526,
+   "prompt_n": 13
+  }
+ ]
+}
